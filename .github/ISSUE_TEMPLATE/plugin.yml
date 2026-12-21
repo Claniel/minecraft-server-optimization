@@ -1,0 +1,23 @@
+name: Plugin profile
+description: Add or fix a plugin in data/plugin-profiles.json
+labels: ["plugin-profile"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin name (as /plugins shows it)
+    validations:
+      required: true
+  - type: textarea
+    id: lag
+    attributes:
+      label: What makes it lag, and which of its settings help
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: The plugin's wiki, default config or source code.
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+name: BenchProbe
+version: ${project.version}
+main: io.github.claniel.benchprobe.BenchProbe
+api-version: '1.21'
+description: ${project.description}
+commands:
+  bench:
+    description: Benchmark control (console only)
+    usage: /bench <workload|measure|status|listener>
+    permission: benchprobe.admin
+permissions:
+  benchprobe.admin:
+    default: op

@@ -1,0 +1,27 @@
+name: Setting or benchmark request
+description: Suggest a setting to document or a test to add to the benchmark
+labels: ["benchmark"]
+body:
+  - type: input
+    id: setting
+    attributes:
+      label: Setting
+      description: File and path, for example config/paper-world-defaults.yml misc.redstone-implementation
+    validations:
+      required: true
+  - type: dropdown
+    id: software
+    attributes:
+      label: Server software
+      multiple: true
+      options: [Paper, Purpur, Leaf, Spigot, Folia, Other]
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you expect it to change, and how could we measure it?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Documentation link

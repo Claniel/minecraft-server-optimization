@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Text rules, data schemas, unit tests and site build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: pip install pyyaml markdown jsonschema
+      - name: Text rules (no long dashes, nothing from a real machine)
+        run: python tools/check_text.py
+      - name: Data files match their schemas
+        run: python tools/validate_data.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Config helper and JVM calculator logic
+        run: node --test tests/js/*.test.js
+      - name: JavaScript parses
+        run: for f in site/assets/*.js bench/bots/*.js; do node --check "$f"; done
+      - name: Build the site and check internal links
+        run: |
+          python tools/render_results.py
+          git diff --exit-code -- guide README.md data || { echo "run python tools/render_results.py and commit the result"; exit 1; }
+          python tools/build_site.py --check
+      - name: Bots refuse anything but localhost
+        run: |
+          ! grep -nE "host\s*[:=]\s*(arg|process\.argv|opts|options)" bench/bots/bots.js
+          grep -q "const HOST = '127.0.0.1'" bench/bots/bots.js
+
+  probe:
+    name: Build the BenchProbe plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B -q -f bench/probe/pom.xml package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: probe
+          path: bench/probe/target/BenchProbe.jar
+
+  smoke:
+    name: Harness smoke run on a real server (Paper ${{ matrix.version }})
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [latest-stable, "1.21.11"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: bench/bots/package-lock.json
+      - run: |
+          pip install pyyaml
+          npm ci --prefix bench/bots
+      - uses: actions/download-artifact@v8
+        with:
+          name: probe
+          path: bench/probe/target
+      - name: Prepare, then one short run with two bots
+        run: |
+          python bench/harness/bench.py prepare --software paper --version "${{ matrix.version }}" --work .bench/paper --pregen 128
+          python bench/harness/bench.py run --work paper=.bench/paper --group smoke --repeats 1 --out out
+          python - <<'EOF'
+          import json
+          runs = [json.loads(l) for l in open("out/runs.jsonl")]
+          assert len(runs) == 1, runs
+          r = runs[0]
+          print({k: r[k] for k in ("minecraft", "mspt_mean", "mspt_p95", "tps", "entities_avg", "players_min", "rss_mb")})
+          assert r["players_min"] == 2, "bots did not stay connected"
+          assert r["ticks_n"] > 200 and r["tps"] > 15, "the server did not tick"
+          assert r["mspt_mean"] and r["mspt_mean"] > 0
+          assert any("TPS" in x for x in r["crosscheck"]), "spark tps did not answer"
+          EOF
+      - name: Logs
+        if: always()
+        run: tail -n 80 out/logs/*.server.log || true

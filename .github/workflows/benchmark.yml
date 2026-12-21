@@ -1,0 +1,184 @@
+name: Benchmarks
+
+# Real servers, simulated players, repeated runs. Each job starts its own
+# server on 127.0.0.1 inside the runner; the bots only ever connect there.
+
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: "Groups to run (comma separated ids from bench/harness/groups.json, or all)"
+        default: "all"
+      versions:
+        description: "Minecraft versions (latest-stable and/or exact versions such as 1.21.11)"
+        default: "latest-stable,1.21.11"
+      repeats:
+        description: "Runs per variant"
+        default: "5"
+      measure:
+        description: "Override the measurement seconds of every group (empty = use groups.json; small values are only for checking the harness)"
+        default: ""
+      publish:
+        description: "Commit the results and redeploy the site"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "23 2 * * 0"   # every Sunday: new Paper builds, new Java updates
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmarks
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        env:
+          GROUPS: ${{ inputs.groups || 'all' }}
+          VERSIONS: ${{ inputs.versions || 'latest-stable,1.21.11' }}
+        run: |
+          echo "matrix=$(python3 bench/harness/bench.py matrix --groups "$GROUPS" --versions "$VERSIONS")" >> "$GITHUB_OUTPUT"
+
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B -q -f bench/probe/pom.xml package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: probe
+          path: bench/probe/target/BenchProbe.jar
+
+  bench:
+    name: ${{ matrix.group }} on ${{ matrix.version }}
+    needs: [plan, probe]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # only to look up Leaf releases without hitting the rate limit
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: bench/bots/package-lock.json
+      - name: Install harness dependencies
+        run: |
+          pip install pyyaml
+          npm ci --prefix bench/bots
+      - uses: actions/download-artifact@v8
+        with:
+          name: probe
+          path: bench/probe/target
+      - name: Prepare Paper (download, first start, pregenerate)
+        env:
+          VERSION: ${{ matrix.version }}
+          PREGEN: ${{ matrix.pregen }}
+        run: python bench/harness/bench.py prepare --software paper --version "$VERSION" --work .bench/paper --pregen "$PREGEN"
+      - name: Prepare Purpur, Leaf and Spigot
+        if: contains(join(matrix.software, ','), 'spigot')
+        run: |
+          VER=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["version"])')
+          JMIN=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["java_minimum"])')
+          python bench/harness/bench.py prepare --software purpur --version "$VER" --work .bench/purpur --pregen 0
+          python bench/harness/bench.py prepare --software leaf --version "$VER" --work .bench/leaf --pregen 0
+          mkdir -p buildtools && cd buildtools
+          curl -fsSL -o BuildTools.jar https://github.com/SpigotMC/BuildTools/releases/latest/download/BuildTools.jar
+          JAVA="$(eval echo \$JAVA_HOME_${JMIN}_X64)/bin/java"
+          "$JAVA" -Xmx2G -jar BuildTools.jar --rev "$VER" --compile spigot --output-dir out > buildtools.log 2>&1 || { tail -n 60 buildtools.log; exit 1; }
+          cd ..
+          python bench/harness/bench.py prepare --software spigot --version "$VER" --jar "buildtools/out/spigot-$VER.jar" --work .bench/spigot --pregen 0
+      - name: Run the benchmark group
+        env:
+          GROUP: ${{ matrix.group }}
+          REPEATS: ${{ inputs.repeats || '5' }}
+          MEASURE: ${{ inputs.measure }}
+        run: |
+          WORK="--work paper=.bench/paper"
+          for sw in purpur leaf spigot; do
+            [ -f ".bench/$sw/meta.json" ] && WORK="$WORK --work $sw=.bench/$sw"
+          done
+          QUICK=""
+          case "$MEASURE" in ''|*[!0-9]*) ;; *) QUICK="--force-measure $MEASURE --force-warmup 15" ;; esac
+          case "$REPEATS" in ''|*[!0-9]*) echo "repeats must be a number"; exit 1 ;; esac
+          python bench/harness/bench.py run $WORK --group "$GROUP" --repeats "$REPEATS" --out out $QUICK
+      - name: Keep the fresh default configs
+        if: always()
+        run: |
+          for sw in paper purpur leaf spigot; do
+            [ -d ".bench/$sw/defaults" ] && mkdir -p out/defaults && cp -r ".bench/$sw/defaults" "out/defaults/$sw" || true
+            [ -f ".bench/$sw/meta.json" ] && cp ".bench/$sw/meta.json" "out/meta-$sw.json" || true
+            [ -d ".bench/$sw/logs" ] && mkdir -p out/logs && cp ".bench/$sw/logs/prepare.log" "out/logs/prepare-$sw.log" || true
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bench-${{ matrix.group }}-${{ matrix.version }}
+          path: out/
+          retention-days: 90
+
+  publish:
+    needs: bench
+    if: ${{ always() && needs.bench.result != 'cancelled' && (github.event_name == 'schedule' || inputs.publish) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml markdown
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: bench-*
+          path: artifacts
+      - name: Summarize, chart and update the guide
+        run: |
+          python bench/harness/analyze.py --in artifacts --out results/latest
+          python tools/collect_defaults.py artifacts results/defaults
+          python tools/render_results.py
+          python tools/check_text.py
+          python tools/build_site.py --check
+      - name: Commit the new numbers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results data guide README.md
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Benchmark results $(date -u +%F)"
+          git pull --rebase origin main
+          git push
+      - name: Redeploy the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main

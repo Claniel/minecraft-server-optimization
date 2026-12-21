@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:site_name" content="Minecraft Server Optimization Guide">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://claniel.github.io/minecraft-server-optimization/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="https://claniel.github.io/minecraft-server-optimization/social-preview.png">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{prefix}}/assets/icon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="{{prefix}}/sitemap.xml">
+<link rel="preload" href="{{prefix}}/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{prefix}}/assets/site.css">
+<script type="application/ld+json">{{jsonld}}</script>
+<script src="{{prefix}}/assets/site.js" defer></script>
+{{scripts}}
+</head>
+<body class="{{page_class}}" data-prefix="{{prefix}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="{{prefix}}/"><img src="{{prefix}}/assets/icon.svg" alt="" width="28" height="28"><span>MC Server Optimization</span></a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the guide</label>
+    <input id="q" type="search" placeholder="Search settings, plugins, flags" autocomplete="off" aria-controls="results">
+    <ul id="results" class="results" hidden></ul>
+  </div>
+  <a class="gh" href="{{repo}}">GitHub</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Guide sections">
+    <nav>{{nav}}</nav>
+  </aside>
+  <main id="main" class="content">
+    {{hero}}
+    <article>
+      {{pagehead}}
+      {{body}}
+      {{faq}}
+      <footer class="page-foot">
+        <p>Last changed {{modified}}. <a href="{{edit}}">Suggest a change on GitHub</a>.</p>
+      </footer>
+      {{prevnext}}
+    </article>
+  </main>
+  {{toc}}
+</div>
+<footer class="sitefoot">
+  <p>MIT licensed. Not affiliated with Mojang, Microsoft or PaperMC. Numbers come from our own benchmark runs on GitHub Actions; see <a href="{{prefix}}/benchmarks/">how we measure</a>.</p>
+</footer>
+</body>
+</html>

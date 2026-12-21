@@ -1,0 +1,15 @@
+{
+  "name": "Minecraft Server Optimization Guide",
+  "short": "MC Server Optimization",
+  "base_url": "https://claniel.github.io/minecraft-server-optimization",
+  "repo": "https://github.com/Claniel/minecraft-server-optimization",
+  "description": "A Minecraft server optimization guide where every setting is measured on real Paper servers with simulated players: MSPT, TPS, chunk generation and memory, with charts and raw data.",
+  "nav": [
+    {"title": "Start", "items": ["index", "checklists", "myths"]},
+    {"title": "Choose", "items": ["server-software", "hardware", "java"]},
+    {"title": "Config files", "items": ["config/server-properties", "config/bukkit-yml", "config/spigot-yml", "config/paper-global-yml", "config/paper-world-defaults-yml", "config/purpur-yml", "config/leaf-yml"]},
+    {"title": "Find the cause", "items": ["spark", "plugins", "pregeneration"]},
+    {"title": "Tools", "items": ["config-helper", "jvm-flags"]},
+    {"title": "Data", "items": ["benchmarks", "faq"]}
+  ]
+}

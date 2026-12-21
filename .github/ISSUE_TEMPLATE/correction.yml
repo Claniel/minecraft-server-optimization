@@ -1,0 +1,24 @@
+name: Correction
+description: Something in the guide or the data is wrong or out of date
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      placeholder: https://claniel.github.io/minecraft-server-optimization/config/spigot-yml/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link to official docs, a default config, source code or a measurement.
+    validations:
+      required: true

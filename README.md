@@ -1,0 +1,114 @@
+# Minecraft Server Optimization Guide, measured
+
+**Fix lag and raise TPS on Paper, Purpur, Spigot and Leaf with settings that were tested on real servers, not copied from a forum.** Every recommendation in this guide links to a benchmark: a real Paper server in GitHub Actions, simulated players, five runs per setting, the variance shown, and a plain "no measurable change" where a popular tip does nothing.
+
+[![License: MIT](https://img.shields.io/github/license/Claniel/minecraft-server-optimization)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Claniel/minecraft-server-optimization?include_prereleases)](https://github.com/Claniel/minecraft-server-optimization/releases)
+[![CI](https://github.com/Claniel/minecraft-server-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/Claniel/minecraft-server-optimization/actions/workflows/ci.yml)
+[![Benchmarks](https://github.com/Claniel/minecraft-server-optimization/actions/workflows/benchmark.yml/badge.svg)](https://github.com/Claniel/minecraft-server-optimization/actions/workflows/benchmark.yml)
+
+**Read it as a website: [claniel.github.io/minecraft-server-optimization](https://claniel.github.io/minecraft-server-optimization/)**
+
+[![The guide's home page: how much of the 50 ms tick budget each setting saves](docs/screenshot.png)](https://claniel.github.io/minecraft-server-optimization/)
+
+## Start here
+
+| I want to... | Go to |
+|---|---|
+| Get config snippets for my server size, playstyle and plugins | [Config helper](https://claniel.github.io/minecraft-server-optimization/config-helper/) |
+| Get a start script with the right heap and JVM flags | [JVM flags calculator](https://claniel.github.io/minecraft-server-optimization/jvm-flags/) |
+| Fix lag that is happening right now | [Checklists](guide/checklists.md) and [Using spark](guide/spark.md) |
+| Choose between Paper, Purpur, Leaf, Spigot and Folia | [Server software](guide/server-software.md) |
+| See the raw numbers | [How we measure](guide/benchmarks.md) and [results/latest](results/latest/) |
+
+Or download the data in one command:
+
+```bash
+curl -fsSLO https://claniel.github.io/minecraft-server-optimization/data/recommendations.json
+```
+
+## What the benchmarks show
+
+The strongest measured effects on the newest Paper version. This table updates itself after every weekly run.
+
+<!-- results:headline -->
+_The first benchmark run has not finished yet. Until then every recommendation links its primary source._
+<!-- /results -->
+
+## The guide
+
+**Choose**
+- [Server software](guide/server-software.md): Paper, Purpur, Leaf, Spigot, Folia, DivineMC, Canvas and which forks are dead (Pufferfish, Airplane)
+- [Hardware and hosting](guide/hardware.md): why single core speed matters, how much RAM, what to ask a host
+- [Java version and JVM flags](guide/java.md): Aikar's flags vs Java defaults vs generational ZGC, heap vs container memory
+
+**Config files, option by option**, each with the default, a suggested range, how much it changes gameplay and what we measured:
+- [server.properties](guide/config/server-properties.md): view-distance, simulation-distance
+- [bukkit.yml](guide/config/bukkit-yml.md): spawn-limits, ticks-per
+- [spigot.yml](guide/config/spigot-yml.md): entity-activation-range, entity-tracking-range, merge-radius
+- [paper-global.yml](guide/config/paper-global-yml.md): chunk loading, chunk system, spark
+- [paper-world-defaults.yml](guide/config/paper-world-defaults-yml.md): redstone, hoppers, explosions, despawn ranges
+- [purpur.yml](guide/config/purpur-yml.md): villager lobotomize and search radius
+- [Leaf](guide/config/leaf-yml.md): leaf-global.yml async options and DAB
+
+**Find the cause**
+- [Using spark](guide/spark.md): profiler, lag spikes, memory
+- [Plugins that cause lag](guide/plugins.md): WorldGuard, CoreProtect, Dynmap, BlueMap, squaremap, mcMMO, Jobs, ItemsAdder, Oraxen, ModelEngine, MythicMobs, LuckPerms, EssentialsX, Citizens, Geyser, Floodgate, DiscordSRV, Chunky, ViaVersion
+- [Pregeneration with Chunky](guide/pregeneration.md)
+- [Common myths](guide/myths.md) and the [FAQ](guide/faq.md)
+
+## How the benchmark works
+
+- Downloads the newest stable **Paper 26.x** and **Paper 1.21.11** (plus Purpur, Leaf and Spigot for the software comparison) and starts them in offline mode on `127.0.0.1` inside the runner.
+- Connects 2 to 8 simulated players ([bench/bots](bench/bots/)) and builds the same test every time with a small plugin ([bench/probe](bench/probe/)): players flying into new terrain, players on the ground at night, mob pens, item drops, hopper loops, redstone grids, TNT.
+- Records every tick's duration, main thread CPU time, entities, chunks, heap and garbage collection pauses, and cross checks with spark.
+- Runs every variant **5 times in rotating order** and only reports a difference when a permutation test gives p < 0.05 **and** the gap is larger than twice the baseline's standard deviation.
+- Publishes [summary.json](results/latest/summary.json), CSV files and SVG charts with the date and versions, every Sunday and on demand.
+
+Details and limits: [How we measure](guide/benchmarks.md).
+
+### Run it on your own fork
+
+```bash
+gh workflow run benchmark.yml -R YOUR_NAME/minecraft-server-optimization -f groups=redstone,hoppers -f repeats=5
+```
+
+The bot client has `127.0.0.1` written into its code with no option to change it. It is a measuring tool for a server the workflow starts itself, not something to point at other people's servers.
+
+## Machine readable data
+
+| File | What it holds | Schema |
+|---|---|---|
+| [data/recommendations.json](data/recommendations.json) | Every setting: file, YAML path, default, suggested value or range, per playstyle and player count values, gameplay impact, sources, measured effect | [recommendations.schema.json](data/schema/recommendations.schema.json) |
+| [data/plugin-profiles.json](data/plugin-profiles.json) | 21 popular plugins: lag sources, helpful options, doc links, maintenance and Folia status | [plugin-profiles.schema.json](data/schema/plugin-profiles.schema.json) |
+| [results/latest/summary.json](results/latest/summary.json) | Every benchmark group, variant and metric with per run values | |
+| [results/defaults/](results/defaults/) | Config files exactly as fresh servers write them | |
+
+They are versioned with `schema_version`, published on the site under `/data/`, and MIT licensed, so plugins and tools can read them directly.
+
+## FAQ
+
+**What is the single most effective setting?**
+For most survival servers, `simulation-distance` in server.properties. See the [measured results](guide/benchmarks.md#simulation-distance) and use [spark](guide/spark.md) to find what else is expensive on your server.
+
+**Do Aikar's flags still help in 2026?**
+PaperMC still recommends them. The [JVM benchmark](guide/benchmarks.md#jvm-flags) compares them with plain Java defaults and generational ZGC on the same load.
+
+**Is this based on other optimization guides?**
+No. Everything here is written from primary sources: the PaperMC, Purpur, Leaf, spark and Chunky documentation, Java documentation, the default config files, and our own measurements.
+
+More in the [FAQ](guide/faq.md).
+
+## Related projects
+
+- [Minecraft Server Agent Skills](https://github.com/Claniel/minecraft-server-agent-skills): skills that teach AI coding agents to set up Paper servers, fix lag with spark and read crash logs. Its lag fix skill points here for measured settings.
+- In-server stress test plugin: coming soon. Fake players that walk, build and fight, to load test your own server before launch.
+- Auto advisor plugin: coming soon. Reads `data/recommendations.json` and `data/plugin-profiles.json` and checks your configs and plugins against them.
+
+## Contributing
+
+Corrections, new settings, plugin profiles and new benchmark tests are welcome. Every claim needs a primary source or a measurement. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). Not affiliated with Mojang, Microsoft or PaperMC. Minecraft is a trademark of Mojang Synergies AB.

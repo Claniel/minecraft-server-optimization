@@ -1,0 +1,8 @@
+target/
+__pycache__/
+*.pyc
+node_modules/
+/work/
+/_site/
+/.bench/
+site/generated/

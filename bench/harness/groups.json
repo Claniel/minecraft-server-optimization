@@ -1,0 +1,657 @@
+{
+ "about": "Benchmark groups. The first variant of each group is the baseline the others are compared with. Settings are applied on top of the server's own fresh defaults. W = spigot.yml world-settings.default.",
+ "groups": [
+  {
+   "id": "smoke",
+   "title": "Harness smoke test",
+   "scenario": "survival",
+   "world": "static",
+   "bots": 2,
+   "warmup_s": 10,
+   "measure_s": 15,
+   "smoke_only": true,
+   "variants": [
+    {
+     "id": "default",
+     "label": "defaults"
+    }
+   ]
+  },
+  {
+   "id": "view-distance",
+   "title": "view-distance while players explore new terrain",
+   "scenario": "explore",
+   "world": "fresh",
+   "bots": 6,
+   "params": {
+    "speed": 8
+   },
+   "warmup_s": 20,
+   "measure_s": 75,
+   "settings": {
+    "server.properties": {
+     "simulation-distance": 5
+    }
+   },
+   "note": "simulation-distance is fixed at 5 for every variant, so only the view distance changes.",
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "process_cpu_cores",
+    "chunks_avg",
+    "new_chunks_per_s",
+    "heap_used_avg_mb"
+   ],
+   "variants": [
+    {
+     "id": "vd10",
+     "label": "view-distance 10 (default)",
+     "baseline": true
+    },
+    {
+     "id": "vd6",
+     "label": "view-distance 6",
+     "settings": {
+      "server.properties": {
+       "view-distance": 6
+      }
+     }
+    },
+    {
+     "id": "vd8",
+     "label": "view-distance 8",
+     "settings": {
+      "server.properties": {
+       "view-distance": 8
+      }
+     }
+    },
+    {
+     "id": "vd12",
+     "label": "view-distance 12",
+     "settings": {
+      "server.properties": {
+       "view-distance": 12
+      }
+     }
+    },
+    {
+     "id": "vd16",
+     "label": "view-distance 16",
+     "settings": {
+      "server.properties": {
+       "view-distance": 16
+      }
+     }
+    }
+   ],
+   "table_metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "process_cpu_cores",
+    "heap_used_avg_mb"
+   ]
+  },
+  {
+   "id": "simulation-distance",
+   "title": "simulation-distance with players spread out at night",
+   "scenario": "survival",
+   "world": "static",
+   "bots": 8,
+   "params": {
+    "radius": 200
+   },
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick",
+    "entities_avg",
+    "chunks_avg"
+   ],
+   "variants": [
+    {
+     "id": "sd10",
+     "label": "simulation-distance 10 (default)",
+     "baseline": true
+    },
+    {
+     "id": "sd8",
+     "label": "simulation-distance 8",
+     "settings": {
+      "server.properties": {
+       "simulation-distance": 8
+      }
+     }
+    },
+    {
+     "id": "sd6",
+     "label": "simulation-distance 6",
+     "settings": {
+      "server.properties": {
+       "simulation-distance": 6
+      }
+     }
+    },
+    {
+     "id": "sd4",
+     "label": "simulation-distance 4",
+     "settings": {
+      "server.properties": {
+       "simulation-distance": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "entity-activation",
+   "title": "Entity activation range around crowded mob pens",
+   "scenario": "farm",
+   "world": "static",
+   "bots": 4,
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick",
+    "entities_avg"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "Spigot defaults (animals 32, monsters 32, villagers 32)",
+     "baseline": true
+    },
+    {
+     "id": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.entity-activation-range.animals": 16,
+       "world-settings.default.entity-activation-range.monsters": 24,
+       "world-settings.default.entity-activation-range.raiders": 48,
+       "world-settings.default.entity-activation-range.misc": 8,
+       "world-settings.default.entity-activation-range.water": 8,
+       "world-settings.default.entity-activation-range.villagers": 16
+      }
+     }
+    },
+    {
+     "id": "moderate-villagers",
+     "label": "the same, plus tick-inactive-villagers false",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.entity-activation-range.animals": 16,
+       "world-settings.default.entity-activation-range.monsters": 24,
+       "world-settings.default.entity-activation-range.raiders": 48,
+       "world-settings.default.entity-activation-range.misc": 8,
+       "world-settings.default.entity-activation-range.water": 8,
+       "world-settings.default.entity-activation-range.villagers": 16,
+       "world-settings.default.entity-activation-range.tick-inactive-villagers": false
+      }
+     }
+    },
+    {
+     "id": "collisions2",
+     "label": "max-entity-collisions 2 (Paper)",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "collisions.max-entity-collisions": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "entity-tracking",
+   "title": "Entity tracking range around mob pens",
+   "scenario": "farm",
+   "world": "static",
+   "bots": 4,
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick",
+    "process_cpu_cores"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "Spigot defaults (players 128, animals 96, monsters 96)",
+     "baseline": true
+    },
+    {
+     "id": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.entity-tracking-range.players": 64,
+       "world-settings.default.entity-tracking-range.animals": 48,
+       "world-settings.default.entity-tracking-range.monsters": 48,
+       "world-settings.default.entity-tracking-range.misc": 32,
+       "world-settings.default.entity-tracking-range.other": 32
+      }
+     }
+    },
+    {
+     "id": "broadcast50",
+     "label": "entity-broadcast-range-percentage 50",
+     "settings": {
+      "server.properties": {
+       "entity-broadcast-range-percentage": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mob-spawning",
+   "title": "Mob caps, spawn rate and despawn ranges with natural spawning",
+   "scenario": "survival",
+   "world": "static",
+   "bots": 8,
+   "params": {
+    "radius": 200
+   },
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick",
+    "entities_avg",
+    "mobs_end"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "defaults (monsters 70, animals 10)",
+     "baseline": true
+    },
+    {
+     "id": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "settings": {
+      "bukkit.yml": {
+       "spawn-limits.monsters": 50,
+       "spawn-limits.animals": 8,
+       "spawn-limits.water-animals": 3,
+       "spawn-limits.water-ambient": 3,
+       "spawn-limits.water-underground-creature": 3,
+       "spawn-limits.axolotls": 3,
+       "spawn-limits.ambient": 1
+      }
+     }
+    },
+    {
+     "id": "ticks10",
+     "label": "ticks-per monster-spawns 10",
+     "settings": {
+      "bukkit.yml": {
+       "ticks-per.monster-spawns": 10
+      }
+     }
+    },
+    {
+     "id": "despawn",
+     "label": "monster despawn soft 28, hard 96 (Paper)",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "entities.spawning.despawn-ranges.monster.soft": 28,
+       "entities.spawning.despawn-ranges.monster.hard": 96
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "merge-radius",
+   "title": "Item and experience orb merge radius under a stream of drops",
+   "scenario": "drops",
+   "world": "static",
+   "bots": 4,
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick",
+    "entities_avg",
+    "items_end",
+    "orbs_end"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "item 0.5, exp -1 (defaults)",
+     "baseline": true
+    },
+    {
+     "id": "r25",
+     "label": "item 2.5, exp 3",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.merge-radius.item": 2.5,
+       "world-settings.default.merge-radius.exp": 3.0
+      }
+     }
+    },
+    {
+     "id": "r4",
+     "label": "item 4, exp 6",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.merge-radius.item": 4.0,
+       "world-settings.default.merge-radius.exp": 6.0
+      }
+     }
+    }
+   ],
+   "table_metrics": [
+    "mspt_mean",
+    "main_cpu_ms_per_tick",
+    "items_end",
+    "orbs_end"
+   ]
+  },
+  {
+   "id": "hoppers",
+   "title": "Hopper loops, with and without a plugin listening to hopper moves",
+   "scenario": "hoppers",
+   "world": "static",
+   "bots": 4,
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "defaults, no plugin listening",
+     "baseline": true
+    },
+    {
+     "id": "listener",
+     "label": "a plugin listens to InventoryMoveItemEvent",
+     "commands": [
+      "bench listener on"
+     ]
+    },
+    {
+     "id": "listener-disable",
+     "label": "listener present, hopper.disable-move-event true",
+     "commands": [
+      "bench listener on"
+     ],
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "hopper.disable-move-event": true
+      }
+     }
+    },
+    {
+     "id": "occluding",
+     "label": "hopper.ignore-occluding-blocks true",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "hopper.ignore-occluding-blocks": true
+      }
+     }
+    },
+    {
+     "id": "check8",
+     "label": "ticks-per hopper-check 8",
+     "settings": {
+      "spigot.yml": {
+       "world-settings.default.ticks-per.hopper-check": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "redstone",
+   "title": "Redstone implementation on large dust grids",
+   "scenario": "redstone",
+   "world": "static",
+   "bots": 2,
+   "params": {
+    "grids": 8,
+    "size": 16,
+    "period": 4
+   },
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "main_cpu_ms_per_tick"
+   ],
+   "variants": [
+    {
+     "id": "vanilla",
+     "label": "VANILLA (default)",
+     "baseline": true
+    },
+    {
+     "id": "eigencraft",
+     "label": "EIGENCRAFT",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "misc.redstone-implementation": "EIGENCRAFT"
+      }
+     }
+    },
+    {
+     "id": "alternate",
+     "label": "ALTERNATE_CURRENT",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "misc.redstone-implementation": "ALTERNATE_CURRENT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "explosions",
+   "title": "TNT clusters on real terrain",
+   "scenario": "tnt",
+   "world": "static",
+   "bots": 2,
+   "params": {
+    "count": 16,
+    "period": 60
+   },
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "mspt_max",
+    "main_cpu_ms_per_tick"
+   ],
+   "variants": [
+    {
+     "id": "default",
+     "label": "optimize-explosions false (default)",
+     "baseline": true
+    },
+    {
+     "id": "optimized",
+     "label": "optimize-explosions true",
+     "settings": {
+      "config/paper-world-defaults.yml": {
+       "environment.optimize-explosions": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pregeneration",
+   "title": "Exploring a fresh world vs a world pregenerated with Chunky",
+   "scenario": "explore",
+   "bots": 6,
+   "params": {
+    "speed": 8
+   },
+   "warmup_s": 20,
+   "measure_s": 75,
+   "pregen_radius": 1088,
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "mspt_p99",
+    "process_cpu_cores",
+    "new_chunks_per_s"
+   ],
+   "variants": [
+    {
+     "id": "fresh",
+     "label": "fresh world, chunks generated while playing",
+     "world": "fresh",
+     "baseline": true
+    },
+    {
+     "id": "pregenerated",
+     "label": "world pregenerated with Chunky",
+     "world": "static"
+    }
+   ],
+   "table_metrics": [
+    "mspt_mean",
+    "mspt_p99",
+    "process_cpu_cores",
+    "new_chunks_per_s"
+   ]
+  },
+  {
+   "id": "jvm-flags",
+   "title": "JVM flags with a 4 GB heap under mixed load",
+   "scenario": "mixed",
+   "world": "fresh",
+   "bots": 8,
+   "params": {
+    "speed": 8,
+    "radius": 200
+   },
+   "heap": "4G",
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "mspt_p99",
+    "mspt_max",
+    "gc_pause_total_ms",
+    "gc_pause_max_ms",
+    "rss_over_heap_mb",
+    "process_cpu_cores"
+   ],
+   "variants": [
+    {
+     "id": "recommended",
+     "label": "Aikar's flags (what the PaperMC API recommends)",
+     "flags": "recommended",
+     "baseline": true
+    },
+    {
+     "id": "defaults",
+     "label": "Java defaults (G1, only -Xms and -Xmx)",
+     "flags": "java-defaults"
+    },
+    {
+     "id": "zgc",
+     "label": "Generational ZGC (-XX:+UseZGC)",
+     "flags": "zgc"
+    },
+    {
+     "id": "compact",
+     "label": "Java defaults plus compact object headers",
+     "flags": "compact-headers",
+     "min_java": 25
+    }
+   ],
+   "table_metrics": [
+    "mspt_mean",
+    "mspt_p99",
+    "gc_pause_max_ms",
+    "rss_over_heap_mb",
+    "process_cpu_cores"
+   ]
+  },
+  {
+   "id": "java-version",
+   "title": "Java 21 vs Java 25 on Paper 1.21.11",
+   "scenario": "mixed",
+   "world": "fresh",
+   "bots": 8,
+   "params": {
+    "speed": 8,
+    "radius": 200
+   },
+   "only_versions": [
+    "1.21"
+   ],
+   "metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "mspt_p99",
+    "gc_pause_total_ms",
+    "process_cpu_cores"
+   ],
+   "variants": [
+    {
+     "id": "java21",
+     "label": "Java 21",
+     "java": 21,
+     "baseline": true
+    },
+    {
+     "id": "java25",
+     "label": "Java 25",
+     "java": 25
+    }
+   ]
+  },
+  {
+   "id": "server-software",
+   "title": "Paper, Purpur, Leaf and Spigot under the same load",
+   "scenario": "mixed",
+   "world": "fresh",
+   "bots": 8,
+   "params": {
+    "speed": 8,
+    "radius": 200
+   },
+   "metrics": [
+    "main_cpu_ms_per_tick",
+    "mspt_mean",
+    "mspt_p95",
+    "process_cpu_cores",
+    "tps"
+   ],
+   "primary": "main_cpu_ms_per_tick",
+   "variants": [
+    {
+     "id": "paper",
+     "label": "Paper",
+     "software": "paper",
+     "baseline": true
+    },
+    {
+     "id": "purpur",
+     "label": "Purpur",
+     "software": "purpur"
+    },
+    {
+     "id": "leaf",
+     "label": "Leaf",
+     "software": "leaf"
+    },
+    {
+     "id": "spigot",
+     "label": "Spigot",
+     "software": "spigot"
+    }
+   ],
+   "table_metrics": [
+    "main_cpu_ms_per_tick",
+    "mspt_mean",
+    "process_cpu_cores",
+    "tps"
+   ]
+  }
+ ]
+}

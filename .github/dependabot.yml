@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: maven
+    directory: /bench/probe
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "io.papermc.paper:paper-api"
+  - package-ecosystem: npm
+    directory: /bench/bots
+    schedule:
+      interval: monthly
