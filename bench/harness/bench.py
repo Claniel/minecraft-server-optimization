@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 import download  # noqa: E402
+import memory  # noqa: E402
 import stats  # noqa: E402
 
 HOST = "127.0.0.1"  # never anything else: the harness only talks to the server it started
@@ -311,17 +312,6 @@ def wait_bots(srv, count, since, timeout=180):
     raise TimeoutError(f"only {srv.count(r'BENCH-JOIN bot', since)} of {count} bots joined")
 
 
-def process_rss_mb(pid):
-    """Resident memory of the server process (Linux), to show how much more than the heap it needs."""
-    try:
-        for line in open(f"/proc/{pid}/status"):
-            if line.startswith("VmRSS:"):
-                return round(int(line.split()[1]) / 1024, 0)
-    except OSError:
-        pass
-    return None
-
-
 def client_for(mc_version):
     return NATIVE_CLIENT.get(mc_version, NEWEST_CLIENT)
 
@@ -363,14 +353,16 @@ def cmd_prepare(a):
 
     shutil.copy(a.probe, os.path.join(tpl, "plugins", "BenchProbe.jar"))
     plugins = []
+    # Plain Spigot cannot load jars that only carry a paper-plugin.yml, so it gets the Bukkit builds.
+    loaders = ("bukkit", "spigot") if a.software == "spigot" else ("paper", "bukkit", "spigot")
     client = client_for(meta["version"])
     if client != meta["version"]:
         # ViaBackwards (on top of ViaVersion) lets the older protocol of the bot client join a newer server.
         for slug in ("viaversion", "viabackwards"):
-            plugins.append(download.modrinth_plugin(slug, meta["version"], os.path.join(tpl, "plugins")))
+            plugins.append(download.modrinth_plugin(slug, meta["version"], os.path.join(tpl, "plugins"), loaders))
     chunky = None
     if a.pregen > 0:
-        chunky = download.modrinth_plugin("chunky", meta["version"], os.path.join(tpl, "plugins"))
+        chunky = download.modrinth_plugin("chunky", meta["version"], os.path.join(tpl, "plugins"), loaders)
     meta["plugins"] = plugins
     meta["client_version"] = client
 
@@ -483,7 +475,7 @@ def one_run(work_by_sw, group, variant, repeat, order, out, args):
     log(f"run {tag}: {sw} {meta['version']} java {java_full} flags={flags_label} heap={heap} bots={bots}")
     srv, startup = start_server(run_dir, java, heap, flags, os.path.join(logs, tag + ".server.log"))
     bot_proc = None
-    rss_mb = None
+    rss_mb = heap_res_mb = None
     try:
         mark = srv.mark()
         bot_proc = start_bots(bots, meta.get("client_version", client_for(meta["version"])),
@@ -503,7 +495,7 @@ def one_run(work_by_sw, group, variant, repeat, order, out, args):
         name = f"{tag}.json"
         srv.send(f"bench measure stop {name}")
         srv.wait_for(r"BENCH-SAVED " + re.escape(name), 120, mark)
-        rss_mb = process_rss_mb(srv.p.pid)
+        rss_mb, heap_res_mb = memory.sample(srv.p.pid, java)
         cross = srv.mark()
         srv.send("spark tps")
         srv.send("mspt")
@@ -528,10 +520,11 @@ def one_run(work_by_sw, group, variant, repeat, order, out, args):
         "bots_kicked": kicked, "client_version": meta.get("client_version"),
         "plugins": [p["plugin"] + " " + p["version"] for p in meta.get("plugins", [])],
         "rss_mb": rss_mb,
-        # Resident memory minus the heap the JVM has committed. Without AlwaysPreTouch the heap is not all
-        # committed, so subtracting -Xmx would understate the memory the JVM needs outside the heap.
+        # Memory outside the Java heap: resident memory minus the resident pages of the heap mappings
+        # (see memory.py). This is what a container limit must leave free above -Xmx.
         "heap_committed_mb": probe.get("heap_committed_mb"),
-        "rss_over_heap_mb": round(rss_mb - probe["heap_committed_mb"], 0) if rss_mb and probe.get("heap_committed_mb") else None,
+        "heap_resident_mb": heap_res_mb,
+        "rss_over_heap_mb": rss_mb - heap_res_mb if rss_mb is not None and heap_res_mb is not None else None,
         "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "crosscheck": spark_lines,
     })

@@ -92,7 +92,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 - **Direct buffers**: memory Netty uses for networking.
 - **GC data structures** and native libraries.
 
-Our benchmark records the resident memory of the server process next to the heap size in every run, and reports "memory above the heap" in the JVM table above. Use that number when you size a container or a panel limit:
+Our benchmark records the resident memory of the server process in every run and subtracts only the pages of the heap itself (it finds the heap mappings in `/proc/PID/smaps`), so the result stays honest even when the heap is not pre-touched. It reports this as "memory above the heap" in the JVM table above. Use that number when you size a container or a panel limit:
 
 ```
 container or panel limit  >=  -Xmx  +  measured overhead  +  a safety margin
