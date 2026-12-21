@@ -19,12 +19,12 @@
   },
   {
    "id": "view-distance",
-   "title": "view-distance while players explore new terrain",
+   "title": "view-distance while players fly through a pregenerated world",
    "scenario": "explore",
-   "world": "fresh",
+   "world": "static",
    "bots": 6,
    "params": {
-    "speed": 8
+    "speed": 6
    },
    "warmup_s": 20,
    "measure_s": 75,
@@ -33,7 +33,7 @@
      "simulation-distance": 5
     }
    },
-   "note": "simulation-distance is fixed at 5 for every variant, so only the view distance changes.",
+   "note": "simulation-distance is fixed at 5 for every variant, so only the view distance changes. The world is pregenerated, so the test measures loading, sending and keeping chunks, not generating them (see the pregeneration test for that).",
    "metrics": [
     "mspt_mean",
     "mspt_p95",
@@ -90,12 +90,13 @@
     "mspt_p95",
     "process_cpu_cores",
     "heap_used_avg_mb"
-   ]
+   ],
+   "pregen_radius": 1088
   },
   {
    "id": "simulation-distance",
-   "title": "simulation-distance with players spread out at night",
-   "scenario": "survival",
+   "title": "simulation-distance with animal pens spread around each player, at night",
+   "scenario": "town",
    "world": "static",
    "bots": 8,
    "params": {
@@ -141,7 +142,8 @@
       }
      }
     }
-   ]
+   ],
+   "note": "Each player has 20 small animal pens (10 animals each) at 24 to 152 blocks from the base, plus natural mob spawning. Pens outside the simulation distance stop ticking."
   },
   {
    "id": "entity-activation",
@@ -492,10 +494,10 @@
    "measure_s": 75,
    "pregen_radius": 1088,
    "metrics": [
-    "mspt_mean",
-    "mspt_p95",
-    "mspt_p99",
     "process_cpu_cores",
+    "mspt_mean",
+    "mspt_p99",
+    "chunks_avg",
     "new_chunks_per_s"
    ],
    "variants": [
@@ -512,20 +514,22 @@
     }
    ],
    "table_metrics": [
-    "mspt_mean",
-    "mspt_p99",
     "process_cpu_cores",
+    "mspt_mean",
+    "chunks_avg",
     "new_chunks_per_s"
-   ]
+   ],
+   "primary": "process_cpu_cores",
+   "note": "On Paper, chunk generation runs on worker threads, so the main thread barely notices it. The cost shows up as CPU use, and in a fresh world players outrun generation and see missing terrain."
   },
   {
    "id": "jvm-flags",
    "title": "JVM flags with a 4 GB heap under mixed load",
    "scenario": "mixed",
-   "world": "fresh",
+   "world": "static",
    "bots": 8,
    "params": {
-    "speed": 8,
+    "speed": 6,
     "radius": 200
    },
    "heap": "4G",
@@ -569,16 +573,17 @@
     "gc_pause_max_ms",
     "rss_over_heap_mb",
     "process_cpu_cores"
-   ]
+   ],
+   "pregen_radius": 1088
   },
   {
    "id": "java-version",
    "title": "Java 21 vs Java 25 on Paper 1.21.11",
    "scenario": "mixed",
-   "world": "fresh",
+   "world": "static",
    "bots": 8,
    "params": {
-    "speed": 8,
+    "speed": 6,
     "radius": 200
    },
    "only_versions": [
@@ -603,16 +608,17 @@
      "label": "Java 25",
      "java": 25
     }
-   ]
+   ],
+   "pregen_radius": 1088
   },
   {
    "id": "server-software",
    "title": "Paper, Purpur, Leaf and Spigot under the same load",
    "scenario": "mixed",
-   "world": "fresh",
+   "world": "static",
    "bots": 8,
    "params": {
-    "speed": 8,
+    "speed": 6,
     "radius": 200
    },
    "metrics": [
@@ -651,7 +657,8 @@
     "mspt_mean",
     "process_cpu_cores",
     "tps"
-   ]
+   ],
+   "pregen_radius": 1088
   }
  ]
 }

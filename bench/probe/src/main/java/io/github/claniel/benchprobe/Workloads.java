@@ -134,6 +134,7 @@ final class Workloads {
                 survival(w, bots.subList(half, bots.size()), p);
             }
             case "farm" -> farm(w, bots, p);
+            case "town" -> town(w, bots, p);
             case "drops" -> drops(w, bots, p);
             case "hoppers" -> hoppers(w, bots, p);
             case "redstone" -> redstone(w, bots, p);
@@ -279,6 +280,32 @@ final class Workloads {
             spawnMany(w, bx - 5, y, bz - 77, 11, animals * 6 / 10, Pig.class, random);
             spawnMany(w, bx - 5, y, bz - 77, 11, animals * 6 / 10, Chicken.class, random);
         });
+    }
+
+    private static final List<Class<? extends Entity>> TOWN_ANIMALS = List.of(Cow.class, Sheep.class, Pig.class, Chicken.class);
+
+    // Players on the ground at night, each with animal pens spread around the base out to about 150 blocks:
+    // a settled survival world where builds and farms sit at different distances from the players.
+    private void town(World w, List<Player> bots, Map<String, String> p) {
+        survival(w, bots, p);
+        int radius = num(p, "radius", 200);
+        int perPen = num(p, "animals", 10);
+        int[] rings = {24, 56, 88, 120, 152};
+        int n = bots.size();
+        for (int i = 0; i < n; i++) {
+            int[] xz = base(i, n, radius);
+            for (int r = 0; r < rings.length; r++) {
+                for (int d = 0; d < 4; d++) {
+                    int px = xz[0] + (d == 0 ? rings[r] : d == 2 ? -rings[r] : 0) - 4;
+                    int pz = xz[1] + (d == 1 ? rings[r] : d == 3 ? -rings[r] : 0) - 4;
+                    Class<? extends Entity> type = TOWN_ANIMALS.get((r + d) % TOWN_ANIMALS.size());
+                    withChunk(w, px, pz, c -> {
+                        box(w, px, SKY - 1, pz, 9, 9, Material.GLASS, 2);
+                        spawnMany(w, px, SKY - 1, pz, 9, perPen, type, random);
+                    });
+                }
+            }
+        }
     }
 
     private static final Material[] DROPS = {Material.COBBLESTONE, Material.DIRT, Material.STRING, Material.BONE,

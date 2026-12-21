@@ -59,7 +59,7 @@ Your speed depends on the CPU and disk. Disk use grows with the area: four times
 
 ## Measured: fresh world vs pregenerated
 
-Six players fly outward at about 8 blocks per second, once through a fresh world and once through the same world pregenerated with Chunky:
+Six players fly outward at about 8 blocks per second, once through a fresh world and once through the same world pregenerated with Chunky. On Paper the generation work runs on worker threads, so look at the CPU column and at how many chunks are loaded around the players, not only at tick time:
 
 <!-- results:pregeneration -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
