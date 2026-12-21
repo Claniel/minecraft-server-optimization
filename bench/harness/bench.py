@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -312,6 +313,24 @@ def wait_bots(srv, count, since, timeout=180):
     raise TimeoutError(f"only {srv.count(r'BENCH-JOIN bot', since)} of {count} bots joined")
 
 
+def plugin_for(software, slug, mc_version, dest):
+    """Download a plugin from Modrinth. Plain Spigot cannot load a jar that only has a paper-plugin.yml,
+    so it gets the Bukkit build when the project has one, else a jar that still carries a plugin.yml."""
+    if software != "spigot":
+        return download.modrinth_plugin(slug, mc_version, dest)
+    try:
+        return download.modrinth_plugin(slug, mc_version, dest, ("bukkit", "spigot"))
+    except SystemExit:
+        pass
+    info = download.modrinth_plugin(slug, mc_version, dest)
+    path = os.path.join(dest, info["file"])
+    with zipfile.ZipFile(path) as z:
+        if "plugin.yml" not in z.namelist():
+            os.remove(path)
+            raise SystemExit(f"{slug}: no build for {mc_version} that plain Spigot can load")
+    return info
+
+
 def client_for(mc_version):
     return NATIVE_CLIENT.get(mc_version, NEWEST_CLIENT)
 
@@ -353,16 +372,15 @@ def cmd_prepare(a):
 
     shutil.copy(a.probe, os.path.join(tpl, "plugins", "BenchProbe.jar"))
     plugins = []
-    # Plain Spigot cannot load jars that only carry a paper-plugin.yml, so it gets the Bukkit builds.
-    loaders = ("bukkit", "spigot") if a.software == "spigot" else ("paper", "bukkit", "spigot")
+    plugin_dir = os.path.join(tpl, "plugins")
     client = client_for(meta["version"])
     if client != meta["version"]:
         # ViaBackwards (on top of ViaVersion) lets the older protocol of the bot client join a newer server.
         for slug in ("viaversion", "viabackwards"):
-            plugins.append(download.modrinth_plugin(slug, meta["version"], os.path.join(tpl, "plugins"), loaders))
+            plugins.append(plugin_for(a.software, slug, meta["version"], plugin_dir))
     chunky = None
     if a.pregen > 0:
-        chunky = download.modrinth_plugin("chunky", meta["version"], os.path.join(tpl, "plugins"), loaders)
+        chunky = plugin_for(a.software, "chunky", meta["version"], plugin_dir)
     meta["plugins"] = plugins
     meta["client_version"] = client
 

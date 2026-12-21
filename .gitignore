@@ -6,3 +6,5 @@ node_modules/
 /_site/
 /.bench/
 site/generated/
+/artifacts/
+/artifacts-reused/

@@ -22,6 +22,9 @@ on:
         description: "Commit the results and redeploy the site"
         type: boolean
         default: true
+      reuse_run:
+        description: "Run id of an earlier benchmark run whose results to publish too, for groups this run does not repeat (empty = none)"
+        default: ""
   schedule:
     - cron: "23 2 * * 0"   # every Sunday: new Paper builds, new Java updates
 
@@ -101,21 +104,38 @@ jobs:
           VERSION: ${{ matrix.version }}
           PREGEN: ${{ matrix.pregen }}
         run: python bench/harness/bench.py prepare --software paper --version "$VERSION" --work .bench/paper --pregen "$PREGEN"
-      - name: Prepare Purpur, Leaf and Spigot
+      - name: Prepare Purpur and Leaf
+        if: contains(join(matrix.software, ','), 'spigot')
+        env:
+          PREGEN: ${{ matrix.pregen }}
+        run: |
+          VER=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["version"])')
+          python bench/harness/bench.py prepare --software purpur --version "$VER" --work .bench/purpur --pregen "$PREGEN"
+          python bench/harness/bench.py prepare --software leaf --version "$VER" --work .bench/leaf --pregen "$PREGEN"
+      - name: Prepare Spigot (BuildTools)
+        # If Spigot cannot be built or started, the other servers are still measured and the job fails at the end.
         if: contains(join(matrix.software, ','), 'spigot')
         env:
           PREGEN: ${{ matrix.pregen }}
         run: |
           VER=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["version"])')
           JMIN=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["java_minimum"])')
-          python bench/harness/bench.py prepare --software purpur --version "$VER" --work .bench/purpur --pregen "$PREGEN"
-          python bench/harness/bench.py prepare --software leaf --version "$VER" --work .bench/leaf --pregen "$PREGEN"
+          JAVA="$(eval echo \$JAVA_HOME_${JMIN}_X64)/bin/java"
           mkdir -p buildtools && cd buildtools
           curl -fsSL -o BuildTools.jar https://github.com/SpigotMC/BuildTools/releases/latest/download/BuildTools.jar
-          JAVA="$(eval echo \$JAVA_HOME_${JMIN}_X64)/bin/java"
-          "$JAVA" -Xmx2G -jar BuildTools.jar --rev "$VER" --compile spigot --output-dir out > buildtools.log 2>&1 || { tail -n 60 buildtools.log; exit 1; }
+          built=""
+          for attempt in 1 2; do
+            if "$JAVA" -Xmx2G -jar BuildTools.jar --rev "$VER" --compile spigot --output-dir out > buildtools.log 2>&1; then built=1; break; fi
+            tail -n 40 buildtools.log
+            echo "BuildTools attempt $attempt failed"
+          done
           cd ..
-          python bench/harness/bench.py prepare --software spigot --version "$VER" --jar "buildtools/out/spigot-$VER.jar" --work .bench/spigot --pregen "$PREGEN"
+          if [ -n "$built" ] && python bench/harness/bench.py prepare --software spigot --version "$VER" --jar "buildtools/out/spigot-$VER.jar" --work .bench/spigot --pregen "$PREGEN"; then
+            exit 0
+          fi
+          echo "::warning::Spigot could not be prepared for $VER; the other servers are still measured"
+          echo "SPIGOT_FAILED=1" >> "$GITHUB_ENV"
+          [ -d .bench/spigot ] && find .bench/spigot -name meta.json -delete || true
       - name: Run the benchmark group
         env:
           GROUP: ${{ matrix.group }}
@@ -144,6 +164,9 @@ jobs:
           name: bench-${{ matrix.group }}-${{ matrix.version }}
           path: out/
           retention-days: 90
+      - name: Fail the job if Spigot was missing
+        if: env.SPIGOT_FAILED == '1'
+        run: exit 1
 
   publish:
     needs: bench
@@ -160,12 +183,29 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml markdown
+      - name: Check the earlier run id
+        if: inputs.reuse_run != ''
+        env:
+          REUSE: ${{ inputs.reuse_run }}
+        run: case "$REUSE" in *[!0-9]*) echo "reuse_run must be a run id"; exit 1 ;; esac
+      - uses: actions/download-artifact@v8
+        if: inputs.reuse_run != ''
+        with:
+          pattern: bench-*
+          path: artifacts-reused
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/download-artifact@v8
         with:
           pattern: bench-*
           path: artifacts
       - name: Summarize, chart and update the guide
         run: |
+          # The earlier run goes in first; groups this run measured again then replace its numbers.
+          if [ -d artifacts-reused ]; then
+            python bench/harness/analyze.py --in artifacts-reused --out results/latest
+            python tools/collect_defaults.py artifacts-reused results/defaults
+          fi
           python bench/harness/analyze.py --in artifacts --out results/latest
           python tools/collect_defaults.py artifacts results/defaults
           python tools/render_results.py
