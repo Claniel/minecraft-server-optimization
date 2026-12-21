@@ -284,7 +284,15 @@ def world_dirs(server_dir):
 def start_server(server_dir, java, heap, flags, log_path):
     args = [java, f"-Xms{heap}", f"-Xmx{heap}", *flags, "-jar", "server.jar", "--nogui"]
     srv = Proc(args, server_dir, log_path)
-    m, _ = srv.wait_for(r"Done \(([0-9.,]+)s\)!", 420)
+    try:
+        m, _ = srv.wait_for(r"Done \(([0-9.,]+)s\)!", 420)
+    except RuntimeError:
+        # Leaf's launcher writes config/leaf-loader.yml on the very first start and exits, asking for a restart.
+        if not any("start the server again" in line for line in srv.lines):
+            raise
+        srv.stop()
+        srv = Proc(args, server_dir, log_path)
+        m, _ = srv.wait_for(r"Done \(([0-9.,]+)s\)!", 420)
     return srv, float(m.group(1).replace(",", "."))
 
 
@@ -312,11 +320,6 @@ def process_rss_mb(pid):
     except OSError:
         pass
     return None
-
-
-def heap_mb(heap):
-    m = re.match(r"(\d+)([GgMm])", heap)
-    return int(m.group(1)) * (1024 if m.group(2) in "Gg" else 1)
 
 
 def client_for(mc_version):
@@ -525,7 +528,10 @@ def one_run(work_by_sw, group, variant, repeat, order, out, args):
         "bots_kicked": kicked, "client_version": meta.get("client_version"),
         "plugins": [p["plugin"] + " " + p["version"] for p in meta.get("plugins", [])],
         "rss_mb": rss_mb,
-        "rss_over_heap_mb": round(rss_mb - heap_mb(heap), 0) if rss_mb else None,
+        # Resident memory minus the heap the JVM has committed. Without AlwaysPreTouch the heap is not all
+        # committed, so subtracting -Xmx would understate the memory the JVM needs outside the heap.
+        "heap_committed_mb": probe.get("heap_committed_mb"),
+        "rss_over_heap_mb": round(rss_mb - probe["heap_committed_mb"], 0) if rss_mb and probe.get("heap_committed_mb") else None,
         "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "crosscheck": spark_lines,
     })

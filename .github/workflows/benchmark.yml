@@ -103,17 +103,19 @@ jobs:
         run: python bench/harness/bench.py prepare --software paper --version "$VERSION" --work .bench/paper --pregen "$PREGEN"
       - name: Prepare Purpur, Leaf and Spigot
         if: contains(join(matrix.software, ','), 'spigot')
+        env:
+          PREGEN: ${{ matrix.pregen }}
         run: |
           VER=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["version"])')
           JMIN=$(python -c 'import json; print(json.load(open(".bench/paper/meta.json"))["java_minimum"])')
-          python bench/harness/bench.py prepare --software purpur --version "$VER" --work .bench/purpur --pregen 0
-          python bench/harness/bench.py prepare --software leaf --version "$VER" --work .bench/leaf --pregen 0
+          python bench/harness/bench.py prepare --software purpur --version "$VER" --work .bench/purpur --pregen "$PREGEN"
+          python bench/harness/bench.py prepare --software leaf --version "$VER" --work .bench/leaf --pregen "$PREGEN"
           mkdir -p buildtools && cd buildtools
           curl -fsSL -o BuildTools.jar https://github.com/SpigotMC/BuildTools/releases/latest/download/BuildTools.jar
           JAVA="$(eval echo \$JAVA_HOME_${JMIN}_X64)/bin/java"
           "$JAVA" -Xmx2G -jar BuildTools.jar --rev "$VER" --compile spigot --output-dir out > buildtools.log 2>&1 || { tail -n 60 buildtools.log; exit 1; }
           cd ..
-          python bench/harness/bench.py prepare --software spigot --version "$VER" --jar "buildtools/out/spigot-$VER.jar" --work .bench/spigot --pregen 0
+          python bench/harness/bench.py prepare --software spigot --version "$VER" --jar "buildtools/out/spigot-$VER.jar" --work .bench/spigot --pregen "$PREGEN"
       - name: Run the benchmark group
         env:
           GROUP: ${{ matrix.group }}

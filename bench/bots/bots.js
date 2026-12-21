@@ -36,7 +36,11 @@ function log (msg) {
 
 function start (i) {
   const name = 'bot' + String(i).padStart(2, '0')
-  const client = mc.createClient({ host: HOST, port, username: name, version, auth: 'offline', hideErrors: true })
+  // A client render distance of 32 means the server's view-distance decides how many chunks are sent,
+  // like a player with a high render distance setting.
+  const client = mc.createClient({
+    host: HOST, port, username: name, version, auth: 'offline', hideErrors: true, clientSettings: { viewDistance: 32 }
+  })
   const bot = { name, client, chunks: 0, joined: false }
   bots[i] = bot
 
