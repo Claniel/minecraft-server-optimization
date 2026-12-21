@@ -142,6 +142,9 @@ final class Recorder {
         sb.append(",\n\"main_thread_cpu_ms\":").append(fmt((mainCpu() - startMainCpu) / 1e6));
         sb.append(",\n\"process_cpu_ms\":").append(fmt((processCpu() - startProcessCpu) / 1e6));
         sb.append(",\n\"new_chunks\":").append(plugin.newChunks - startNewChunks);
+        // Committed memory: what the JVM has really claimed for the heap and for class data, code and so on.
+        sb.append(",\n\"heap_committed_mb\":").append(fmt(memory.getHeapMemoryUsage().getCommitted() / 1048576.0));
+        sb.append(",\n\"nonheap_committed_mb\":").append(fmt(memory.getNonHeapMemoryUsage().getCommitted() / 1048576.0));
         sb.append(",\n\"server\":{\"name\":").append(q(Bukkit.getName()))
                 .append(",\"version\":").append(q(Bukkit.getVersion()))
                 .append(",\"minecraft\":").append(q(Bukkit.getBukkitVersion()))

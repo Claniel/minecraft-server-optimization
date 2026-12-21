@@ -19,7 +19,7 @@ faq:
 
 - **Server:** the newest stable Paper build and the newest Paper 1.21.11 build, downloaded from the [PaperMC downloads API](https://fill.papermc.io/v3/projects/paper), in offline mode, bound to `127.0.0.1`.
 - **Players:** 2 to 8 simulated players ([bench/bots](../bench/bots/bots.js)). They are real network clients: they log in, confirm teleports, acknowledge every chunk batch the way the vanilla client does, and stay online for the whole run.
-- **Workload:** a small plugin, [BenchProbe](../bench/probe/src/main/java/io/github/claniel/benchprobe/Workloads.java), places the players and builds the same test every time: players flying out into new terrain, players standing on the ground at night, mob pens, a stream of item drops, hopper loops, redstone dust grids or TNT.
+- **Workload:** a small plugin, [BenchProbe](../bench/probe/src/main/java/io/github/claniel/benchprobe/Workloads.java), places the players and builds the same test every time: players flying across the world, players standing on the ground at night next to animal pens, crowded mob pens, a stream of item drops, hopper loops, redstone dust grids or TNT.
 - **Measurement:** BenchProbe records the duration of every single tick through Paper's tick end event, the CPU time of the main thread, the CPU used by the whole process, entities, loaded chunks, heap use and every garbage collection pause. As a cross check the harness also asks [spark](https://spark.lucko.me/docs/Command-Usage) (`/spark tps`) and Paper's `/mspt` at the end of each run and stores what they print.
 - **Repeats:** every variant runs 5 times in each job, in rotating order on the same runner, each time on a fresh copy of the same world.
 - **Verdict:** a change counts only if an exact permutation test on the 5 run averages gives p < 0.05 **and** the difference is larger than twice the standard deviation of the baseline runs. Everything else is reported as "no measurable change".
@@ -64,7 +64,7 @@ The sections below update themselves after every benchmark run.
 
 ### View distance {#view-distance}
 
-Six players fly outwards in straight lines at about 8 blocks per second through a fresh world, so the server keeps generating and sending new chunks. Simulation distance is fixed at 5 for every variant so only the view distance changes.
+Six players fly outwards in straight lines at about 6 blocks per second through a world that was pregenerated beforehand, so the server keeps loading and sending chunks from disk. The bots ask for a render distance of 32, so the server's view distance is what decides how much they get. Simulation distance is fixed at 5 for every variant so only the view distance changes. Generating new terrain is a separate question, answered by the [pregeneration test](#pregeneration).
 
 <!-- results:view-distance -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
@@ -72,7 +72,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 ### Simulation distance {#simulation-distance}
 
-Eight players stand on the ground, spread around a pregenerated area, at night with natural mob spawning on. This is the cost of everything that ticks: mobs, crops, redstone, random block ticks.
+Eight players stand on the ground at night with natural mob spawning on. Around each of them sit 20 small animal pens with 10 animals each, at 24, 56, 88, 120 and 152 blocks in four directions, like the farms and builds of a settled survival world. Pens outside the simulation distance stop ticking.
 
 <!-- results:simulation-distance -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
@@ -136,7 +136,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 ### Pregeneration {#pregeneration}
 
-The view distance test again, once in a fresh world and once in a world that [Chunky](https://modrinth.com/plugin/chunky) pregenerated beforehand, large enough to cover every path.
+Six players fly outwards at about 8 blocks per second, once through a fresh world and once through a world that [Chunky](https://modrinth.com/plugin/chunky) pregenerated beforehand, large enough to cover every path. Paper generates chunks on worker threads, so the main metric here is the CPU the whole server uses, next to tick time and how many chunks are loaded around the players.
 
 <!-- results:pregeneration -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
@@ -144,7 +144,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 ### JVM flags {#jvm-flags}
 
-A mixed load: four players exploring and four standing on the ground at night, 4 GB heap.
+A mixed load in a pregenerated world: four players flying outwards and four standing on the ground at night, 4 GB heap.
 
 <!-- results:jvm-flags -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
@@ -152,7 +152,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 ### Java version {#java-version}
 
-The same mixed load on Paper 1.21.11, once on Java 21 and once on Java 25.
+The same mixed load in a pregenerated world on Paper 1.21.11, once on Java 21 and once on Java 25.
 
 <!-- results:java-version -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
@@ -160,7 +160,7 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 ### Server software {#server-software}
 
-The same mixed load on Paper, Purpur, Leaf and Spigot, each with its own default settings. The main metric here is main thread CPU time per tick, because Spigot does not expose tick durations.
+The same mixed load on Paper, Purpur, Leaf and Spigot, each with its own default settings and its own copy of the world, pregenerated with Chunky on that server. The main metric here is main thread CPU time per tick, because Spigot does not expose tick durations.
 
 <!-- results:server-software -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._

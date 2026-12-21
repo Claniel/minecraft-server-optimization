@@ -36,13 +36,13 @@ Spigot, Paper and their forks can also set both distances per world in [spigot.y
 
 ### What we measured
 
-Simulation distance, with eight players on the ground at night:
+Simulation distance, with eight players on the ground at night, each with animal pens spread out to 152 blocks:
 
 <!-- results:simulation-distance -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](../benchmarks.md)._
 <!-- /results -->
 
-View distance, with six players flying into new terrain (simulation distance fixed at 5):
+View distance, with six players flying through a pregenerated world (simulation distance fixed at 5):
 
 <!-- results:view-distance -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](../benchmarks.md)._
