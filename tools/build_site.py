@@ -206,10 +206,12 @@ TEMPLATE = open(os.path.join(SITE, "template.html"), encoding="utf-8").read()
 
 
 def hero_html():
+    """The home page hero from tools/render_results.py, or "" when it has not been rendered yet."""
     path = os.path.join(SITE, "generated", "hero.html")
     if not os.path.exists(path):
         return ""
-    return open(path, encoding="utf-8").read().replace("PREFIX/", PREFIX + "/")
+    with open(path, encoding="utf-8") as f:
+        return f.read().replace("PREFIX/", PREFIX + "/")
 
 
 def render(page, pages, problems, today):
@@ -225,6 +227,7 @@ def render(page, pages, problems, today):
     scripts = "".join(f'<script src="{PREFIX}/assets/{s}" defer></script>' for s in page.get("scripts", []))
     lead = f'<p class="lead">{html.escape(page["lead"])}</p>' if page.get("lead") else ""
     edit = f'{REPO}/edit/main/guide/{page["slug"]}.md'
+    hero = hero_html() if page.get("hero") else ""
     values = {
         "title": html.escape(page["title"]),
         "description": html.escape(page["description"]),
@@ -232,8 +235,9 @@ def render(page, pages, problems, today):
         "prefix": PREFIX,
         "jsonld": json_ld(page, modified),
         "nav": nav_html(pages, page["slug"]),
-        "pagehead": "" if page.get("hero") else f'<header class="page-head"><h1>{html.escape(page["h1"])}</h1>{lead}</header>',
-        "hero": hero_html() if page.get("hero") else "",
+        # The hero carries the page's h1; without a rendered hero the normal page head is used.
+        "pagehead": "" if hero else f'<header class="page-head"><h1>{html.escape(page["h1"])}</h1>{lead}</header>',
+        "hero": hero,
         "body": body,
         "toc": toc_html(md.toc_tokens) if page.get("toc", True) else "",
         "faq": faq_html(page.get("faq")),
