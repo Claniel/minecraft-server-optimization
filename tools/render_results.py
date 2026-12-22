@@ -154,9 +154,12 @@ def headline_block(summary):
     rows.sort(key=lambda r: r[2]["pct"])
     if not rows:
         return "_No setting has a measurable effect yet in the latest results._\n"
-    out = [f"| Change (Paper {newest}) | Test | Average tick time | Change |", "|---|---|---|---|"]
+    out = [f"| Change (Paper {newest}) | Test | Measured | Change |", "|---|---|---|---|"]
     for g, v, c in rows[:10]:
-        out.append(f"| {v['label']} | [{g['title']}](benchmarks.md#{g['id']}) | {fmt(c['base_mean'])} to {fmt(c['mean'])} ms | {c['pct']:+.0f}% |")
+        name, unit = LABELS.get(g["primary"], (g["primary"], ""))
+        unit = f" {unit}" if unit else ""
+        out.append(f"| {v['label']} | [{g['title']}](benchmarks.md#{g['id']}) "
+                   f"| {name}: {fmt(c['base_mean'])} to {fmt(c['mean'])}{unit} | {c['pct']:+.0f}% |")
     out.append("")
     out.append(f"Measured {summary['generated_at'][:10]}. Only changes that beat the run to run noise are listed.\n")
     return "\n".join(out)
