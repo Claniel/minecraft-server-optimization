@@ -87,9 +87,9 @@
    ],
    "table_metrics": [
     "mspt_mean",
-    "mspt_p95",
-    "process_cpu_cores",
-    "heap_used_avg_mb"
+    "chunks_avg",
+    "heap_used_avg_mb",
+    "process_cpu_cores"
    ],
    "pregen_radius": 1088
   },
@@ -143,7 +143,13 @@
      }
     }
    ],
-   "note": "Each player has 20 small animal pens (10 animals each) at 24 to 152 blocks from the base, plus natural mob spawning. Pens outside the simulation distance stop ticking."
+   "note": "Each player has 20 small animal pens (10 animals each) at 24 to 152 blocks from the base, plus natural mob spawning. Pens outside the simulation distance stop ticking.",
+   "table_metrics": [
+    "mspt_mean",
+    "mspt_p95",
+    "entities_avg",
+    "process_cpu_cores"
+   ]
   },
   {
    "id": "entity-activation",
@@ -569,7 +575,7 @@
    ],
    "table_metrics": [
     "mspt_mean",
-    "mspt_p99",
+    "mspt_max",
     "gc_pause_max_ms",
     "rss_over_heap_mb",
     "process_cpu_cores"

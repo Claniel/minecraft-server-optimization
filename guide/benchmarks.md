@@ -138,6 +138,8 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 Six players fly outwards at about 8 blocks per second, once through a fresh world and once through a world that [Chunky](https://modrinth.com/plugin/chunky) pregenerated beforehand, large enough to cover every path. Paper generates chunks on worker threads, so the main metric here is the CPU the whole server uses, next to tick time and how many chunks are loaded around the players.
 
+Read the tick time in this test with care. In the fresh world the players outrun generation, so they fly through terrain that is only partly there: fewer chunks are loaded around them and fewer mobs spawn, which makes the main thread look less busy. In the pregenerated world every player gets the full view distance, so the server loads and ticks much more, and still uses less CPU in total. The loaded chunks column shows the difference.
+
 <!-- results:pregeneration -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
 <!-- /results -->
@@ -145,6 +147,8 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 ### JVM flags {#jvm-flags}
 
 A mixed load in a pregenerated world: four players flying outwards and four standing on the ground at night, 4 GB heap.
+
+Look past the average. Garbage collectors differ most in the longest pause and the slowest tick, which is the stutter players notice, so the table shows those next to the average tick time.
 
 <!-- results:jvm-flags -->
 _No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](benchmarks.md)._
