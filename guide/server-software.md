@@ -6,9 +6,9 @@ description: "Paper, Purpur, Spigot, Leaf, Folia and other Minecraft server fork
 about: ["Paper vs Purpur", "Paper vs Spigot", "Folia", "Leaf", "Minecraft server software"]
 faq:
   - q: "Is Paper better than Spigot?"
-    a: "For performance, yes. Paper is a fork of Spigot that runs the same plugins and adds a large set of performance fixes, a faster chunk system and more settings. The PaperMC docs describe it as a drop in replacement. Our [server software benchmark](benchmarks.md#server-software) compares their CPU time per tick on the same load."
+    a: "For performance, yes. Paper is a fork of Spigot that runs the same plugins and adds a large set of performance fixes, a faster chunk system and more settings. The PaperMC docs describe it as a drop in replacement. In our [server software benchmark](benchmarks.md#server-software) Spigot 1.21.11 used about 22 percent more main thread time per tick than Paper on the same load."
   - q: "Should I use Purpur instead of Paper?"
-    a: "Use Purpur if you want its extra gameplay options or its villager and mob settings. It is built on Paper, so you lose nothing. If you do not need those options, plain Paper is one less layer to update."
+    a: "Use Purpur if you want its extra gameplay options or its villager and mob settings. It is built on Paper and runs the same plugins. In our benchmark it used about 6 percent more main thread time than Paper on 26.3 and the same on 1.21.11. If you do not need its options, plain Paper is one less layer to update."
   - q: "Is Pufferfish still maintained?"
     a: "No public builds for current versions. The last commit on its GitHub repository is from December 2025 and its newest branch is for 1.21. There is nothing for 26.x. Leaf and other forks carry many of its ideas forward."
   - q: "Can I use Folia for my survival server?"
@@ -33,9 +33,9 @@ The further down the tree you go, the more options and optimizations you get, an
 
 - **Paper** for almost every server. Big team, fast updates, the reference for this guide.
 - **Purpur** if you want extra gameplay and mob settings. Same plugins as Paper.
-- **Leaf** if you want more optimization patches and are willing to test them. Same plugins as Paper.
+- **Leaf** if you want more optimization patches and are willing to test them. Same plugins as Paper. In our benchmark it used about 12 percent less main thread time than Paper on both versions.
 - **Folia** only for very large servers on many cores with plugins that support it.
-- **Spigot** only if a plugin truly requires it. It is slower than Paper and has fewer settings.
+- **Spigot** only if a plugin truly requires it. It has fewer settings, and in our benchmark on 1.21.11 it needed about 22 percent more main thread time and half again as much total CPU as Paper.
 
 ## Comparison
 
@@ -86,7 +86,9 @@ Spigot is still maintained and builds for the newest versions through BuildTools
 
 ## Measured: same load, different software
 
-The same mixed load (four players exploring, four on the ground at night) on each server software with its own default settings:
+The same mixed load (four players exploring, four on the ground at night) on each server software with its own default settings.
+
+Spigot on 26.x could not be compared yet. Our bots speak the 26.1 protocol and join 26.x servers through ViaVersion and ViaBackwards. On Spigot 26.3 the players stayed connected, but the server loaded only about a fifth of the chunks it loaded for them on Paper, so that row measures a different, much smaller load and the table marks it as not comparable.
 
 <!-- results:server-software -->
 **Each server 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
@@ -98,7 +100,7 @@ The same mixed load (four players exploring, four on the ground at night) on eac
 | Paper | 29.2 ± 0.53 | 29.2 ± 0.51 | 1.00 ± 0.02 | 20.0 ± 0.00 | baseline |
 | Purpur | 30.9 ± 0.69 (+6%) | 30.9 ± 0.68 (+6%) | 1.07 ± 0.04 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
 | Leaf | 25.7 ± 0.45 (-12%) | 25.6 ± 0.46 (-12%) | 0.96 ± 0.02 | 20.0 ± 0.01 | lower, p = 0.008 |
-| Spigot | 11.1 ± 0.28 (-62%) | n/a | 0.78 ± 0.02 (-22%) | 20.0 ± 0.00 | lower, p = 0.008 |
+| Spigot | 11.1 ± 0.28 | n/a | 0.78 ± 0.02 | 20.0 ± 0.00 | not comparable: loaded chunks 681 against 3,615 for the baseline, so the players did not get the same test |
 
 **Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
 

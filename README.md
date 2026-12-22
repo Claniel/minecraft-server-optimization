@@ -99,10 +99,10 @@ They are versioned with `schema_version`, published on the site under `/data/`, 
 ## FAQ
 
 **What is the single most effective setting?**
-For most survival servers, `simulation-distance` in server.properties. See the [measured results](guide/benchmarks.md#simulation-distance) and use [spark](guide/spark.md) to find what else is expensive on your server.
+There is none for every server: run [spark](guide/spark.md) first and fix what it shows. In our benchmarks the big wins were targeted: a larger merge radius next to a drop farm (more than 80 percent less tick time), Alternate Current on large redstone (about 80 percent less) and pregenerating the world (20 to 36 percent less CPU while exploring). Lowering `simulation-distance` from 10 to 4 did not lower tick time in our test. See the [measured results](guide/benchmarks.md#results).
 
 **Do Aikar's flags still help in 2026?**
-PaperMC still recommends them. The [JVM benchmark](guide/benchmarks.md#jvm-flags) compares them with plain Java defaults and generational ZGC on the same load.
+PaperMC still recommends them. In the [JVM benchmark](guide/benchmarks.md#jvm-flags) they gave the same average tick time as plain Java defaults, with about 30 percent shorter slowest ticks on Paper 26.3. Generational ZGC removed the GC pauses but cost about 10 percent more tick time.
 
 **Is this based on other optimization guides?**
 No. Everything here is written from primary sources: the PaperMC, Purpur, Leaf, spark and Chunky documentation, Java documentation, the default config files, and our own measurements.

@@ -13,7 +13,8 @@ test("only settings that differ from the default are suggested", () => {
   const changes = A.buildChanges(recs, { software: "paper", version: "26", players: 20, playstyle: "survival" });
   assert.ok(changes.length > 5);
   for (const c of changes) assert.notDeepStrictEqual(c.value, c.from, c.id);
-  assert.ok(changes.some((c) => c.id === "simulation-distance" && c.value === 6));
+  assert.ok(changes.some((c) => c.id === "spawn-limits-monsters" && c.value === 50));
+  assert.ok(!changes.some((c) => c.id === "simulation-distance"), "the measured advice keeps the default");
 });
 
 test("player count rule picks the view distance", () => {
@@ -24,7 +25,7 @@ test("player count rule picks the view distance", () => {
 });
 
 test("spigot gets no paper or purpur files", () => {
-  const files = new Set(A.buildChanges(recs, { software: "spigot", players: 20, playstyle: "smp" }).map((c) => c.file));
+  const files = new Set(A.buildChanges(recs, { software: "spigot", players: 50, playstyle: "smp" }).map((c) => c.file));
   assert.deepStrictEqual([...files].sort(), ["bukkit.yml", "server.properties", "spigot.yml"]);
 });
 
@@ -43,11 +44,11 @@ test("farm servers keep vanilla redstone", () => {
 });
 
 test("yaml snippets nest by path", () => {
-  const groups = A.snippets(A.buildChanges(recs, { software: "paper", players: 20, playstyle: "survival" }));
+  const groups = A.snippets(A.buildChanges(recs, { software: "paper", players: 50, playstyle: "survival" }));
   const spigot = groups.find((g) => g.file === "spigot.yml");
   assert.match(spigot.text, /^world-settings:\n  default:\n    entity-activation-range:\n/m);
   const props = groups.find((g) => g.file === "server.properties");
-  assert.match(props.text, /^simulation-distance=6$/m);
+  assert.match(props.text, /^view-distance=8$/m);
   const world = groups.find((g) => g.file === "config/paper-world-defaults.yml");
   assert.match(world.text, /^  # Caps how many entities .*\n  entity-per-chunk-save-limit:\n    arrow: 16$/m);
 });

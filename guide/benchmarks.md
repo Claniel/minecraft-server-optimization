@@ -98,28 +98,30 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 
 Eight players stand on the ground at night with natural mob spawning on. Around each of them sit 20 small animal pens with 10 animals each, at 24, 56, 88, 120 and 152 blocks in four directions, like the farms and builds of a settled survival world. Pens outside the simulation distance stop ticking.
 
+The result surprised us: lower simulation distances did not lower tick time here, and the server held more entities around the players at lower settings. We report it as measured. A server whose cost sits in redstone, hoppers or crops spread far around the players may behave differently, so check with [spark](spark.md) before you change it.
+
 <!-- results:simulation-distance -->
 **Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
 
 ![simulation-distance with animal pens spread around each player, at night, 26.3](../results/latest/charts/simulation-distance-26-3.svg)
 
-| Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | CPU cores busy | Result |
+| Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| simulation-distance 10 (default) | 17.4 ± 0.73 | 22.1 ± 0.99 | 2,518 ± 7.01 | n/a | baseline |
-| simulation-distance 8 | 17.3 ± 0.72 | 21.5 ± 0.71 | 2,752 ± 11.6 (+9%) | n/a | no measurable change, p = 0.841 |
-| simulation-distance 6 | 17.6 ± 0.28 | 21.6 ± 0.38 | 2,845 ± 15.1 (+13%) | n/a | no measurable change, p = 0.667 |
-| simulation-distance 4 | 17.6 ± 0.29 | 21.3 ± 0.52 | 2,954 ± 6.54 (+17%) | n/a | no measurable change, p = 0.595 |
+| simulation-distance 10 (default) | 17.4 ± 0.73 | 22.1 ± 0.99 | 2,518 ± 7.01 | 17.5 ± 0.74 | baseline |
+| simulation-distance 8 | 17.3 ± 0.72 | 21.5 ± 0.71 | 2,752 ± 11.6 (+9%) | 17.4 ± 0.73 | no measurable change, p = 0.841 |
+| simulation-distance 6 | 17.6 ± 0.28 | 21.6 ± 0.38 | 2,845 ± 15.1 (+13%) | 17.7 ± 0.27 | no measurable change, p = 0.667 |
+| simulation-distance 4 | 17.6 ± 0.29 | 21.3 ± 0.52 | 2,954 ± 6.54 (+17%) | 17.7 ± 0.28 | no measurable change, p = 0.595 |
 
 **Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
 
 ![simulation-distance with animal pens spread around each player, at night, 1.21.11](../results/latest/charts/simulation-distance-1-21-11.svg)
 
-| Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | CPU cores busy | Result |
+| Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| simulation-distance 10 (default) | 18.2 ± 0.36 | 22.9 ± 0.44 | 2,516 ± 8.62 | n/a | baseline |
-| simulation-distance 8 | 18.7 ± 0.46 | 22.7 ± 0.56 | 2,787 ± 11.3 (+11%) | n/a | no measurable change, p = 0.103 |
-| simulation-distance 6 | 19.2 ± 0.41 (+6%) | 22.8 ± 0.37 | 2,745 ± 27.6 (+9%) | n/a | higher, p = 0.016 |
-| simulation-distance 4 | 19.1 ± 0.39 (+5%) | 22.6 ± 0.55 | 2,937 ± 17.9 (+17%) | n/a | higher, p = 0.024 |
+| simulation-distance 10 (default) | 18.2 ± 0.36 | 22.9 ± 0.44 | 2,516 ± 8.62 | 18.3 ± 0.36 | baseline |
+| simulation-distance 8 | 18.7 ± 0.46 | 22.7 ± 0.56 | 2,787 ± 11.3 (+11%) | 18.8 ± 0.46 | no measurable change, p = 0.103 |
+| simulation-distance 6 | 19.2 ± 0.41 (+6%) | 22.8 ± 0.37 | 2,745 ± 27.6 (+9%) | 19.3 ± 0.43 (+6%) | higher, p = 0.016 |
+| simulation-distance 4 | 19.1 ± 0.39 (+5%) | 22.6 ± 0.55 | 2,937 ± 17.9 (+17%) | 19.2 ± 0.38 (+5%) | higher, p = 0.024 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -416,7 +418,7 @@ The same mixed load on Paper, Purpur, Leaf and Spigot, each with its own default
 | Paper | 29.2 ± 0.53 | 29.2 ± 0.51 | 1.00 ± 0.02 | 20.0 ± 0.00 | baseline |
 | Purpur | 30.9 ± 0.69 (+6%) | 30.9 ± 0.68 (+6%) | 1.07 ± 0.04 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
 | Leaf | 25.7 ± 0.45 (-12%) | 25.6 ± 0.46 (-12%) | 0.96 ± 0.02 | 20.0 ± 0.01 | lower, p = 0.008 |
-| Spigot | 11.1 ± 0.28 (-62%) | n/a | 0.78 ± 0.02 (-22%) | 20.0 ± 0.00 | lower, p = 0.008 |
+| Spigot | 11.1 ± 0.28 | n/a | 0.78 ± 0.02 | 20.0 ± 0.00 | not comparable: loaded chunks 681 against 3,615 for the baseline, so the players did not get the same test |
 
 **Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
 

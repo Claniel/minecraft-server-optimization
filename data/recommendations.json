@@ -4,7 +4,7 @@
  "homepage": "https://claniel.github.io/minecraft-server-optimization/",
  "license": "MIT",
  "benchmarks": "https://raw.githubusercontent.com/Claniel/minecraft-server-optimization/main/results/latest/summary.json",
- "benchmarks_generated_at": "2026-12-22T01:49:04Z",
+ "benchmarks_generated_at": "2026-12-22T01:54:24Z",
  "settings": [
   {
    "id": "view-distance",
@@ -207,16 +207,10 @@
    "type": "int",
    "default": 10,
    "recommended": {
-    "min": 4,
-    "max": 8,
-    "value": 6,
-    "text": "5 to 6"
-   },
-   "by_playstyle": {
-    "survival": 6,
-    "smp": 6,
-    "minigames": 4,
-    "farms": 8
+    "min": 6,
+    "max": 10,
+    "value": 10,
+    "text": "10 (the default). Lower values did not lower tick time in our test; lower it only when spark shows entities or block ticking far from players"
    },
    "gameplay_impact": "medium",
    "summary": "Radius in chunks where entities, crops, redstone and random ticks run. Farms outside it stop working while no player is near.",
@@ -2137,7 +2131,7 @@
     "text": "true"
    },
    "gameplay_impact": "none",
-   "summary": "Caches entity lookups during an explosion instead of recalculating them throughout. Helps TNT cannons, creeper farms and wither fights.",
+   "summary": "Caches entity lookups during an explosion instead of recalculating them throughout. It does not change gameplay; in our TNT test it made no measurable difference.",
    "page": "config/paper-world-defaults-yml",
    "measured_by": [
     {
@@ -2201,7 +2195,7 @@
     "text": "true only if no plugin needs InventoryMoveItemEvent"
    },
    "gameplay_impact": "none",
-   "summary": "Stops firing InventoryMoveItemEvent for hoppers. The PaperMC docs say it dramatically improves hopper performance but breaks protection plugins that use the event to stop hoppers pulling from locked chests.",
+   "summary": "Stops firing InventoryMoveItemEvent for hoppers. The PaperMC docs say it dramatically improves hopper performance but breaks protection plugins that use the event to stop hoppers pulling from locked chests. Our hopper test did not show a measurable difference.",
    "page": "config/paper-world-defaults-yml",
    "measured_by": [
     {

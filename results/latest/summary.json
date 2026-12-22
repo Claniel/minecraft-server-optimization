@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-22T01:49:04Z",
+ "generated_at": "2026-12-22T01:54:24Z",
  "runner": "GitHub-hosted ubuntu-latest runner for public repositories (4 vCPU, 16 GB RAM, SSD, per GitHub's docs)",
  "runner_source": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
  "method": {
@@ -20,14 +20,14 @@
    "client_version": "1.21.11",
    "plugins": [],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 783.5,
     "chunks_per_s": 24.0,
     "chunky": "1.4.40",
     "chunky_reported_time": "0:13:03",
     "mspt_mean_during": 0.6,
-    "process_cpu_cores": 1.13
+    "process_cpu_cores": 1.13,
+    "radius_blocks": 1088,
+    "seconds": 783.5
    },
    "startup_s": 27.165
   },
@@ -39,25 +39,25 @@
    "client_version": "26.1",
    "plugins": [
     {
+     "file": "ViaVersion-5.13.2.jar",
      "plugin": "viaversion",
-     "version": "5.13.2",
-     "file": "ViaVersion-5.13.2.jar"
+     "version": "5.13.2"
     },
     {
+     "file": "ViaBackwards-5.13.2.jar",
      "plugin": "viabackwards",
-     "version": "5.13.2",
-     "file": "ViaBackwards-5.13.2.jar"
+     "version": "5.13.2"
     }
    ],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 392.8,
     "chunks_per_s": 47.8,
     "chunky": "1.5.123",
     "chunky_reported_time": "0:06:32",
     "mspt_mean_during": 0.66,
-    "process_cpu_cores": 1.22
+    "process_cpu_cores": 1.22,
+    "radius_blocks": 1088,
+    "seconds": 392.8
    },
    "startup_s": 19.71
   },
@@ -69,14 +69,14 @@
    "client_version": "1.21.11",
    "plugins": [],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 890.6,
     "chunks_per_s": 21.1,
     "chunky": "1.4.40",
     "chunky_reported_time": "0:14:50",
     "mspt_mean_during": 0.43,
-    "process_cpu_cores": 1.11
+    "process_cpu_cores": 1.11,
+    "radius_blocks": 1088,
+    "seconds": 890.6
    },
    "startup_s": 32.719
   },
@@ -88,25 +88,25 @@
    "client_version": "26.1",
    "plugins": [
     {
+     "file": "ViaVersion-5.13.2.jar",
      "plugin": "viaversion",
-     "version": "5.13.2",
-     "file": "ViaVersion-5.13.2.jar"
+     "version": "5.13.2"
     },
     {
+     "file": "ViaBackwards-5.13.2.jar",
      "plugin": "viabackwards",
-     "version": "5.13.2",
-     "file": "ViaBackwards-5.13.2.jar"
+     "version": "5.13.2"
     }
    ],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 384.3,
     "chunks_per_s": 48.8,
     "chunky": "1.5.123",
     "chunky_reported_time": "0:06:24",
     "mspt_mean_during": 0.62,
-    "process_cpu_cores": 1.22
+    "process_cpu_cores": 1.22,
+    "radius_blocks": 1088,
+    "seconds": 384.3
    },
    "startup_s": 20.652
   },
@@ -118,14 +118,14 @@
    "client_version": "1.21.11",
    "plugins": [],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 738.2,
     "chunks_per_s": 25.4,
     "chunky": "1.4.40",
     "chunky_reported_time": "0:12:18",
     "mspt_mean_during": 0.61,
-    "process_cpu_cores": 1.13
+    "process_cpu_cores": 1.13,
+    "radius_blocks": 1088,
+    "seconds": 738.2
    },
    "startup_s": 26.988
   },
@@ -137,25 +137,25 @@
    "client_version": "26.1",
    "plugins": [
     {
+     "file": "ViaVersion-5.13.2.jar",
      "plugin": "viaversion",
-     "version": "5.13.2",
-     "file": "ViaVersion-5.13.2.jar"
+     "version": "5.13.2"
     },
     {
+     "file": "ViaBackwards-5.13.2.jar",
      "plugin": "viabackwards",
-     "version": "5.13.2",
-     "file": "ViaBackwards-5.13.2.jar"
+     "version": "5.13.2"
     }
    ],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 386.1,
     "chunks_per_s": 48.6,
     "chunky": "1.5.123",
     "chunky_reported_time": "0:06:25",
     "mspt_mean_during": 0.71,
-    "process_cpu_cores": 1.22
+    "process_cpu_cores": 1.22,
+    "radius_blocks": 1088,
+    "seconds": 386.1
    },
    "startup_s": 19.547
   },
@@ -167,14 +167,14 @@
    "client_version": "1.21.11",
    "plugins": [],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 595.1,
     "chunks_per_s": 31.5,
     "chunky": "1.4.40",
     "chunky_reported_time": "0:09:54",
     "mspt_mean_during": null,
-    "process_cpu_cores": 2.06
+    "process_cpu_cores": 2.06,
+    "radius_blocks": 1088,
+    "seconds": 595.1
    },
    "startup_s": 8.056
   },
@@ -186,25 +186,25 @@
    "client_version": "26.1",
    "plugins": [
     {
+     "file": "ViaVersion-5.13.2.jar",
      "plugin": "viaversion",
-     "version": "5.13.2",
-     "file": "ViaVersion-5.13.2.jar"
+     "version": "5.13.2"
     },
     {
+     "file": "ViaBackwards-5.13.2.jar",
      "plugin": "viabackwards",
-     "version": "5.13.2",
-     "file": "ViaBackwards-5.13.2.jar"
+     "version": "5.13.2"
     }
    ],
    "pregeneration": {
-    "radius_blocks": 1088,
     "chunks": 18769,
-    "seconds": 541.1,
     "chunks_per_s": 34.7,
     "chunky": "1.5.123",
     "chunky_reported_time": "0:09:00",
     "mspt_mean_during": null,
-    "process_cpu_cores": 1.54
+    "process_cpu_cores": 1.54,
+    "radius_blocks": 1088,
+    "seconds": 541.1
    },
    "startup_s": 5.78
   }
@@ -10331,7 +10331,7 @@
        "noise_floor": 1.061,
        "n_base": 5,
        "n": 5,
-       "verdict": "lower"
+       "verdict": "not comparable"
       },
       "process_cpu_cores": {
        "base_mean": 0.998,
@@ -10344,7 +10344,7 @@
        "noise_floor": 0.046,
        "n_base": 5,
        "n": 5,
-       "verdict": "lower"
+       "verdict": "not comparable"
       },
       "tps": {
        "base_mean": 19.998,
@@ -10357,8 +10357,13 @@
        "noise_floor": 0.009,
        "n_base": 5,
        "n": 5,
-       "verdict": "within noise"
+       "verdict": "not comparable"
       }
+     },
+     "not_comparable": {
+      "metric": "chunks_avg",
+      "mean": 681.4,
+      "baseline_mean": 3615.2
      }
     }
    ]

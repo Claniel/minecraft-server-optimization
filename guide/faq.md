@@ -10,7 +10,7 @@ faq:
   - q: "What is a good MSPT?"
     a: "Below 50 ms keeps the server at 20 TPS. A healthy server has a comfortable margin: under about 30 to 35 ms on average during busy hours leaves room for spikes. MSPT matters more than TPS because TPS only drops after MSPT is already over budget."
   - q: "What is the best view distance for a Minecraft server?"
-    a: "8 is a good default for most servers, 6 on small hosts or with many players, 10 when you have the CPU and bandwidth. Keep simulation distance lower, around 5 or 6. See [server.properties](config/server-properties.md) for the measured cost of each step."
+    a: "8 is a good default for most servers, 6 on small hosts or with many players, 10 when you have the memory and bandwidth. In our benchmark each step mostly changed how many chunks were loaded and how much memory they used; tick time moved by only a few percent. Lowering simulation distance did not lower tick time in our test, so set it by how far from players your farms should keep running. See [server.properties](config/server-properties.md) for the measured cost of each step."
   - q: "How much RAM does my Minecraft server need?"
     a: "4 to 8 GB of heap covers most small and medium servers; large ones need 10 to 16 GB. More than needed does not reduce lag. The [JVM flags calculator](jvm-flags.md) works out a heap that fits your machine or container."
   - q: "Should I use Paper, Purpur or Spigot?"

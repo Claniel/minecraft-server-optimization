@@ -14,7 +14,7 @@ faq:
 1. [ ] Install **Paper** (or Purpur or Leaf) for your Minecraft version. [Server software](server-software.md)
 2. [ ] Install the **Java version** your Minecraft version needs: Java 25 for 26.x, Java 21 for 1.20.5 to 1.21.11. [Java](java.md)
 3. [ ] Pick a **heap size** and start flags with the [JVM flags calculator](jvm-flags.md). Leave memory for the system.
-4. [ ] Set **simulation-distance** (5 to 6) and **view-distance** (7 to 10) in [server.properties](config/server-properties.md).
+4. [ ] Set **view-distance** (6 to 10, lower on small hosts) in [server.properties](config/server-properties.md). Leave **simulation-distance** at 10 unless your farms need less; lowering it did not lower tick time in our test.
 5. [ ] Set a **world border** and **pregenerate** the area inside it with Chunky. [Pregeneration](pregeneration.md)
 6. [ ] Lower **mob caps** a little in [bukkit.yml](config/bukkit-yml.md) and the **activation ranges** in [spigot.yml](config/spigot-yml.md) if you expect many players.
 7. [ ] Turn on **optimize-explosions** and set **entity per chunk save limits** in [paper-world-defaults.yml](config/paper-world-defaults-yml.md).
