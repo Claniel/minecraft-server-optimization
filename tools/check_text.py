@@ -39,7 +39,7 @@ def tracked_files():
 def main():
     problems = []
     for rel in tracked_files():
-        if rel.endswith(SKIP_EXT) or rel.startswith(("_site/", "bench/bots/node_modules/")) or "OFL" in rel:
+        if rel.endswith(SKIP_EXT) or rel.startswith(("_site/", "bench/bots/node_modules/", "artifacts/", "artifacts-reused/")) or "OFL" in rel:
             continue
         path = os.path.join(ROOT, rel)
         if not os.path.isfile(path):
