@@ -45,6 +45,30 @@ def load(indir):
     return runs, metas
 
 
+SAME_LOAD_TOLERANCE = 0.3
+
+
+def check_same_load(group, variants, base_id, vlist):
+    """In groups that compare servers or JVMs on one workload, a variant whose players saw a very different
+    world (far fewer loaded chunks or entities than the baseline) did not get the same test. Its numbers stay
+    in the data, but it gets no verdict."""
+    base_runs = variants.get(base_id, [])
+    for v in vlist:
+        if v["baseline"]:
+            continue
+        for m in group.get("same_load", []):
+            base_vals = [x[m] for x in base_runs if x.get(m) is not None]
+            vals = [x[m] for x in variants.get(v["id"], []) if x.get(m) is not None]
+            if not base_vals or not vals:
+                continue
+            bm, vm = stats.mean(base_vals), stats.mean(vals)
+            if bm and abs(vm / bm - 1) > SAME_LOAD_TOLERANCE:
+                v["not_comparable"] = {"metric": m, "mean": stats.r(vm, 1), "baseline_mean": stats.r(bm, 1)}
+                for c in v["vs_baseline"].values():
+                    c["verdict"] = "not comparable"
+                break
+
+
 def valid(run):
     # A run where bots fell off or the server could not keep 1 tick per second is not comparable.
     return run.get("players_min", run.get("bots", 0)) >= run.get("bots", 0) and (run.get("tps") or 0) > 1
@@ -121,8 +145,9 @@ def main():
                 "java_flags": first.get("java_flags", []),
                 "stats": st, "vs_baseline": cmp,
             })
+        check_same_load(g, variants, base_id, vlist)
         dates = sorted(x["date"] for vr in variants.values() for x in vr)
-        sample = next(iter(variants.values()))[0]
+        sample = (variants.get(base_id) or next(iter(variants.values())))[0]
         out_groups.append({
             "id": gid, "title": g["title"], "minecraft": mc, "scenario": g["scenario"], "bots": sample.get("bots"),
             "warmup_s": sample.get("warmup_s"), "measure_s": sample.get("measure_s"),

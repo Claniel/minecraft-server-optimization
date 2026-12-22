@@ -148,7 +148,7 @@
     "mspt_mean",
     "mspt_p95",
     "entities_avg",
-    "process_cpu_cores"
+    "main_cpu_ms_per_tick"
    ]
   },
   {
@@ -580,7 +580,11 @@
     "rss_over_heap_mb",
     "process_cpu_cores"
    ],
-   "pregen_radius": 1088
+   "pregen_radius": 1088,
+   "same_load": [
+    "chunks_avg",
+    "entities_avg"
+   ]
   },
   {
    "id": "java-version",
@@ -615,7 +619,11 @@
      "java": 25
     }
    ],
-   "pregen_radius": 1088
+   "pregen_radius": 1088,
+   "same_load": [
+    "chunks_avg",
+    "entities_avg"
+   ]
   },
   {
    "id": "server-software",
@@ -664,7 +672,11 @@
     "process_cpu_cores",
     "tps"
    ],
-   "pregen_radius": 1088
+   "pregen_radius": 1088,
+   "same_load": [
+    "chunks_avg",
+    "entities_avg"
+   ]
   }
  ]
 }

@@ -22,7 +22,7 @@ Many flag lists online contain options that do nothing on current Java versions,
 
 ## "View distance is the main lag setting"
 
-View distance decides how many chunks are loaded and sent. Since Minecraft 1.18 the radius where the world actually ticks is a separate setting, simulation distance ([Minecraft Wiki](https://minecraft.wiki/w/Simulation_distance)). For tick time, simulation distance is usually the bigger lever; view distance matters most for chunk loading, memory and bandwidth. Our benchmarks measure [each one](benchmarks.md#simulation-distance) [separately](benchmarks.md#view-distance).
+View distance decides how many chunks are loaded and sent. Since Minecraft 1.18 the radius where the world actually ticks is a separate setting, simulation distance ([Minecraft Wiki](https://minecraft.wiki/w/Simulation_distance)). In our benchmarks neither one moved tick time much. Going from view distance 10 to 16 loaded about 60 percent more chunks but changed tick time by only 5 to 8 percent, and lowering simulation distance from 10 to 4 did not lower it at all (on 1.21.11 it came out a few percent higher, with more entities around the players). View distance matters most for memory, chunk loading and bandwidth. See the [view distance](benchmarks.md#view-distance) and [simulation distance](benchmarks.md#simulation-distance) results, and find out with [spark](spark.md) what your tick really spends its time on.
 
 ## "20 TPS means the server is fine"
 

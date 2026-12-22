@@ -8,13 +8,13 @@ description: "Minecraft server optimization guide for Paper, Purpur, Spigot and 
 about: ["Minecraft server optimization", "Minecraft server lag", "PaperMC", "Aikar's flags"]
 faq:
   - q: "What is the single best setting to reduce lag on a Minecraft server?"
-    a: "Start with simulation-distance in server.properties. It decides how much of the world ticks around each player: mobs, crops, redstone and random block ticks. Our benchmark measures what it saves on a real server, see the [simulation distance results](benchmarks.md#simulation-distance). Then use spark to find what else is expensive on your server."
+    a: "There is no single one, because it depends on what your server spends its tick on, so run a spark profile first. In our benchmarks the big wins were targeted: a larger item and experience merge radius cut tick time by more than 80 percent next to a busy drop farm, Alternate Current cut it by about 80 percent on large redstone, and a pregenerated world used 20 to 36 percent less CPU while players explored. Lowering simulation distance from 10 to 4 did not lower tick time in our test. See the [results](benchmarks.md#results)."
   - q: "Does more RAM fix lag?"
     a: "Usually not. Lag is tick time on one CPU core. More memory only helps when the garbage collector is running out of room. Give the server what it needs, keep a gap for the operating system, and check spark's memory and GC numbers before adding more. See [Java and JVM flags](java.md)."
   - q: "Should I still use Aikar's flags in 2026?"
-    a: "They are still what the PaperMC downloads API recommends for every current version. Our benchmark compares them with plain Java defaults and with ZGC on the same load, and the [JVM flags results](benchmarks.md#jvm-flags) show how big the difference really is."
+    a: "They are still what the PaperMC downloads API recommends for every current version. In our benchmark they gave the same average tick time as plain Java defaults, but on Paper 26.3 the slowest ticks were about 30 percent shorter. ZGC removed the garbage collection pauses but cost about 10 percent more tick time on 26.3. See the [JVM flags results](benchmarks.md#jvm-flags)."
   - q: "Which server software is fastest?"
-    a: "Paper is the safe default. Purpur and Leaf build on Paper and add more options. Spigot is slower and has fewer knobs. Folia is a different design for very large servers with many cores. The [server software page](server-software.md) has the details and our measurements."
+    a: "Paper is the safe default. Purpur and Leaf build on Paper and add more options. Spigot is slower and has fewer knobs. In our benchmark Leaf used about 12 percent less main thread time per tick than Paper, and Spigot 1.21.11 about 22 percent more. Folia is a different design for very large servers with many cores. The [server software page](server-software.md) has the details."
 ---
 
 This guide is for anyone who runs a Minecraft Java server and wants it to stop lagging: a survival server for friends, a public SMP, a minigame network. It covers [server software](server-software.md), [hardware](hardware.md), [Java and JVM flags](java.md), [pregeneration](pregeneration.md), every important option in the config files, [plugins that lag](plugins.md) and how to find the real cause with [spark](spark.md).
@@ -35,8 +35,8 @@ What makes it different: **we measure.** Each recommendation links to a benchmar
 1. **Find out what is slow.** Run `/spark tps` and `/spark profiler start`, wait a few minutes during normal play, then `/spark profiler stop`. The [spark page](spark.md) shows how to read it. Most lag has one cause, and settings will not fix a broken plugin.
 2. **Use Paper or a fork of it.** Paper is a drop in replacement for Spigot and runs the same plugins ([PaperMC docs](https://docs.papermc.io/paper/getting-started/)). See [server software](server-software.md).
 3. **Pregenerate the world** inside a world border with Chunky, so players do not generate terrain while they play. [Pregeneration](pregeneration.md).
-4. **Lower simulation distance first, view distance second.** These two numbers decide how much of the world ticks and loads. [server.properties](config/server-properties.md).
-5. **Tune the rest by what spark showed you:** mobs in [bukkit.yml](config/bukkit-yml.md) and [spigot.yml](config/spigot-yml.md), hoppers, redstone and explosions in [paper-world-defaults.yml](config/paper-world-defaults-yml.md).
+4. **Fix what spark showed you, with the settings that measurably help.** Item and experience farms: a larger [merge radius](config/spigot-yml.md#merge-radius-item). Big redstone: [Alternate Current](config/paper-world-defaults-yml.md#redstone-implementation). Many mobs: lower [spawn limits](config/bukkit-yml.md#spawn-limits-monsters) and [inactive villager ticking](config/spigot-yml.md#tick-inactive-villagers). Each link shows what we measured.
+5. **Pick view distance for your memory and players, and simulation distance for your farms.** In our tests they changed tick time much less than their reputation suggests. View distance mostly decides how many chunks sit in memory and go over the network. [server.properties](config/server-properties.md).
 6. **Set memory and flags once, correctly**, then leave them alone. [Java and JVM flags](java.md).
 
 ## What the numbers say so far

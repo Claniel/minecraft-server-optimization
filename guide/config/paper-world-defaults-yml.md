@@ -187,7 +187,7 @@ Algorithm for redstone dust power updates. The alternatives are much cheaper on 
 
 ### `environment.optimize-explosions` {#optimize-explosions}
 
-Caches entity lookups during an explosion instead of recalculating them throughout. Helps TNT cannons, creeper farms and wither fights.
+Caches entity lookups during an explosion instead of recalculating them throughout. It does not change gameplay; in our TNT test it made no measurable difference.
 
 - **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true
@@ -198,7 +198,7 @@ Caches entity lookups during an explosion instead of recalculating them througho
 
 ### `hopper.disable-move-event` {#hopper-disable-move-event}
 
-Stops firing InventoryMoveItemEvent for hoppers. The PaperMC docs say it dramatically improves hopper performance but breaks protection plugins that use the event to stop hoppers pulling from locked chests.
+Stops firing InventoryMoveItemEvent for hoppers. The PaperMC docs say it dramatically improves hopper performance but breaks protection plugins that use the event to stop hoppers pulling from locked chests. Our hopper test did not show a measurable difference.
 
 - **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true only if no plugin needs InventoryMoveItemEvent

@@ -34,7 +34,7 @@ LABELS = {
     "heap_used_avg_mb": ("Heap used", "MB"), "gc_pause_total_ms": ("GC pauses, total", "ms"),
     "gc_pause_max_ms": ("Longest GC pause", "ms"), "rss_over_heap_mb": ("Memory above the heap", "MB"), "tps": ("TPS", ""),
 }
-VERDICT_WORD = {"lower": "lower", "higher": "higher", "within noise": "no measurable change"}
+VERDICT_WORD = {"lower": "lower", "higher": "higher", "within noise": "no measurable change", "not comparable": "not comparable"}
 
 
 def fmt(x, unit=""):
@@ -123,7 +123,10 @@ def chart_svg(g):
         right = fmt(st["mean"], unit)
         if not v["baseline"] and cmpd.get("pct") is not None:
             word = {"lower": "lower", "higher": "higher"}.get(verdict, "same")
-            right += f"  {cmpd['pct']:+.0f}% {word}" if word != "same" else "  no change"
+            if verdict == "not comparable":
+                right += "  not comparable"
+            else:
+                right += f"  {cmpd['pct']:+.0f}% {word}" if word != "same" else "  no change"
         out.append(f'<text class="i2" x="{LEFT + plot + 12}" y="{cy + 4:.1f}" font-size="12.5">{html.escape(right)}</text>')
     ly = H - 14
     lx = LEFT
@@ -223,7 +226,12 @@ def results_block(summary, gid):
             else:
                 c = v["vs_baseline"].get(g["primary"], {})
                 result = VERDICT_WORD.get(c.get("verdict"), c.get("verdict", ""))
-                if c.get("p") is not None:
+                nc = v.get("not_comparable")
+                if nc:
+                    what = LABELS.get(nc["metric"], (nc["metric"],))[0].lower()
+                    result = (f"not comparable: {what} {fmt(nc['mean'])} against {fmt(nc['baseline_mean'])} "
+                              f"for the baseline, so the players did not get the same test")
+                elif c.get("p") is not None:
                     result += f", p = {c['p']:.3f}"
             parts.append(f"| {v['label']} | " + " | ".join(cells) + f" | {result} |")
         parts.append("")

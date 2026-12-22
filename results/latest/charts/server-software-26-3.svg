@@ -37,13 +37,13 @@
 <line class="m" x1="514.9" y1="98.0" x2="514.9" y2="120.0"/>
 <text class="i2" x="622" y="113.0" font-size="12.5">25.7 ms  -12% lower</text>
 <text class="i" x="258" y="151.0" font-size="13" text-anchor="end">Spigot</text>
-<circle class="low ring" cx="372.6" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 1: 10.8 ms</title></circle>
-<circle class="low ring" cx="377.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 2: 11.3 ms</title></circle>
-<circle class="low ring" cx="376.4" cy="152.0" r="4.5" paint-order="stroke"><title>Spigot, run 3: 11.2 ms</title></circle>
-<circle class="low ring" cx="376.9" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 4: 11.2 ms</title></circle>
-<circle class="low ring" cx="371.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 5: 10.7 ms</title></circle>
+<circle class="noise ring" cx="372.6" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 1: 10.8 ms</title></circle>
+<circle class="noise ring" cx="377.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 2: 11.3 ms</title></circle>
+<circle class="noise ring" cx="376.4" cy="152.0" r="4.5" paint-order="stroke"><title>Spigot, run 3: 11.2 ms</title></circle>
+<circle class="noise ring" cx="376.9" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 4: 11.2 ms</title></circle>
+<circle class="noise ring" cx="371.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 5: 10.7 ms</title></circle>
 <line class="m" x1="375.1" y1="136.0" x2="375.1" y2="158.0"/>
-<text class="i2" x="622" y="151.0" font-size="12.5">11.1 ms  -62% lower</text>
+<text class="i2" x="622" y="151.0" font-size="12.5">11.1 ms  not comparable</text>
 <circle class="base" cx="275" cy="212" r="4.5"/>
 <text class="i2" x="285" y="216" font-size="12">baseline</text>
 <circle class="low" cx="349.8" cy="212" r="4.5"/>
