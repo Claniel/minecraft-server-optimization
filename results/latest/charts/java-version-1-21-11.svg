@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 154" role="img" aria-labelledby="t-java-version-1-21-11" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-java-version-1-21-11">Java 21 vs Java 25 on Paper 1.21.11, Paper 1.21.11: mspt mean per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="154" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="90" stroke-width="1"/>
+<text class="i2" x="270.0" y="108" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="358.4" y1="10" x2="358.4" y2="90" stroke-width="1"/>
+<text class="i2" x="358.4" y="108" font-size="12" text-anchor="middle">7.00</text>
+<line class="g" x1="446.8" y1="10" x2="446.8" y2="90" stroke-width="1"/>
+<text class="i2" x="446.8" y="108" font-size="12" text-anchor="middle">14.0</text>
+<line class="g" x1="535.2" y1="10" x2="535.2" y2="90" stroke-width="1"/>
+<text class="i2" x="535.2" y="108" font-size="12" text-anchor="middle">21.0</text>
+<line class="ax" x1="270" y1="90" x2="610" y2="90" stroke-width="1"/>
+<text class="i2" x="440" y="128" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">Java 21</text>
+<circle class="base ring" cx="545.3" cy="28.0" r="4.5" paint-order="stroke"><title>Java 21, run 1: 21.8 ms</title></circle>
+<circle class="base ring" cx="550.1" cy="33.0" r="4.5" paint-order="stroke"><title>Java 21, run 2: 22.2 ms</title></circle>
+<circle class="base ring" cx="573.6" cy="38.0" r="4.5" paint-order="stroke"><title>Java 21, run 3: 24.0 ms</title></circle>
+<circle class="base ring" cx="531.9" cy="28.0" r="4.5" paint-order="stroke"><title>Java 21, run 4: 20.7 ms</title></circle>
+<circle class="base ring" cx="533.3" cy="33.0" r="4.5" paint-order="stroke"><title>Java 21, run 5: 20.9 ms</title></circle>
+<line class="m" x1="546.8" y1="22.0" x2="546.8" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">21.9 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">Java 25</text>
+<circle class="noise ring" cx="541.7" cy="66.0" r="4.5" paint-order="stroke"><title>Java 25, run 1: 21.5 ms</title></circle>
+<circle class="noise ring" cx="527.6" cy="71.0" r="4.5" paint-order="stroke"><title>Java 25, run 2: 20.4 ms</title></circle>
+<circle class="noise ring" cx="567.5" cy="76.0" r="4.5" paint-order="stroke"><title>Java 25, run 3: 23.6 ms</title></circle>
+<circle class="noise ring" cx="534.9" cy="66.0" r="4.5" paint-order="stroke"><title>Java 25, run 4: 21.0 ms</title></circle>
+<circle class="noise ring" cx="522.3" cy="71.0" r="4.5" paint-order="stroke"><title>Java 25, run 5: 20.0 ms</title></circle>
+<line class="m" x1="538.8" y1="60.0" x2="538.8" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">21.3 ms  no change</text>
+<circle class="base" cx="275" cy="136" r="4.5"/>
+<text class="i2" x="285" y="140" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="136" r="4.5"/>
+<text class="i2" x="359.8" y="140" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="136" r="4.5"/>
+<text class="i2" x="487.4" y="140" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="136" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="140" font-size="12">within noise</text>
+</svg>

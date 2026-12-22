@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t-simulation-distance-1-21-11" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-simulation-distance-1-21-11">simulation-distance with animal pens spread around each player, at night, Paper 1.21.11: mspt mean per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="230" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="166" stroke-width="1"/>
+<text class="i2" x="270.0" y="184" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="362.6" y1="10" x2="362.6" y2="166" stroke-width="1"/>
+<text class="i2" x="362.6" y="184" font-size="12" text-anchor="middle">6.00</text>
+<line class="g" x1="455.2" y1="10" x2="455.2" y2="166" stroke-width="1"/>
+<text class="i2" x="455.2" y="184" font-size="12" text-anchor="middle">12.0</text>
+<line class="g" x1="547.8" y1="10" x2="547.8" y2="166" stroke-width="1"/>
+<text class="i2" x="547.8" y="184" font-size="12" text-anchor="middle">18.0</text>
+<line class="ax" x1="270" y1="166" x2="610" y2="166" stroke-width="1"/>
+<text class="i2" x="440" y="204" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">simulation-distance 10 (default)</text>
+<circle class="base ring" cx="548.3" cy="28.0" r="4.5" paint-order="stroke"><title>simulation-distance 10 (default), run 1: 18.0 ms</title></circle>
+<circle class="base ring" cx="552.6" cy="33.0" r="4.5" paint-order="stroke"><title>simulation-distance 10 (default), run 2: 18.3 ms</title></circle>
+<circle class="base ring" cx="545.9" cy="38.0" r="4.5" paint-order="stroke"><title>simulation-distance 10 (default), run 3: 17.9 ms</title></circle>
+<circle class="base ring" cx="549.0" cy="28.0" r="4.5" paint-order="stroke"><title>simulation-distance 10 (default), run 4: 18.1 ms</title></circle>
+<circle class="base ring" cx="560.3" cy="33.0" r="4.5" paint-order="stroke"><title>simulation-distance 10 (default), run 5: 18.8 ms</title></circle>
+<line class="m" x1="551.2" y1="22.0" x2="551.2" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">18.2 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">simulation-distance 8</text>
+<circle class="noise ring" cx="558.0" cy="66.0" r="4.5" paint-order="stroke"><title>simulation-distance 8, run 1: 18.7 ms</title></circle>
+<circle class="noise ring" cx="558.9" cy="71.0" r="4.5" paint-order="stroke"><title>simulation-distance 8, run 2: 18.7 ms</title></circle>
+<circle class="noise ring" cx="560.1" cy="76.0" r="4.5" paint-order="stroke"><title>simulation-distance 8, run 3: 18.8 ms</title></circle>
+<circle class="noise ring" cx="549.3" cy="66.0" r="4.5" paint-order="stroke"><title>simulation-distance 8, run 4: 18.1 ms</title></circle>
+<circle class="noise ring" cx="569.1" cy="71.0" r="4.5" paint-order="stroke"><title>simulation-distance 8, run 5: 19.4 ms</title></circle>
+<line class="m" x1="559.1" y1="60.0" x2="559.1" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">18.7 ms  no change</text>
+<text class="i" x="258" y="113.0" font-size="13" text-anchor="end">simulation-distance 6</text>
+<circle class="high ring" cx="557.1" cy="104.0" r="4.5" paint-order="stroke"><title>simulation-distance 6, run 1: 18.6 ms</title></circle>
+<circle class="high ring" cx="571.4" cy="109.0" r="4.5" paint-order="stroke"><title>simulation-distance 6, run 2: 19.5 ms</title></circle>
+<circle class="high ring" cx="566.6" cy="114.0" r="4.5" paint-order="stroke"><title>simulation-distance 6, run 3: 19.2 ms</title></circle>
+<circle class="high ring" cx="565.7" cy="104.0" r="4.5" paint-order="stroke"><title>simulation-distance 6, run 4: 19.2 ms</title></circle>
+<circle class="high ring" cx="573.6" cy="109.0" r="4.5" paint-order="stroke"><title>simulation-distance 6, run 5: 19.7 ms</title></circle>
+<line class="m" x1="566.9" y1="98.0" x2="566.9" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">19.2 ms  +6% higher</text>
+<text class="i" x="258" y="151.0" font-size="13" text-anchor="end">simulation-distance 4</text>
+<circle class="high ring" cx="568.2" cy="142.0" r="4.5" paint-order="stroke"><title>simulation-distance 4, run 1: 19.3 ms</title></circle>
+<circle class="high ring" cx="557.2" cy="147.0" r="4.5" paint-order="stroke"><title>simulation-distance 4, run 2: 18.6 ms</title></circle>
+<circle class="high ring" cx="560.1" cy="152.0" r="4.5" paint-order="stroke"><title>simulation-distance 4, run 3: 18.8 ms</title></circle>
+<circle class="high ring" cx="566.6" cy="142.0" r="4.5" paint-order="stroke"><title>simulation-distance 4, run 4: 19.2 ms</title></circle>
+<circle class="high ring" cx="571.7" cy="147.0" r="4.5" paint-order="stroke"><title>simulation-distance 4, run 5: 19.6 ms</title></circle>
+<line class="m" x1="564.8" y1="136.0" x2="564.8" y2="158.0"/>
+<text class="i2" x="622" y="151.0" font-size="12.5">19.1 ms  +5% higher</text>
+<circle class="base" cx="275" cy="212" r="4.5"/>
+<text class="i2" x="285" y="216" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="212" r="4.5"/>
+<text class="i2" x="359.8" y="216" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="212" r="4.5"/>
+<text class="i2" x="487.4" y="216" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="212" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="216" font-size="12">within noise</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+ "software": "spigot",
+ "version": "26.3",
+ "build": "BuildTools",
+ "java": "25.0.5.1"
+}

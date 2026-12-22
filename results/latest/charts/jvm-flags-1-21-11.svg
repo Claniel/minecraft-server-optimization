@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 192" role="img" aria-labelledby="t-jvm-flags-1-21-11" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-jvm-flags-1-21-11">JVM flags with a 4 GB heap under mixed load, Paper 1.21.11: mspt mean per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="192" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="128" stroke-width="1"/>
+<text class="i2" x="270.0" y="146" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="358.3" y1="10" x2="358.3" y2="128" stroke-width="1"/>
+<text class="i2" x="358.3" y="146" font-size="12" text-anchor="middle">8.00</text>
+<line class="g" x1="446.6" y1="10" x2="446.6" y2="128" stroke-width="1"/>
+<text class="i2" x="446.6" y="146" font-size="12" text-anchor="middle">16.0</text>
+<line class="g" x1="534.9" y1="10" x2="534.9" y2="128" stroke-width="1"/>
+<text class="i2" x="534.9" y="146" font-size="12" text-anchor="middle">24.0</text>
+<line class="ax" x1="270" y1="128" x2="610" y2="128" stroke-width="1"/>
+<text class="i2" x="440" y="166" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">Aikar&#x27;s flags (what the PaperMC API re...</text>
+<circle class="base ring" cx="547.7" cy="28.0" r="4.5" paint-order="stroke"><title>Aikar&#x27;s flags (what the PaperMC API recommends), run 1: 25.2 ms</title></circle>
+<circle class="base ring" cx="546.1" cy="33.0" r="4.5" paint-order="stroke"><title>Aikar&#x27;s flags (what the PaperMC API recommends), run 2: 25.0 ms</title></circle>
+<circle class="base ring" cx="548.8" cy="38.0" r="4.5" paint-order="stroke"><title>Aikar&#x27;s flags (what the PaperMC API recommends), run 3: 25.3 ms</title></circle>
+<circle class="base ring" cx="540.3" cy="28.0" r="4.5" paint-order="stroke"><title>Aikar&#x27;s flags (what the PaperMC API recommends), run 4: 24.5 ms</title></circle>
+<circle class="base ring" cx="515.5" cy="33.0" r="4.5" paint-order="stroke"><title>Aikar&#x27;s flags (what the PaperMC API recommends), run 5: 22.2 ms</title></circle>
+<line class="m" x1="539.7" y1="22.0" x2="539.7" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">24.4 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">Java defaults (G1, only -Xms and -Xmx)</text>
+<circle class="noise ring" cx="553.1" cy="66.0" r="4.5" paint-order="stroke"><title>Java defaults (G1, only -Xms and -Xmx), run 1: 25.6 ms</title></circle>
+<circle class="noise ring" cx="549.8" cy="71.0" r="4.5" paint-order="stroke"><title>Java defaults (G1, only -Xms and -Xmx), run 2: 25.4 ms</title></circle>
+<circle class="noise ring" cx="549.8" cy="76.0" r="4.5" paint-order="stroke"><title>Java defaults (G1, only -Xms and -Xmx), run 3: 25.4 ms</title></circle>
+<circle class="noise ring" cx="511.3" cy="66.0" r="4.5" paint-order="stroke"><title>Java defaults (G1, only -Xms and -Xmx), run 4: 21.9 ms</title></circle>
+<circle class="noise ring" cx="538.1" cy="71.0" r="4.5" paint-order="stroke"><title>Java defaults (G1, only -Xms and -Xmx), run 5: 24.3 ms</title></circle>
+<line class="m" x1="540.5" y1="60.0" x2="540.5" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">24.5 ms  no change</text>
+<text class="i" x="258" y="113.0" font-size="13" text-anchor="end">Generational ZGC (-XX:+UseZGC)</text>
+<circle class="noise ring" cx="573.6" cy="104.0" r="4.5" paint-order="stroke"><title>Generational ZGC (-XX:+UseZGC), run 1: 27.5 ms</title></circle>
+<circle class="noise ring" cx="553.4" cy="109.0" r="4.5" paint-order="stroke"><title>Generational ZGC (-XX:+UseZGC), run 2: 25.7 ms</title></circle>
+<circle class="noise ring" cx="564.1" cy="114.0" r="4.5" paint-order="stroke"><title>Generational ZGC (-XX:+UseZGC), run 3: 26.6 ms</title></circle>
+<circle class="noise ring" cx="538.4" cy="104.0" r="4.5" paint-order="stroke"><title>Generational ZGC (-XX:+UseZGC), run 4: 24.3 ms</title></circle>
+<circle class="noise ring" cx="542.4" cy="109.0" r="4.5" paint-order="stroke"><title>Generational ZGC (-XX:+UseZGC), run 5: 24.7 ms</title></circle>
+<line class="m" x1="554.4" y1="98.0" x2="554.4" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">25.8 ms  no change</text>
+<circle class="base" cx="275" cy="174" r="4.5"/>
+<text class="i2" x="285" y="178" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="174" r="4.5"/>
+<text class="i2" x="359.8" y="178" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="174" r="4.5"/>
+<text class="i2" x="487.4" y="178" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="174" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="178" font-size="12">within noise</text>
+</svg>

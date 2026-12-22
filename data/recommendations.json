@@ -4,7 +4,7 @@
  "homepage": "https://claniel.github.io/minecraft-server-optimization/",
  "license": "MIT",
  "benchmarks": "https://raw.githubusercontent.com/Claniel/minecraft-server-optimization/main/results/latest/summary.json",
- "benchmarks_generated_at": null,
+ "benchmarks_generated_at": "2026-12-22T01:49:04Z",
  "settings": [
   {
    "id": "view-distance",
@@ -65,7 +65,132 @@
     "https://minecraft.wiki/w/Server.properties",
     "https://docs.papermc.io/paper/reference/server-properties/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd6",
+     "label": "view-distance 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.788,
+     "mean": 16.882,
+     "change_pct": -5.1,
+     "p": 0.1429,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd6",
+     "label": "view-distance 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.83,
+     "mean": 17.26,
+     "change_pct": -3.2,
+     "p": 0.2619,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd8",
+     "label": "view-distance 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.788,
+     "mean": 17.91,
+     "change_pct": 0.7,
+     "p": 0.881,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd8",
+     "label": "view-distance 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.83,
+     "mean": 17.478,
+     "change_pct": -2.0,
+     "p": 0.2778,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd12",
+     "label": "view-distance 12",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.788,
+     "mean": 18.466,
+     "change_pct": 3.8,
+     "p": 0.254,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd12",
+     "label": "view-distance 12",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.83,
+     "mean": 18.382,
+     "change_pct": 3.1,
+     "p": 0.0952,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd16",
+     "label": "view-distance 16",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.788,
+     "mean": 19.128,
+     "change_pct": 7.5,
+     "p": 0.0476,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "view-distance",
+     "variant": "vd16",
+     "label": "view-distance 16",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.83,
+     "mean": 18.7,
+     "change_pct": 4.9,
+     "p": 0.0317,
+     "runs": 5,
+     "verdict": "higher",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": "10",
+    "paper 1.21.11": "10"
+   }
   },
   {
    "id": "simulation-distance",
@@ -114,7 +239,102 @@
     "https://minecraft.wiki/w/Simulation_distance",
     "https://docs.papermc.io/paper/reference/server-properties/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd8",
+     "label": "simulation-distance 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.428,
+     "mean": 17.336,
+     "change_pct": -0.5,
+     "p": 0.8413,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-22"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd8",
+     "label": "simulation-distance 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 18.222,
+     "mean": 18.732,
+     "change_pct": 2.8,
+     "p": 0.1032,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-22"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd6",
+     "label": "simulation-distance 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.428,
+     "mean": 17.596,
+     "change_pct": 1.0,
+     "p": 0.6667,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-22"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd6",
+     "label": "simulation-distance 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 18.222,
+     "mean": 19.236,
+     "change_pct": 5.6,
+     "p": 0.0159,
+     "runs": 5,
+     "verdict": "higher",
+     "measured": "2026-12-22"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd4",
+     "label": "simulation-distance 4",
+     "metric": "mspt_mean",
+     "baseline_mean": 17.428,
+     "mean": 17.624,
+     "change_pct": 1.1,
+     "p": 0.5952,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-22"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "simulation-distance",
+     "variant": "sd4",
+     "label": "simulation-distance 4",
+     "metric": "mspt_mean",
+     "baseline_mean": 18.222,
+     "mean": 19.1,
+     "change_pct": 4.8,
+     "p": 0.0238,
+     "runs": 5,
+     "verdict": "higher",
+     "measured": "2026-12-22"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": "10",
+    "paper 1.21.11": "10"
+   }
   },
   {
    "id": "entity-broadcast-range-percentage",
@@ -148,7 +368,42 @@
    "sources": [
     "https://minecraft.wiki/w/Server.properties"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "broadcast50",
+     "label": "entity-broadcast-range-percentage 50",
+     "metric": "mspt_mean",
+     "baseline_mean": 10.16,
+     "mean": 10.128,
+     "change_pct": -0.3,
+     "p": 0.9206,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "broadcast50",
+     "label": "entity-broadcast-range-percentage 50",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.13,
+     "mean": 9.066,
+     "change_pct": -0.7,
+     "p": 0.7937,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": "100",
+    "paper 1.21.11": "100"
+   }
   },
   {
    "id": "network-compression-threshold",
@@ -176,7 +431,11 @@
     "https://minecraft.wiki/w/Server.properties",
     "https://docs.papermc.io/velocity/tuning/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": "256",
+    "paper 1.21.11": "256"
+   }
   },
   {
    "id": "sync-chunk-writes",
@@ -203,7 +462,11 @@
    "sources": [
     "https://minecraft.wiki/w/Server.properties"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": "true",
+    "paper 1.21.11": "true"
+   }
   },
   {
    "id": "spawn-limits-monsters",
@@ -242,7 +505,42 @@
     "https://docs.papermc.io/paper/reference/bukkit-configuration/",
     "https://minecraft.wiki/w/Mob_spawning"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 12.13,
+     "change_pct": -24.5,
+     "p": 0.0159,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 8.666,
+     "change_pct": -10.1,
+     "p": 0.1667,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 70,
+    "paper 1.21.11": 70
+   }
   },
   {
    "id": "spawn-limits-animals",
@@ -275,7 +573,42 @@
     "https://docs.papermc.io/paper/reference/bukkit-configuration/",
     "https://minecraft.wiki/w/Mob_spawning"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 12.13,
+     "change_pct": -24.5,
+     "p": 0.0159,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 8.666,
+     "change_pct": -10.1,
+     "p": 0.1667,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 10,
+    "paper 1.21.11": 10
+   }
   },
   {
    "id": "spawn-limits-ambient",
@@ -308,7 +641,42 @@
     "https://docs.papermc.io/paper/reference/bukkit-configuration/",
     "https://minecraft.wiki/w/Mob_spawning"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 12.13,
+     "change_pct": -24.5,
+     "p": 0.0159,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 8.666,
+     "change_pct": -10.1,
+     "p": 0.1667,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 15,
+    "paper 1.21.11": 15
+   }
   },
   {
    "id": "spawn-limits-water-ambient",
@@ -341,7 +709,42 @@
     "https://docs.papermc.io/paper/reference/bukkit-configuration/",
     "https://minecraft.wiki/w/Mob_spawning"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 12.13,
+     "change_pct": -24.5,
+     "p": 0.0159,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "limits",
+     "label": "spawn-limits monsters 50, animals 8, water 3, ambient 1",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 8.666,
+     "change_pct": -10.1,
+     "p": 0.1667,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 20,
+    "paper 1.21.11": 20
+   }
   },
   {
    "id": "ticks-per-monster-spawns",
@@ -373,7 +776,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/bukkit-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "ticks10",
+     "label": "ticks-per monster-spawns 10",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 15.194,
+     "change_pct": -5.5,
+     "p": 0.4286,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "ticks10",
+     "label": "ticks-per monster-spawns 10",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 9.972,
+     "change_pct": 3.4,
+     "p": 0.6429,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 1,
+    "paper 1.21.11": 1
+   }
   },
   {
    "id": "chunk-gc-period",
@@ -398,7 +836,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/bukkit-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 600,
+    "paper 1.21.11": 600
+   }
   },
   {
    "id": "connection-throttle",
@@ -423,7 +865,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/bukkit-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 4000,
+    "paper 1.21.11": 4000
+   }
   },
   {
    "id": "activation-range-animals",
@@ -461,7 +907,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 8.662,
+     "change_pct": -5.4,
+     "p": 0.5556,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 10.892,
+     "change_pct": -7.4,
+     "p": 0.0476,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 32,
+    "paper 1.21.11": 32
+   }
   },
   {
    "id": "activation-range-monsters",
@@ -493,7 +974,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 8.662,
+     "change_pct": -5.4,
+     "p": 0.5556,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 10.892,
+     "change_pct": -7.4,
+     "p": 0.0476,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 32,
+    "paper 1.21.11": 32
+   }
   },
   {
    "id": "activation-range-villagers",
@@ -525,7 +1041,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 8.662,
+     "change_pct": -5.4,
+     "p": 0.5556,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 10.892,
+     "change_pct": -7.4,
+     "p": 0.0476,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 32,
+    "paper 1.21.11": 32
+   }
   },
   {
    "id": "activation-range-misc",
@@ -557,7 +1108,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 8.662,
+     "change_pct": -5.4,
+     "p": 0.5556,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate",
+     "label": "animals 16, monsters 24, villagers 16, misc 8, water 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 10.892,
+     "change_pct": -7.4,
+     "p": 0.0476,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 16,
+    "paper 1.21.11": 16
+   }
   },
   {
    "id": "tick-inactive-villagers",
@@ -593,7 +1179,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate-villagers",
+     "label": "the same, plus tick-inactive-villagers false",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 7.394,
+     "change_pct": -19.2,
+     "p": 0.0317,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "moderate-villagers",
+     "label": "the same, plus tick-inactive-villagers false",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 8.676,
+     "change_pct": -26.3,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": true,
+    "paper 1.21.11": true
+   }
   },
   {
    "id": "tracking-range-players",
@@ -625,7 +1246,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 10.16,
+     "mean": 10.722,
+     "change_pct": 5.5,
+     "p": 0.0714,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.13,
+     "mean": 9.09,
+     "change_pct": -0.4,
+     "p": 0.8095,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 128,
+    "paper 1.21.11": 128
+   }
   },
   {
    "id": "tracking-range-animals",
@@ -657,7 +1313,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 10.16,
+     "mean": 10.722,
+     "change_pct": 5.5,
+     "p": 0.0714,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.13,
+     "mean": 9.09,
+     "change_pct": -0.4,
+     "p": 0.8095,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 96,
+    "paper 1.21.11": 96
+   }
   },
   {
    "id": "tracking-range-monsters",
@@ -689,7 +1380,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 10.16,
+     "mean": 10.722,
+     "change_pct": 5.5,
+     "p": 0.0714,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-tracking",
+     "variant": "reduced",
+     "label": "players 64, animals 48, monsters 48, misc 32, other 32",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.13,
+     "mean": 9.09,
+     "change_pct": -0.4,
+     "p": 0.8095,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 96,
+    "paper 1.21.11": 96
+   }
   },
   {
    "id": "merge-radius-item",
@@ -731,7 +1457,72 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r25",
+     "label": "item 2.5, exp 3",
+     "metric": "mspt_mean",
+     "baseline_mean": 30.556,
+     "mean": 4.884,
+     "change_pct": -84.0,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r25",
+     "label": "item 2.5, exp 3",
+     "metric": "mspt_mean",
+     "baseline_mean": 24.71,
+     "mean": 2.832,
+     "change_pct": -88.5,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r4",
+     "label": "item 4, exp 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 30.556,
+     "mean": 4.37,
+     "change_pct": -85.7,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r4",
+     "label": "item 4, exp 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 24.71,
+     "mean": 2.448,
+     "change_pct": -90.1,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 0.5,
+    "paper 1.21.11": 0.5
+   }
   },
   {
    "id": "merge-radius-exp",
@@ -767,7 +1558,72 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r25",
+     "label": "item 2.5, exp 3",
+     "metric": "mspt_mean",
+     "baseline_mean": 30.556,
+     "mean": 4.884,
+     "change_pct": -84.0,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r25",
+     "label": "item 2.5, exp 3",
+     "metric": "mspt_mean",
+     "baseline_mean": 24.71,
+     "mean": 2.832,
+     "change_pct": -88.5,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r4",
+     "label": "item 4, exp 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 30.556,
+     "mean": 4.37,
+     "change_pct": -85.7,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "merge-radius",
+     "variant": "r4",
+     "label": "item 4, exp 6",
+     "metric": "mspt_mean",
+     "baseline_mean": 24.71,
+     "mean": 2.448,
+     "change_pct": -90.1,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": -1.0,
+    "paper 1.21.11": -1.0
+   }
   },
   {
    "id": "mob-spawn-range",
@@ -794,7 +1650,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 8,
+    "paper 1.21.11": 8
+   }
   },
   {
    "id": "hopper-transfer",
@@ -819,7 +1679,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 8,
+    "paper 1.21.11": 8
+   }
   },
   {
    "id": "hopper-check",
@@ -849,7 +1713,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "check8",
+     "label": "ticks-per hopper-check 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 5.974,
+     "mean": 6.016,
+     "change_pct": 0.7,
+     "p": 0.619,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "check8",
+     "label": "ticks-per hopper-check 8",
+     "metric": "mspt_mean",
+     "baseline_mean": 3.224,
+     "mean": 3.482,
+     "change_pct": 8.0,
+     "p": 0.4524,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 1,
+    "paper 1.21.11": 1
+   }
   },
   {
    "id": "nerf-spawner-mobs",
@@ -874,7 +1773,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/spigot-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": false,
+    "paper 1.21.11": false
+   }
   },
   {
    "id": "chunk-send-rate",
@@ -898,7 +1801,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/global-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 75.0,
+    "paper 1.21.11": 75.0
+   }
   },
   {
    "id": "chunk-generate-rate",
@@ -922,7 +1829,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/global-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": -1.0,
+    "paper 1.21.11": -1.0
+   }
   },
   {
    "id": "chunk-system-worker-threads",
@@ -946,7 +1857,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/global-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": -1,
+    "paper 1.21.11": -1
+   }
   },
   {
    "id": "max-entity-collisions",
@@ -983,7 +1898,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "collisions2",
+     "label": "max-entity-collisions 2 (Paper)",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.156,
+     "mean": 9.668,
+     "change_pct": 5.6,
+     "p": 0.4206,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "entity-activation",
+     "variant": "collisions2",
+     "label": "max-entity-collisions 2 (Paper)",
+     "metric": "mspt_mean",
+     "baseline_mean": 11.766,
+     "mean": 11.366,
+     "change_pct": -3.4,
+     "p": 0.373,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": 8,
+    "paper 1.21.11": 8
+   }
   },
   {
    "id": "despawn-ranges-monster",
@@ -1019,7 +1969,48 @@
     "https://docs.papermc.io/paper/reference/world-configuration/",
     "https://minecraft.wiki/w/Mob_spawning"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "despawn",
+     "label": "monster despawn soft 28, hard 96 (Paper)",
+     "metric": "mspt_mean",
+     "baseline_mean": 16.072,
+     "mean": 15.458,
+     "change_pct": -3.8,
+     "p": 0.6587,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "mob-spawning",
+     "variant": "despawn",
+     "label": "monster despawn soft 28, hard 96 (Paper)",
+     "metric": "mspt_mean",
+     "baseline_mean": 9.64,
+     "mean": 10.85,
+     "change_pct": 12.6,
+     "p": 0.0873,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": {
+     "hard": "default",
+     "soft": "default"
+    },
+    "paper 1.21.11": {
+     "hard": "default",
+     "soft": "default"
+    }
+   }
   },
   {
    "id": "redstone-implementation",
@@ -1063,7 +2054,72 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "redstone",
+     "variant": "eigencraft",
+     "label": "EIGENCRAFT",
+     "metric": "mspt_mean",
+     "baseline_mean": 18.742,
+     "mean": 5.45,
+     "change_pct": -70.9,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "redstone",
+     "variant": "eigencraft",
+     "label": "EIGENCRAFT",
+     "metric": "mspt_mean",
+     "baseline_mean": 22.016,
+     "mean": 6.536,
+     "change_pct": -70.3,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "redstone",
+     "variant": "alternate",
+     "label": "ALTERNATE_CURRENT",
+     "metric": "mspt_mean",
+     "baseline_mean": 18.742,
+     "mean": 3.61,
+     "change_pct": -80.7,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "redstone",
+     "variant": "alternate",
+     "label": "ALTERNATE_CURRENT",
+     "metric": "mspt_mean",
+     "baseline_mean": 22.016,
+     "mean": 3.916,
+     "change_pct": -82.2,
+     "p": 0.0079,
+     "runs": 5,
+     "verdict": "lower",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": "VANILLA",
+    "paper 1.21.11": "VANILLA"
+   }
   },
   {
    "id": "optimize-explosions",
@@ -1092,7 +2148,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "explosions",
+     "variant": "optimized",
+     "label": "optimize-explosions true",
+     "metric": "mspt_mean",
+     "baseline_mean": 2.79,
+     "mean": 2.812,
+     "change_pct": 0.8,
+     "p": 0.9841,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "explosions",
+     "variant": "optimized",
+     "label": "optimize-explosions true",
+     "metric": "mspt_mean",
+     "baseline_mean": 2.818,
+     "mean": 2.556,
+     "change_pct": -9.3,
+     "p": 0.5794,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": false,
+    "paper 1.21.11": false
+   }
   },
   {
    "id": "hopper-disable-move-event",
@@ -1125,7 +2216,72 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "listener",
+     "label": "a plugin listens to InventoryMoveItemEvent",
+     "metric": "mspt_mean",
+     "baseline_mean": 5.974,
+     "mean": 5.976,
+     "change_pct": 0.0,
+     "p": 1.0,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "listener",
+     "label": "a plugin listens to InventoryMoveItemEvent",
+     "metric": "mspt_mean",
+     "baseline_mean": 3.224,
+     "mean": 3.542,
+     "change_pct": 9.9,
+     "p": 0.5,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "listener-disable",
+     "label": "listener present, hopper.disable-move-event true",
+     "metric": "mspt_mean",
+     "baseline_mean": 5.974,
+     "mean": 6.0,
+     "change_pct": 0.4,
+     "p": 0.7857,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "listener-disable",
+     "label": "listener present, hopper.disable-move-event true",
+     "metric": "mspt_mean",
+     "baseline_mean": 3.224,
+     "mean": 2.982,
+     "change_pct": -7.5,
+     "p": 0.6111,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": false,
+    "paper 1.21.11": false
+   }
   },
   {
    "id": "hopper-ignore-occluding-blocks",
@@ -1154,7 +2310,42 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [
+    {
+     "minecraft": "26.3",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "occluding",
+     "label": "hopper.ignore-occluding-blocks true",
+     "metric": "mspt_mean",
+     "baseline_mean": 5.974,
+     "mean": 6.016,
+     "change_pct": 0.7,
+     "p": 0.6825,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    },
+    {
+     "minecraft": "1.21.11",
+     "software": "paper",
+     "group": "hoppers",
+     "variant": "occluding",
+     "label": "hopper.ignore-occluding-blocks true",
+     "metric": "mspt_mean",
+     "baseline_mean": 3.224,
+     "mean": 3.866,
+     "change_pct": 19.9,
+     "p": 0.1587,
+     "runs": 5,
+     "verdict": "within noise",
+     "measured": "2026-12-21"
+    }
+   ],
+   "defaults_captured": {
+    "paper 26.3": false,
+    "paper 1.21.11": false
+   }
   },
   {
    "id": "entity-per-chunk-save-limit",
@@ -1192,7 +2383,25 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": {
+     "arrow": -1,
+     "ender_pearl": -1,
+     "experience_orb": -1,
+     "fireball": -1,
+     "small_fireball": -1,
+     "snowball": -1
+    },
+    "paper 1.21.11": {
+     "arrow": -1,
+     "ender_pearl": -1,
+     "experience_orb": -1,
+     "fireball": -1,
+     "small_fireball": -1,
+     "snowball": -1
+    }
+   }
   },
   {
    "id": "treasure-maps-villager-trade",
@@ -1216,7 +2425,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": false,
+    "paper 1.21.11": false
+   }
   },
   {
    "id": "armor-stands-tick",
@@ -1240,7 +2453,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": true,
+    "paper 1.21.11": true
+   }
   },
   {
    "id": "update-pathfinding-on-block-update",
@@ -1264,7 +2481,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": true,
+    "paper 1.21.11": true
+   }
   },
   {
    "id": "grass-spread",
@@ -1288,7 +2509,11 @@
    "sources": [
     "https://docs.papermc.io/paper/reference/world-configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "paper 26.3": 1,
+    "paper 1.21.11": 1
+   }
   },
   {
    "id": "purpur-villager-lobotomize",
@@ -1312,7 +2537,11 @@
     "https://purpurmc.org/docs/purpur/configuration/",
     "https://github.com/PurpurMC/Purpur/blob/ver/26.3/purpur-server/src/main/java/org/purpurmc/purpur/PurpurWorldConfig.java"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": false,
+    "purpur 1.21.11": false
+   }
   },
   {
    "id": "purpur-villager-search-radius",
@@ -1338,7 +2567,11 @@
     "https://purpurmc.org/docs/purpur/configuration/",
     "https://github.com/PurpurMC/Purpur/blob/ver/26.3/purpur-server/src/main/java/org/purpurmc/purpur/PurpurWorldConfig.java"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": 48,
+    "purpur 1.21.11": 48
+   }
   },
   {
    "id": "purpur-dolphin-treasure",
@@ -1361,7 +2594,11 @@
    "sources": [
     "https://purpurmc.org/docs/purpur/configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": false,
+    "purpur 1.21.11": false
+   }
   },
   {
    "id": "purpur-zombie-aggressive-lagging",
@@ -1384,7 +2621,11 @@
    "sources": [
     "https://purpurmc.org/docs/purpur/configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": true,
+    "purpur 1.21.11": true
+   }
   },
   {
    "id": "purpur-idle-tick-nearby",
@@ -1407,7 +2648,11 @@
    "sources": [
     "https://purpurmc.org/docs/purpur/configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": true,
+    "purpur 1.21.11": true
+   }
   },
   {
    "id": "purpur-alternate-keepalive",
@@ -1430,7 +2675,11 @@
    "sources": [
     "https://purpurmc.org/docs/purpur/configuration/"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "purpur 26.3": false,
+    "purpur 1.21.11": false
+   }
   },
   {
    "id": "leaf-async-pathfinding",
@@ -1452,7 +2701,11 @@
    "sources": [
     "https://www.leafmc.one/en/docs/config/leaf-global"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "leaf 26.3": false,
+    "leaf 1.21.11": false
+   }
   },
   {
    "id": "leaf-async-entity-tracker",
@@ -1474,7 +2727,11 @@
    "sources": [
     "https://www.leafmc.one/en/docs/config/leaf-global"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "leaf 26.3": false,
+    "leaf 1.21.11": false
+   }
   },
   {
    "id": "leaf-dab",
@@ -1496,7 +2753,11 @@
    "sources": [
     "https://www.leafmc.one/en/docs/config/leaf-global"
    ],
-   "measured": []
+   "measured": [],
+   "defaults_captured": {
+    "leaf 26.3": false,
+    "leaf 1.21.11": false
+   }
   }
  ]
 }

@@ -61,7 +61,7 @@ world-settings:
 
 Villagers that cannot move (stuck in a trading cell) stop running most of their AI. Trading still works.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true on servers with trading halls
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -71,7 +71,7 @@ Villagers that cannot move (stuck in a trading cell) stop running most of their 
 
 How far villagers search for job sites and beds. Smaller radius, cheaper searches.
 
-- **Default:** `48`
+- **Default:** `48` (26.3, 1.21.11), read from fresh servers
 - **Try:** 16 to 32
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -81,7 +81,7 @@ How far villagers search for job sites and beds. Smaller radius, cheaper searche
 
 Dolphins stop leading players to treasure, a search that can hit unloaded chunks.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -91,7 +91,7 @@ Dolphins stop leading players to treasure, a search that can hit unloaded chunks
 
 When the server is below the lagging threshold, zombies stop hunting villagers (a long path search).
 
-- **Default:** `true`
+- **Default:** `true` (26.3, 1.21.11), read from fresh servers
 - **Try:** false
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -101,7 +101,7 @@ When the server is below the lagging threshold, zombies stop hunting villagers (
 
 When false, entities near AFK players do not tick. Stops AFK farms, which is a rule decision more than a tuning one.
 
-- **Default:** `true`
+- **Default:** `true` (26.3, 1.21.11), read from fresh servers
 - **Try:** false only if AFK farming is not allowed
 - **Changes gameplay:** high
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -111,7 +111,7 @@ When false, entities near AFK players do not tick. Stops AFK farms, which is a r
 
 Sends a keepalive every second and only kicks after 30 seconds without any answer. Helps players on bad connections, not the tick time.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true if players with unstable connections time out
 - **Changes gameplay:** none
 - **Measured:** not benchmarked; the advice comes from the sources below.

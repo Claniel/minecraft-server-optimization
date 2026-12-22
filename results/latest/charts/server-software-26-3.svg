@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t-server-software-26-3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-server-software-26-3">Paper, Purpur, Leaf and Spigot under the same load, Paper 26.3: main thread cpu per tick per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="230" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="166" stroke-width="1"/>
+<text class="i2" x="270.0" y="184" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="355.6" y1="10" x2="355.6" y2="166" stroke-width="1"/>
+<text class="i2" x="355.6" y="184" font-size="12" text-anchor="middle">9.00</text>
+<line class="g" x1="441.2" y1="10" x2="441.2" y2="166" stroke-width="1"/>
+<text class="i2" x="441.2" y="184" font-size="12" text-anchor="middle">18.0</text>
+<line class="g" x1="526.9" y1="10" x2="526.9" y2="166" stroke-width="1"/>
+<text class="i2" x="526.9" y="184" font-size="12" text-anchor="middle">27.0</text>
+<line class="ax" x1="270" y1="166" x2="610" y2="166" stroke-width="1"/>
+<text class="i2" x="440" y="204" font-size="12" text-anchor="middle">Main thread CPU per tick, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">Paper</text>
+<circle class="base ring" cx="540.2" cy="28.0" r="4.5" paint-order="stroke"><title>Paper, run 1: 28.4 ms</title></circle>
+<circle class="base ring" cx="548.5" cy="33.0" r="4.5" paint-order="stroke"><title>Paper, run 2: 29.3 ms</title></circle>
+<circle class="base ring" cx="551.7" cy="38.0" r="4.5" paint-order="stroke"><title>Paper, run 3: 29.6 ms</title></circle>
+<circle class="base ring" cx="546.7" cy="28.0" r="4.5" paint-order="stroke"><title>Paper, run 4: 29.1 ms</title></circle>
+<circle class="base ring" cx="553.0" cy="33.0" r="4.5" paint-order="stroke"><title>Paper, run 5: 29.8 ms</title></circle>
+<line class="m" x1="548.0" y1="22.0" x2="548.0" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">29.2 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">Purpur</text>
+<circle class="high ring" cx="559.6" cy="66.0" r="4.5" paint-order="stroke"><title>Purpur, run 1: 30.4 ms</title></circle>
+<circle class="high ring" cx="558.8" cy="71.0" r="4.5" paint-order="stroke"><title>Purpur, run 2: 30.4 ms</title></circle>
+<circle class="high ring" cx="568.4" cy="76.0" r="4.5" paint-order="stroke"><title>Purpur, run 3: 31.4 ms</title></circle>
+<circle class="high ring" cx="573.6" cy="66.0" r="4.5" paint-order="stroke"><title>Purpur, run 4: 31.9 ms</title></circle>
+<circle class="high ring" cx="560.1" cy="71.0" r="4.5" paint-order="stroke"><title>Purpur, run 5: 30.5 ms</title></circle>
+<line class="m" x1="564.1" y1="60.0" x2="564.1" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">30.9 ms  +6% higher</text>
+<text class="i" x="258" y="113.0" font-size="13" text-anchor="end">Leaf</text>
+<circle class="low ring" cx="509.4" cy="104.0" r="4.5" paint-order="stroke"><title>Leaf, run 1: 25.2 ms</title></circle>
+<circle class="low ring" cx="513.0" cy="109.0" r="4.5" paint-order="stroke"><title>Leaf, run 2: 25.5 ms</title></circle>
+<circle class="low ring" cx="516.1" cy="114.0" r="4.5" paint-order="stroke"><title>Leaf, run 3: 25.9 ms</title></circle>
+<circle class="low ring" cx="515.3" cy="104.0" r="4.5" paint-order="stroke"><title>Leaf, run 4: 25.8 ms</title></circle>
+<circle class="low ring" cx="520.9" cy="109.0" r="4.5" paint-order="stroke"><title>Leaf, run 5: 26.4 ms</title></circle>
+<line class="m" x1="514.9" y1="98.0" x2="514.9" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">25.7 ms  -12% lower</text>
+<text class="i" x="258" y="151.0" font-size="13" text-anchor="end">Spigot</text>
+<circle class="low ring" cx="372.6" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 1: 10.8 ms</title></circle>
+<circle class="low ring" cx="377.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 2: 11.3 ms</title></circle>
+<circle class="low ring" cx="376.4" cy="152.0" r="4.5" paint-order="stroke"><title>Spigot, run 3: 11.2 ms</title></circle>
+<circle class="low ring" cx="376.9" cy="142.0" r="4.5" paint-order="stroke"><title>Spigot, run 4: 11.2 ms</title></circle>
+<circle class="low ring" cx="371.9" cy="147.0" r="4.5" paint-order="stroke"><title>Spigot, run 5: 10.7 ms</title></circle>
+<line class="m" x1="375.1" y1="136.0" x2="375.1" y2="158.0"/>
+<text class="i2" x="622" y="151.0" font-size="12.5">11.1 ms  -62% lower</text>
+<circle class="base" cx="275" cy="212" r="4.5"/>
+<text class="i2" x="285" y="216" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="212" r="4.5"/>
+<text class="i2" x="359.8" y="216" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="212" r="4.5"/>
+<text class="i2" x="487.4" y="216" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="212" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="216" font-size="12">within noise</text>
+</svg>

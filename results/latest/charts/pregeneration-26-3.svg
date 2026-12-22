@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 154" role="img" aria-labelledby="t-pregeneration-26-3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-pregeneration-26-3">Exploring a fresh world vs a world pregenerated with Chunky, Paper 26.3: cpu cores busy per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="154" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="90" stroke-width="1"/>
+<text class="i2" x="270.0" y="108" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="355.3" y1="10" x2="355.3" y2="90" stroke-width="1"/>
+<text class="i2" x="355.3" y="108" font-size="12" text-anchor="middle">0.52</text>
+<line class="g" x1="440.7" y1="10" x2="440.7" y2="90" stroke-width="1"/>
+<text class="i2" x="440.7" y="108" font-size="12" text-anchor="middle">1.04</text>
+<line class="g" x1="526.0" y1="10" x2="526.0" y2="90" stroke-width="1"/>
+<text class="i2" x="526.0" y="108" font-size="12" text-anchor="middle">1.56</text>
+<line class="ax" x1="270" y1="90" x2="610" y2="90" stroke-width="1"/>
+<text class="i2" x="440" y="128" font-size="12" text-anchor="middle">CPU cores busy (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">fresh world, chunks generated while pl...</text>
+<circle class="base ring" cx="562.1" cy="28.0" r="4.5" paint-order="stroke"><title>fresh world, chunks generated while playing, run 1: 1.78</title></circle>
+<circle class="base ring" cx="573.6" cy="33.0" r="4.5" paint-order="stroke"><title>fresh world, chunks generated while playing, run 2: 1.85</title></circle>
+<circle class="base ring" cx="565.4" cy="38.0" r="4.5" paint-order="stroke"><title>fresh world, chunks generated while playing, run 3: 1.80</title></circle>
+<circle class="base ring" cx="562.1" cy="28.0" r="4.5" paint-order="stroke"><title>fresh world, chunks generated while playing, run 4: 1.78</title></circle>
+<circle class="base ring" cx="567.0" cy="33.0" r="4.5" paint-order="stroke"><title>fresh world, chunks generated while playing, run 5: 1.81</title></circle>
+<line class="m" x1="566.0" y1="22.0" x2="566.0" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">1.80</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">world pregenerated with Chunky</text>
+<circle class="low ring" cx="465.3" cy="66.0" r="4.5" paint-order="stroke"><title>world pregenerated with Chunky, run 1: 1.19</title></circle>
+<circle class="low ring" cx="462.0" cy="71.0" r="4.5" paint-order="stroke"><title>world pregenerated with Chunky, run 2: 1.17</title></circle>
+<circle class="low ring" cx="450.5" cy="76.0" r="4.5" paint-order="stroke"><title>world pregenerated with Chunky, run 3: 1.10</title></circle>
+<circle class="low ring" cx="453.8" cy="66.0" r="4.5" paint-order="stroke"><title>world pregenerated with Chunky, run 4: 1.12</title></circle>
+<circle class="low ring" cx="466.9" cy="71.0" r="4.5" paint-order="stroke"><title>world pregenerated with Chunky, run 5: 1.20</title></circle>
+<line class="m" x1="459.7" y1="60.0" x2="459.7" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">1.16  -36% lower</text>
+<circle class="base" cx="275" cy="136" r="4.5"/>
+<text class="i2" x="285" y="140" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="136" r="4.5"/>
+<text class="i2" x="359.8" y="140" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="136" r="4.5"/>
+<text class="i2" x="487.4" y="140" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="136" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="140" font-size="12">within noise</text>
+</svg>

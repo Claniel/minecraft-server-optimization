@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 192" role="img" aria-labelledby="t-merge-radius-1-21-11" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-merge-radius-1-21-11">Item and experience orb merge radius under a stream of drops, Paper 1.21.11: mspt mean per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="192" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="128" stroke-width="1"/>
+<text class="i2" x="270.0" y="146" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="354.1" y1="10" x2="354.1" y2="128" stroke-width="1"/>
+<text class="i2" x="354.1" y="146" font-size="12" text-anchor="middle">7.00</text>
+<line class="g" x1="438.2" y1="10" x2="438.2" y2="128" stroke-width="1"/>
+<text class="i2" x="438.2" y="146" font-size="12" text-anchor="middle">14.0</text>
+<line class="g" x1="522.3" y1="10" x2="522.3" y2="128" stroke-width="1"/>
+<text class="i2" x="522.3" y="146" font-size="12" text-anchor="middle">21.0</text>
+<line class="g" x1="606.4" y1="10" x2="606.4" y2="128" stroke-width="1"/>
+<text class="i2" x="606.4" y="146" font-size="12" text-anchor="middle">28.0</text>
+<line class="ax" x1="270" y1="128" x2="610" y2="128" stroke-width="1"/>
+<text class="i2" x="440" y="166" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">item 0.5, exp -1 (defaults)</text>
+<circle class="base ring" cx="564.3" cy="28.0" r="4.5" paint-order="stroke"><title>item 0.5, exp -1 (defaults), run 1: 24.5 ms</title></circle>
+<circle class="base ring" cx="571.8" cy="33.0" r="4.5" paint-order="stroke"><title>item 0.5, exp -1 (defaults), run 2: 25.1 ms</title></circle>
+<circle class="base ring" cx="564.7" cy="38.0" r="4.5" paint-order="stroke"><title>item 0.5, exp -1 (defaults), run 3: 24.5 ms</title></circle>
+<circle class="base ring" cx="559.9" cy="28.0" r="4.5" paint-order="stroke"><title>item 0.5, exp -1 (defaults), run 4: 24.1 ms</title></circle>
+<circle class="base ring" cx="573.6" cy="33.0" r="4.5" paint-order="stroke"><title>item 0.5, exp -1 (defaults), run 5: 25.3 ms</title></circle>
+<line class="m" x1="566.8" y1="22.0" x2="566.8" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">24.7 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">item 2.5, exp 3</text>
+<circle class="low ring" cx="303.9" cy="66.0" r="4.5" paint-order="stroke"><title>item 2.5, exp 3, run 1: 2.82 ms</title></circle>
+<circle class="low ring" cx="303.5" cy="71.0" r="4.5" paint-order="stroke"><title>item 2.5, exp 3, run 2: 2.79 ms</title></circle>
+<circle class="low ring" cx="304.0" cy="76.0" r="4.5" paint-order="stroke"><title>item 2.5, exp 3, run 3: 2.83 ms</title></circle>
+<circle class="low ring" cx="304.6" cy="66.0" r="4.5" paint-order="stroke"><title>item 2.5, exp 3, run 4: 2.88 ms</title></circle>
+<circle class="low ring" cx="304.1" cy="71.0" r="4.5" paint-order="stroke"><title>item 2.5, exp 3, run 5: 2.84 ms</title></circle>
+<line class="m" x1="304.0" y1="60.0" x2="304.0" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">2.83 ms  -88% lower</text>
+<text class="i" x="258" y="113.0" font-size="13" text-anchor="end">item 4, exp 6</text>
+<circle class="low ring" cx="299.8" cy="104.0" r="4.5" paint-order="stroke"><title>item 4, exp 6, run 1: 2.48 ms</title></circle>
+<circle class="low ring" cx="299.3" cy="109.0" r="4.5" paint-order="stroke"><title>item 4, exp 6, run 2: 2.44 ms</title></circle>
+<circle class="low ring" cx="299.9" cy="114.0" r="4.5" paint-order="stroke"><title>item 4, exp 6, run 3: 2.49 ms</title></circle>
+<circle class="low ring" cx="298.8" cy="104.0" r="4.5" paint-order="stroke"><title>item 4, exp 6, run 4: 2.40 ms</title></circle>
+<circle class="low ring" cx="299.2" cy="109.0" r="4.5" paint-order="stroke"><title>item 4, exp 6, run 5: 2.43 ms</title></circle>
+<line class="m" x1="299.4" y1="98.0" x2="299.4" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">2.45 ms  -90% lower</text>
+<circle class="base" cx="275" cy="174" r="4.5"/>
+<text class="i2" x="285" y="178" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="174" r="4.5"/>
+<text class="i2" x="359.8" y="178" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="174" r="4.5"/>
+<text class="i2" x="487.4" y="178" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="174" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="178" font-size="12">within noise</text>
+</svg>

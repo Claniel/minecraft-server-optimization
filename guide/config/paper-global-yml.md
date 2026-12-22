@@ -64,7 +64,7 @@ Paper ships spark built in ([PaperMC profiling docs](https://docs.papermc.io/pap
 
 Chunks per second sent to each player.
 
-- **Default:** `75.0`
+- **Default:** `75.0` (26.3, 1.21.11), read from fresh servers
 - **Try:** keep the default; lower only to save upload bandwidth
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -74,7 +74,7 @@ Chunks per second sent to each player.
 
 Caps how many new chunks per second each player may cause to generate. A cap makes exploring players see missing terrain.
 
-- **Default:** `-1.0`
+- **Default:** `-1.0` (26.3, 1.21.11), read from fresh servers
 - **Try:** -1; pregenerate the world instead of capping
 - **Changes gameplay:** medium
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -84,7 +84,7 @@ Caps how many new chunks per second each player may cause to generate. A cap mak
 
 Threads for chunk generation and loading. Automatic sizing is right for almost everyone.
 
-- **Default:** `-1`
+- **Default:** `-1` (26.3, 1.21.11), read from fresh servers
 - **Try:** -1 (automatic)
 - **Changes gameplay:** none
 - **Measured:** not benchmarked; the advice comes from the sources below.

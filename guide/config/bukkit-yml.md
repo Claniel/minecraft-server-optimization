@@ -37,7 +37,29 @@ Lowering `monsters` from 70 to around 50 is the usual change. Players still meet
 ### What we measured
 
 <!-- results:mob-spawning -->
-_No benchmark results for this test yet. The weekly run will fill this in; see [how we measure](../benchmarks.md)._
+**Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+
+![Mob caps, spawn rate and despawn ranges with natural spawning, 26.3](../../results/latest/charts/mob-spawning-26-3.svg)
+
+| Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
+|---|---|---|---|---|---|
+| defaults (monsters 70, animals 10) | 16.1 ± 1.93 | 19.1 ± 2.56 | 16.2 ± 1.94 | 919 ± 12.6 | baseline |
+| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 12.1 ± 1.43 (-24%) | 14.6 ± 1.91 | 12.2 ± 1.43 (-24%) | 753 ± 4.32 (-18%) | lower, p = 0.016 |
+| ticks-per monster-spawns 10 | 15.2 ± 1.41 | 18.2 ± 2.03 | 15.3 ± 1.41 | 910 ± 15.2 | no measurable change, p = 0.429 |
+| monster despawn soft 28, hard 96 (Paper) | 15.5 ± 2.35 | 18.3 ± 2.84 | 15.5 ± 2.35 | 910 ± 8.84 | no measurable change, p = 0.659 |
+
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+
+![Mob caps, spawn rate and despawn ranges with natural spawning, 1.21.11](../../results/latest/charts/mob-spawning-1-21-11.svg)
+
+| Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
+|---|---|---|---|---|---|
+| defaults (monsters 70, animals 10) | 9.64 ± 1.03 | 12.4 ± 0.72 | 9.69 ± 1.06 | 918 ± 7.63 | baseline |
+| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 8.67 ± 1.00 | 10.7 ± 0.60 (-14%) | 8.75 ± 1.01 | 748 ± 4.66 (-18%) | no measurable change, p = 0.167 |
+| ticks-per monster-spawns 10 | 9.97 ± 1.12 | 12.3 ± 0.71 | 10.0 ± 1.13 | 905 ± 8.47 | no measurable change, p = 0.643 |
+| monster despawn soft 28, hard 96 (Paper) | 10.8 ± 0.78 | 13.4 ± 0.49 | 10.9 ± 0.79 | 913 ± 7.29 | no measurable change, p = 0.087 |
+
+Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](../benchmarks.md#how-a-result-counts)).
 <!-- /results -->
 
 ## All options in this file that matter
@@ -45,11 +67,11 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 <!-- settings:bukkit.yml -->
 | Option | Default | Try | Measured effect | Changes gameplay? |
 |---|---|---|---|---|
-| [`spawn-limits.monsters`](#spawn-limits-monsters) | `70` | 50 | waiting for results | medium |
-| [`spawn-limits.animals`](#spawn-limits-animals) | `10` | 8 | waiting for results | low |
-| [`spawn-limits.ambient`](#spawn-limits-ambient) | `15` | 1 to 5 (bats) | waiting for results | none |
-| [`spawn-limits.water-ambient`](#spawn-limits-water-ambient) | `20` | 3 to 5 (fish) | waiting for results | low |
-| [`ticks-per.monster-spawns`](#ticks-per-monster-spawns) | `1` | 2 to 10 | waiting for results | medium |
+| [`spawn-limits.monsters`](#spawn-limits-monsters) | `70` | 50 | [-24% MSPT on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | medium |
+| [`spawn-limits.animals`](#spawn-limits-animals) | `10` | 8 | [-24% MSPT on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | low |
+| [`spawn-limits.ambient`](#spawn-limits-ambient) | `15` | 1 to 5 (bats) | [-24% MSPT on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | none |
+| [`spawn-limits.water-ambient`](#spawn-limits-water-ambient) | `20` | 3 to 5 (fish) | [-24% MSPT on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | low |
+| [`ticks-per.monster-spawns`](#ticks-per-monster-spawns) | `1` | 2 to 10 | [no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | medium |
 | [`chunk-gc.period-in-ticks`](#chunk-gc-period) | `600` | keep the default | not measured | none |
 | [`settings.connection-throttle`](#connection-throttle) | `4000` | 4000, or -1 behind a proxy (the proxy throttles) | not measured | none |
 <!-- /settings -->
@@ -59,57 +81,62 @@ _No benchmark results for this test yet. The weekly run will fill this in; see [
 
 Mob cap for hostile mobs. Lower means fewer mobs to tick and path find, and fewer drops from mob farms.
 
-- **Default:** `70`
+- **Default:** `70` (26.3, 1.21.11), read from fresh servers
 - **Try:** 50
 - **Changes gameplay:** medium
-- **Measured:** waiting for the first benchmark run. [Method](../benchmarks.md)
+- **Measured:** Paper 26.3: spawn-limits monsters 50, animals 8, water 3, ambient 1 gave 24% lower MSPT mean (12.1 vs 16.1 ms, 5 runs each, p = 0.016, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: spawn-limits monsters 50, animals 8, water 3, ambient 1 made no measurable difference to MSPT mean (8.67 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/bukkit-configuration/), [Minecraft Wiki](https://minecraft.wiki/w/Mob_spawning)
 
 ### `spawn-limits.animals` {#spawn-limits-animals}
 
 Mob cap for passive animals that spawn naturally.
 
-- **Default:** `10`
+- **Default:** `10` (26.3, 1.21.11), read from fresh servers
 - **Try:** 8
 - **Changes gameplay:** low
-- **Measured:** waiting for the first benchmark run. [Method](../benchmarks.md)
+- **Measured:** Paper 26.3: spawn-limits monsters 50, animals 8, water 3, ambient 1 gave 24% lower MSPT mean (12.1 vs 16.1 ms, 5 runs each, p = 0.016, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: spawn-limits monsters 50, animals 8, water 3, ambient 1 made no measurable difference to MSPT mean (8.67 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/bukkit-configuration/), [Minecraft Wiki](https://minecraft.wiki/w/Mob_spawning)
 
 ### `spawn-limits.ambient` {#spawn-limits-ambient}
 
 Mob cap for bats. They have no gameplay use but still tick and fly around in caves.
 
-- **Default:** `15`
+- **Default:** `15` (26.3, 1.21.11), read from fresh servers
 - **Try:** 1 to 5 (bats)
 - **Changes gameplay:** none
-- **Measured:** waiting for the first benchmark run. [Method](../benchmarks.md)
+- **Measured:** Paper 26.3: spawn-limits monsters 50, animals 8, water 3, ambient 1 gave 24% lower MSPT mean (12.1 vs 16.1 ms, 5 runs each, p = 0.016, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: spawn-limits monsters 50, animals 8, water 3, ambient 1 made no measurable difference to MSPT mean (8.67 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/bukkit-configuration/), [Minecraft Wiki](https://minecraft.wiki/w/Mob_spawning)
 
 ### `spawn-limits.water-ambient` {#spawn-limits-water-ambient}
 
 Mob cap for fish. Oceans fill up with fish that nobody looks at.
 
-- **Default:** `20`
+- **Default:** `20` (26.3, 1.21.11), read from fresh servers
 - **Try:** 3 to 5 (fish)
 - **Changes gameplay:** low
-- **Measured:** waiting for the first benchmark run. [Method](../benchmarks.md)
+- **Measured:** Paper 26.3: spawn-limits monsters 50, animals 8, water 3, ambient 1 gave 24% lower MSPT mean (12.1 vs 16.1 ms, 5 runs each, p = 0.016, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: spawn-limits monsters 50, animals 8, water 3, ambient 1 made no measurable difference to MSPT mean (8.67 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/bukkit-configuration/), [Minecraft Wiki](https://minecraft.wiki/w/Mob_spawning)
 
 ### `ticks-per.monster-spawns` {#ticks-per-monster-spawns}
 
 How often (in ticks) the server tries to spawn hostile mobs. Higher numbers mean fewer spawn attempts per second.
 
-- **Default:** `1`
+- **Default:** `1` (26.3, 1.21.11), read from fresh servers
 - **Try:** 2 to 10
 - **Changes gameplay:** medium
-- **Measured:** waiting for the first benchmark run. [Method](../benchmarks.md)
+- **Measured:** Paper 26.3: ticks-per monster-spawns 10 made no measurable difference to MSPT mean (15.2 vs 16.1 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: ticks-per monster-spawns 10 made no measurable difference to MSPT mean (9.97 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/bukkit-configuration/)
 
 ### `chunk-gc.period-in-ticks` {#chunk-gc-period}
 
 How often unused chunks are unloaded. The default is fine; very low values cause chunks to load and unload over and over.
 
-- **Default:** `600`
+- **Default:** `600` (26.3, 1.21.11), read from fresh servers
 - **Try:** keep the default
 - **Changes gameplay:** none
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -119,7 +146,7 @@ How often unused chunks are unloaded. The default is fine; very low values cause
 
 Milliseconds a single address must wait between connection attempts. Behind Velocity every player comes from the proxy address.
 
-- **Default:** `4000`
+- **Default:** `4000` (26.3, 1.21.11), read from fresh servers
 - **Try:** 4000, or -1 behind a proxy (the proxy throttles)
 - **Changes gameplay:** none
 - **Measured:** not benchmarked; the advice comes from the sources below.

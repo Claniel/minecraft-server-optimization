@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t-entity-activation-1-21-11" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t-entity-activation-1-21-11">Entity activation range around crowded mob pens, Paper 1.21.11: mspt mean per run</title>
+<style>.s{fill:#ffffff}.i{fill:#1c2230}.i2{fill:#4f5868}.g{stroke:#e3e7ec}.ax{stroke:#c2c7cf}.base{fill:#8b93a1}.low{fill:#0aac23}.high{fill:#dc3c3d}.noise{fill:none;stroke:#8b93a1;stroke-width:2}.m{stroke:#1c2230;stroke-width:2.5}.ring{stroke:#ffffff;stroke-width:2}@media (prefers-color-scheme: dark){.s{fill:#1a1e26}.i{fill:#e7eaf0}.i2{fill:#a2aab8}.g{stroke:#2c323d}.ax{stroke:#474d58}.m{stroke:#e7eaf0}.ring{stroke:#1a1e26}.base{fill:#8b93a1}.noise{stroke:#8b93a1}}</style>
+<rect class="s" x="0" y="0" width="760" height="230" rx="8"/>
+<line class="g" x1="270.0" y1="10" x2="270.0" y2="166" stroke-width="1"/>
+<text class="i2" x="270.0" y="184" font-size="12" text-anchor="middle">0.00</text>
+<line class="g" x1="366.5" y1="10" x2="366.5" y2="166" stroke-width="1"/>
+<text class="i2" x="366.5" y="184" font-size="12" text-anchor="middle">4.00</text>
+<line class="g" x1="463.1" y1="10" x2="463.1" y2="166" stroke-width="1"/>
+<text class="i2" x="463.1" y="184" font-size="12" text-anchor="middle">8.00</text>
+<line class="g" x1="559.6" y1="10" x2="559.6" y2="166" stroke-width="1"/>
+<text class="i2" x="559.6" y="184" font-size="12" text-anchor="middle">12.0</text>
+<line class="ax" x1="270" y1="166" x2="610" y2="166" stroke-width="1"/>
+<text class="i2" x="440" y="204" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
+<text class="i" x="258" y="37.0" font-size="13" text-anchor="end">Spigot defaults (animals 32, monsters ...</text>
+<circle class="base ring" cx="541.0" cy="28.0" r="4.5" paint-order="stroke"><title>Spigot defaults (animals 32, monsters 32, villagers 32), run 1: 11.2 ms</title></circle>
+<circle class="base ring" cx="573.6" cy="33.0" r="4.5" paint-order="stroke"><title>Spigot defaults (animals 32, monsters 32, villagers 32), run 2: 12.6 ms</title></circle>
+<circle class="base ring" cx="533.0" cy="38.0" r="4.5" paint-order="stroke"><title>Spigot defaults (animals 32, monsters 32, villagers 32), run 3: 10.9 ms</title></circle>
+<circle class="base ring" cx="563.7" cy="28.0" r="4.5" paint-order="stroke"><title>Spigot defaults (animals 32, monsters 32, villagers 32), run 4: 12.2 ms</title></circle>
+<circle class="base ring" cx="558.4" cy="33.0" r="4.5" paint-order="stroke"><title>Spigot defaults (animals 32, monsters 32, villagers 32), run 5: 11.9 ms</title></circle>
+<line class="m" x1="553.9" y1="22.0" x2="553.9" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">11.8 ms</text>
+<text class="i" x="258" y="75.0" font-size="13" text-anchor="end">animals 16, monsters 24, villagers 16,...</text>
+<circle class="noise ring" cx="535.2" cy="66.0" r="4.5" paint-order="stroke"><title>animals 16, monsters 24, villagers 16, misc 8, water 8, run 1: 11.0 ms</title></circle>
+<circle class="noise ring" cx="522.4" cy="71.0" r="4.5" paint-order="stroke"><title>animals 16, monsters 24, villagers 16, misc 8, water 8, run 2: 10.5 ms</title></circle>
+<circle class="noise ring" cx="532.3" cy="76.0" r="4.5" paint-order="stroke"><title>animals 16, monsters 24, villagers 16, misc 8, water 8, run 3: 10.9 ms</title></circle>
+<circle class="noise ring" cx="534.7" cy="66.0" r="4.5" paint-order="stroke"><title>animals 16, monsters 24, villagers 16, misc 8, water 8, run 4: 11.0 ms</title></circle>
+<circle class="noise ring" cx="539.5" cy="71.0" r="4.5" paint-order="stroke"><title>animals 16, monsters 24, villagers 16, misc 8, water 8, run 5: 11.2 ms</title></circle>
+<line class="m" x1="532.8" y1="60.0" x2="532.8" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">10.9 ms  no change</text>
+<text class="i" x="258" y="113.0" font-size="13" text-anchor="end">the same, plus tick-inactive-villagers...</text>
+<circle class="low ring" cx="482.6" cy="104.0" r="4.5" paint-order="stroke"><title>the same, plus tick-inactive-villagers false, run 1: 8.81 ms</title></circle>
+<circle class="low ring" cx="473.4" cy="109.0" r="4.5" paint-order="stroke"><title>the same, plus tick-inactive-villagers false, run 2: 8.43 ms</title></circle>
+<circle class="low ring" cx="485.7" cy="114.0" r="4.5" paint-order="stroke"><title>the same, plus tick-inactive-villagers false, run 3: 8.94 ms</title></circle>
+<circle class="low ring" cx="473.9" cy="104.0" r="4.5" paint-order="stroke"><title>the same, plus tick-inactive-villagers false, run 4: 8.45 ms</title></circle>
+<circle class="low ring" cx="481.1" cy="109.0" r="4.5" paint-order="stroke"><title>the same, plus tick-inactive-villagers false, run 5: 8.75 ms</title></circle>
+<line class="m" x1="479.4" y1="98.0" x2="479.4" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">8.68 ms  -26% lower</text>
+<text class="i" x="258" y="151.0" font-size="13" text-anchor="end">max-entity-collisions 2 (Paper)</text>
+<circle class="noise ring" cx="534.0" cy="142.0" r="4.5" paint-order="stroke"><title>max-entity-collisions 2 (Paper), run 1: 10.9 ms</title></circle>
+<circle class="noise ring" cx="544.9" cy="147.0" r="4.5" paint-order="stroke"><title>max-entity-collisions 2 (Paper), run 2: 11.4 ms</title></circle>
+<circle class="noise ring" cx="539.1" cy="152.0" r="4.5" paint-order="stroke"><title>max-entity-collisions 2 (Paper), run 3: 11.2 ms</title></circle>
+<circle class="noise ring" cx="569.5" cy="142.0" r="4.5" paint-order="stroke"><title>max-entity-collisions 2 (Paper), run 4: 12.4 ms</title></circle>
+<circle class="noise ring" cx="534.0" cy="147.0" r="4.5" paint-order="stroke"><title>max-entity-collisions 2 (Paper), run 5: 10.9 ms</title></circle>
+<line class="m" x1="544.3" y1="136.0" x2="544.3" y2="158.0"/>
+<text class="i2" x="622" y="151.0" font-size="12.5">11.4 ms  no change</text>
+<circle class="base" cx="275" cy="212" r="4.5"/>
+<text class="i2" x="285" y="216" font-size="12">baseline</text>
+<circle class="low" cx="349.8" cy="212" r="4.5"/>
+<text class="i2" x="359.8" y="216" font-size="12">measurably lower</text>
+<circle class="high" cx="477.4" cy="212" r="4.5"/>
+<text class="i2" x="487.4" y="216" font-size="12">measurably higher</text>
+<circle class="noise" cx="611.5999999999999" cy="212" r="4.5"/>
+<text class="i2" x="621.5999999999999" y="216" font-size="12">within noise</text>
+</svg>

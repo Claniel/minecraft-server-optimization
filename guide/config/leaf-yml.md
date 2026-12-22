@@ -45,7 +45,7 @@ Anything that moves game logic to other threads has the same risk: plugins writt
 
 Runs mob path searches on other threads.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** worth testing on mob heavy servers; off by default
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -55,7 +55,7 @@ Runs mob path searches on other threads.
 
 Moves entity tracking work (who sees which entity) off the main thread.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** Leaf marks it experimental; test before enabling
 - **Changes gameplay:** low
 - **Measured:** not benchmarked; the advice comes from the sources below.
@@ -65,7 +65,7 @@ Moves entity tracking work (who sees which entity) off the main thread.
 
 Dynamic activation of brain: mobs far from players think less often. Mobs at a distance react more slowly.
 
-- **Default:** `false`
+- **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** try it on mob heavy servers, watch mob behaviour
 - **Changes gameplay:** medium
 - **Measured:** not benchmarked; the advice comes from the sources below.
