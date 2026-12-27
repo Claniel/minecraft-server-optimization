@@ -48,11 +48,6 @@ advancements:
 world-settings:
   default:
     below-zero-generation-in-existing-chunks: true
-    merge-radius:
-      item: 0.5
-      exp: -1.0
-    mob-spawn-range: 8
-    item-despawn-rate: 6000
     arrow-despawn-rate: 1200
     trident-despawn-rate: 1200
     zombie-aggressive-towards-villager: true
@@ -159,6 +154,11 @@ world-settings:
     max-tick-time:
       tile: 50
       entity: 50
+    merge-radius:
+      item: 0.5
+      exp: -1.0
+    mob-spawn-range: 8
+    item-despawn-rate: 6000
     view-distance: default
     simulation-distance: default
     verbose: false

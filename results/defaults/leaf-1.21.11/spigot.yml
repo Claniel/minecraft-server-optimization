@@ -10,16 +10,10 @@
 # Discord: https://discord.gg/papermc
 # Website: https://papermc.io/
 
-messages:
-  whitelist: You are not whitelisted on this server!
-  server-full: The server is full!
-  outdated-client: Outdated client! Please use {0}
-  outdated-server: Outdated server! I'm still on {0}
-  restart: Server is restarting
 settings:
-  bungeecord: false
   save-user-cache-on-stop-only: false
   sample-count: 12
+  bungeecord: false
   player-shuffle: 0
   user-cache-size: 1000
   moved-wrongly-threshold: 0.0625
@@ -40,21 +34,10 @@ settings:
   log-villager-deaths: true
   log-named-deaths: true
   debug: false
-advancements:
-  disable-saving: false
-  disabled:
-  - minecraft:story/disabled
 world-settings:
   default:
     below-zero-generation-in-existing-chunks: true
-    view-distance: default
-    simulation-distance: default
     thunder-chance: 100000
-    merge-radius:
-      item: 0.5
-      exp: -1.0
-    mob-spawn-range: 8
-    item-despawn-rate: 6000
     arrow-despawn-rate: 1200
     trident-despawn-rate: 1200
     zombie-aggressive-towards-villager: true
@@ -125,6 +108,11 @@ world-settings:
       hopper-check: 1
     hopper-amount: 1
     hopper-can-load-chunks: false
+    merge-radius:
+      item: 0.5
+      exp: -1.0
+    mob-spawn-range: 8
+    item-despawn-rate: 6000
     dragon-death-sound-radius: 0
     seed-village: 10387312
     seed-desert: 14357617
@@ -159,7 +147,19 @@ world-settings:
     max-tick-time:
       tile: 50
       entity: 50
+    view-distance: default
+    simulation-distance: default
     verbose: false
+messages:
+  whitelist: You are not whitelisted on this server!
+  server-full: The server is full!
+  outdated-client: Outdated client! Please use {0}
+  outdated-server: Outdated server! I'm still on {0}
+  restart: Server is restarting
+advancements:
+  disable-saving: false
+  disabled:
+  - minecraft:story/disabled
 players:
   disable-saving: false
 config-version: 12

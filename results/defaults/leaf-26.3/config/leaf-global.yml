@@ -5,12 +5,18 @@
 # Docs: https://www.leafmc.one/docs/getting-started
 # GitHub Repo: https://github.com/Winds-Studio/Leaf
 # Discord: https://discord.com/invite/gfgAwdSEuM
-config-version: '3.0'
+config-version: '3.1'
 
 ###########
 #  ASYNC  #
 ###########
 async:
+  # ** Experimental Feature **
+  # Make entity tracking asynchronously, can improve performance significantly,
+  # especially in some massive entities in small area situations.
+  async-entity-tracker:
+    enabled: false
+    threads: 0
   # Whether or not asynchronous mob spawning should be enabled.
   # On servers with many entities, this can improve performance by up to 15%. You must have
   # paper's per-player-mob-spawns setting set to true for this to work.
@@ -26,16 +32,10 @@ async:
     # The policy to use when the queue is full and a new task is submitted.
     # FLUSH_ALL: All pending tasks will be run on server thread.
     # CALLER_RUNS: Newly submitted task will be run on server thread.
-    reject-policy: CALLER_RUNS
+    reject-policy: default
   # Make PlayerData saving asynchronously.
   async-playerdata-save:
     enabled: false
-  # ** Experimental Feature **
-  # Make entity tracking asynchronously, can improve performance significantly,
-  # especially in some massive entities in small area situations.
-  async-entity-tracker:
-    enabled: false
-    threads: 0
   # **Experimental feature**
   # Enables parallel world ticking to improve performance on multi-core systems.
   parallel-world-ticking:
@@ -49,19 +49,14 @@ async:
 #  PERF  #
 ##########
 performance:
+  cache-biome:
+    enabled: false
+    mob-spawning: false
+    advancements: false
   check-survival-before-growth:
     # Check if a cactus can survive before growing.
     cactus-check-survival: false
-  despawn-time:
-    # Proactive despawn check for weak-loaded entities.
-    # This is an experimental feature.
-    proactive-weak-loading-despawn: false
-  dont-save-entity:
-    # Disable save primed tnt on chunk unloads.
-    # Useful for redstone/technical servers, can prevent machines from being exploded by TNT,
-    # when player disconnected caused by Internet issue.
-    dont-save-primed-tnt: false
-    dont-save-falling-block: false
+  create-snapshot-on-retrieving-blockstate: true
   # Optimizes entity brains when
   # they're far away from the player
   dab:
@@ -87,6 +82,20 @@ performance:
     - hoglin
     - zombified_piglin
     - goat
+  datapack:
+    # Skip selecting inactive entities when using execute command.
+    # Will improve performance on servers with massive datapack functions.
+    skip-inactive-entity-for-execute-command: false
+  despawn-time:
+    # Proactive despawn check for weak-loaded entities.
+    # This is an experimental feature.
+    proactive-weak-loading-despawn: false
+  dont-save-entity:
+    # Disable save primed tnt on chunk unloads.
+    # Useful for redstone/technical servers, can prevent machines from being exploded by TNT,
+    # when player disconnected caused by Internet issue.
+    dont-save-primed-tnt: false
+    dont-save-falling-block: false
   # Whether to cache expensive CraftEntityType#minecraftToBukkit call.
   enable-cached-minecraft-to-bukkit-entitytype-convert: true
   entity-goal:
@@ -111,19 +120,11 @@ performance:
     use-legacy-random-for-slime-chunk: false
   # May cause the inconsistent order of future compose tasks.
   faster-structure-gen-future-sequencing: true
-  # Experimental feature.
-  # Reuse BlockPos to reduce memory allocation slightly and improve performance on random ticking.
-  # May conflict with certain plugins or operations. Disable if position issues occur.
-  reuse-random-ticking-blockpos: false
-  cache-biome:
-    enabled: false
-    mob-spawning: false
-    advancements: false
-  optimize-block-entities: true
-  optimize-mob-despawn: false
-  optimize-entity-activation: false
   # Whether to only tick / update items in main hand and offhand instead of the entire inventory.
   only-tick-items-in-hand: false
+  optimize-block-entities: true
+  optimize-entity-activation: false
+  optimize-mob-despawn: false
   optimize-mob-spawning: false
   optimize-no-action-time:
     disable-light-check: false
@@ -138,10 +139,13 @@ performance:
     reduce-entity-move-packets: false
     reduce-entity-motion-packets: false
     disable-useless-particles: false
-  datapack:
-    # Skip selecting inactive entities when using execute command.
-    # Will improve performance on servers with massive datapack functions.
-    skip-inactive-entity-for-execute-command: false
+  reduced-intervals:
+    increase-time-statistics: 1
+    update-entity-line-of-sight: 4
+  # Experimental feature.
+  # Reuse BlockPos to reduce memory allocation slightly and improve performance on random ticking.
+  # May conflict with certain plugins or operations. Disable if position issues occur.
+  reuse-random-ticking-blockpos: false
   skip-map-item-data-updates-if-map-does-not-have-craftmaprenderer: true
   sleeping-block-entity: false
   # Skip mob spawning for chunks with repeated failures at least `min-failed`.
@@ -170,7 +174,6 @@ performance:
     water_ambient:
       min-failed: 8
       spawn-chance: 25.0
-  create-snapshot-on-retrieving-blockstate: true
   use-virtual-thread:
     # Use the new Virtual Thread introduced in JDK 21 for CraftAsyncScheduler.
     bukkit-async-scheduler: false
@@ -185,8 +188,17 @@ performance:
 #  FIXES  #
 ###########
 fixes:
+  # Prevents entities from moving into weak loaded chunks.
+  prevent-moving-into-weak-loaded-chunks:
+    # Set to true to enable features below.
+    enabled: false
+    # Prevents projectiles from moving into weak loaded chunks.
+    projectiles: false
   # Fixes for vanilla Minecraft bugs.
   vanilla-bug-fix:
+    # Whether to fix the bug End City ship generation gets cut at chunk borders.
+    # Mojira link: https://mojira.dev/MC-152094
+    mc-152094: false
     # Whether to fix incorrect granting of 'Who needs rockets?' advancement.
     # Mojira link: https://mojira.dev/MC-270656
     mc-270656: false
@@ -195,15 +207,6 @@ fixes:
     mc-301114: false
     # Max allowed entries in mob's combat tracker.
     mc-301114-max-entries: 10240
-    # Whether to fix the bug End City ship generation gets cut at chunk borders.
-    # Mojira link: https://mojira.dev/MC-152094
-    mc-152094: false
-  # Prevents entities from moving into weak loaded chunks.
-  prevent-moving-into-weak-loaded-chunks:
-    # Set to true to enable features below.
-    enabled: false
-    # Prevents projectiles from moving into weak loaded chunks.
-    projectiles: false
 
 ##############
 #  GAMEPLAY  #
@@ -213,22 +216,9 @@ gameplay-mechanisms:
     # The AFK command based on Minecraft built-in idle-timeout mechanism
     # Rest of AFK settings are in the Purpur config
     enabled: false
-  inventory-overflow-event:
-    # The event called when used plugin to Inventory#addItem
-    # into player's inventory, and the inventory is full.
-    # This is not recommended to use, please re-design to use the
-    # returned map of Inventory#addItem method as soon as possible!
-    enabled: false
-    # The full class name of the listener which listens to this inventory overflow event.
-    listener-class: com.example.package.PlayerInventoryOverflowEvent
-  player:
-    # The max distance of UseItem for players.
-    # Set to -1 to disable max-distance-check.
-    # NOTE: if set to -1 to disable the check,
-    # players are able to use some packet modules of hack clients,
-    # and NoCom Exploit!!
-    max-use-item-distance: 1.0000001
   allow-tripwire-dupe: false
+  book-writing:
+    enabled: true
   death-item-drop-knockback:
     # If true, items will drop randomly around the player on death.
     drop-around: true
@@ -237,6 +227,14 @@ gameplay-mechanisms:
     # Upward motion for randomly dropped items.
     vertical-force: 0.2
   ice-and-snow-chance: 48
+  inventory-overflow-event:
+    # The event called when used plugin to Inventory#addItem
+    # into player's inventory, and the inventory is full.
+    # This is not recommended to use, please re-design to use the
+    # returned map of Inventory#addItem method as soon as possible!
+    enabled: false
+    # The full class name of the listener which listens to this inventory overflow event.
+    listener-class: com.example.package.PlayerInventoryOverflowEvent
   knockback:
     # Make snowball can knockback players.
     snowball-knockback-players: false
@@ -252,6 +250,13 @@ gameplay-mechanisms:
   locator-bar-max-distance: 0.0
   # Enable to make only player pushable
   only-player-pushable: false
+  player:
+    # The max distance of UseItem for players.
+    # Set to -1 to disable max-distance-check.
+    # NOTE: if set to -1 to disable the check,
+    # players are able to use some packet modules of hack clients,
+    # and NoCom Exploit!!
+    max-use-item-distance: 1.0000001
   # This section contains settings for mob spawner blocks.
   spawner-settings:
     # Enable custom spawner settings. Set to true to enable all features below.
@@ -288,6 +293,8 @@ network:
   # And also disables the popup when joining a server without
   # 'secure chat', such as offline-mode servers.
   chat-message-signature: true
+  keepalive:
+    send-multiple: false
   # WARNING: This option is NOT compatible with ProtocolLib and may cause
   # issues with other plugins that modify packet handling.
   # 
@@ -295,7 +302,8 @@ network:
   # expensive thread wakeup calls when scheduling packet operations.
   # 
   # Requires server restart to take effect.
-  OptimizeNonFlushPacketSending: false
+  optimize-non-flush-packet-sending: false
+  premium-account-slow-login-timeout: -1
   protocol-support:
     strict-mode: false
     jade-protocol: false
@@ -304,7 +312,7 @@ network:
     asteorbar-protocol: false
     chatimage-protocol: false
     xaero-map-protocol: false
-    xaero-map-server-id: 900647586
+    xaero-map-server-id: 22890298
     syncmatica-protocol: false
     syncmatica-quota: false
     syncmatica-quota-limit: 40000000
@@ -312,7 +320,8 @@ network:
     do-a-barrel-roll-allow-thrusting: false
     do-a-barrel-roll-force-enabled: false
     do-a-barrel-roll-force-installed: false
-    do-a-barrel-roll-installed-timeout: 0
+    do-a-barrel-roll-installed-timeout: 40
+  verify-chat-order: true
 
 ##########
 #  MISC  #
@@ -339,7 +348,39 @@ misc:
     # '*' works as a wildcard, e.g. 'hub*' matches hub01 and hub02, '*hub*' matches every world
     # whose name contains 'hub'. Entries without '*' are matched exactly.
     worlds: []
+  gui:
+    # GUI theme: system, dark, or light.
+    theme: system
   including-5s-in-get-tps: true
+  last-tick-time-in-tps-command:
+    enabled: false
+    add-oversleep: false
+  log-to-console:
+    chat-logging:
+      empty-message-warning: false
+      expired-message-warning: false
+      not-secure-marker: true
+    invalid-statistics: true
+    ignored-advancements: true
+    set-block-in-far-chunk: true
+    unrecognized-recipes: false
+    legacy-material-initialization: false
+    null-id-disconnections: true
+    player-login-locations: true
+    invalid-legacy-text-component: true
+    plugin-library-loader:
+      downloads: true
+      start-load-libraries-for-plugin: true
+      library-loaded: true
+  message:
+    # Unknown command message, using MiniMessage format, set to "default" to use vanilla message,
+    # placeholder:
+    # <message>, show message of the command exception.
+    # <detail>, shows detail of the command exception.
+    unknown-command: default
+  rebrand:
+    server-mod-name: Leaf
+    server-gui-name: Leaf Console
   # Buffered Linear is a region format that uses zstd compression instead of zlib.
   # Read Leaf docs before using!
   region-format:
@@ -365,18 +406,6 @@ misc:
     log-level: WARN
     # Only log with a Throwable will be recorded after enabling this.
     only-log-thrown: true
-  rebrand:
-    server-mod-name: Leaf
-    server-gui-name: Leaf Console
-  gui:
-    # GUI theme: system, dark, or light.
-    theme: system
-  message:
-    # Unknown command message, using MiniMessage format, set to "default" to use vanilla message,
-    # placeholder:
-    # <message>, show message of the command exception.
-    # <detail>, shows detail of the command exception.
-    unknown-command: default
   vanilla-username-check:
     # Remove Vanilla username check,
     # allowing all characters as username.

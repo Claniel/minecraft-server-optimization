@@ -1,419 +1,419 @@
 minecraft,group,variant,label,runs,metric,mean,sd,vs_baseline_pct,p,verdict
-1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_mean,11.766,0.689,,,baseline
-1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_p95,16.654,1.68,,,baseline
-1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,main_cpu_ms_per_tick,11.91,0.697,,,baseline
-1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,entities_avg,1194.2,5.848,,,baseline
-1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_mean,10.892,0.265,-7.4,0.0476,within noise
-1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_p95,15.366,0.688,-7.7,0.1667,within noise
-1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,main_cpu_ms_per_tick,11.022,0.271,-7.5,0.0476,within noise
-1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,entities_avg,1192.6,5.03,-0.1,0.6746,within noise
-1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_mean,8.676,0.226,-26.3,0.0079,lower
-1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_p95,13.396,0.657,-19.6,0.0079,within noise
-1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,main_cpu_ms_per_tick,8.806,0.23,-26.1,0.0079,lower
-1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,entities_avg,1194.0,3.536,-0.0,1.0,within noise
-1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_mean,11.366,0.612,-3.4,0.373,within noise
-1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_p95,15.668,1.783,-5.9,0.4206,within noise
-1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,main_cpu_ms_per_tick,11.498,0.626,-3.5,0.381,within noise
-1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,entities_avg,1193.6,3.975,-0.1,0.881,within noise
-26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_mean,9.156,1.031,,,baseline
-26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_p95,11.25,0.68,,,baseline
-26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,main_cpu_ms_per_tick,9.23,1.048,,,baseline
-26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,entities_avg,1216.2,5.215,,,baseline
-26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_mean,8.662,1.339,-5.4,0.5556,within noise
-26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_p95,10.814,0.776,-3.9,0.4048,within noise
-26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,main_cpu_ms_per_tick,8.734,1.36,-5.4,0.5397,within noise
-26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,entities_avg,1212.4,6.542,-0.3,0.3571,within noise
-26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_mean,7.394,0.89,-19.2,0.0317,within noise
-26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_p95,10.67,0.856,-5.2,0.2857,within noise
-26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,main_cpu_ms_per_tick,7.47,0.913,-19.1,0.0317,within noise
-26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,entities_avg,1216.6,7.701,0.0,0.9683,within noise
-26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_mean,9.668,0.558,5.6,0.4206,within noise
-26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_p95,11.576,0.343,2.9,0.381,within noise
-26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,main_cpu_ms_per_tick,9.74,0.565,5.5,0.4365,within noise
-26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,entities_avg,1214.2,3.701,-0.2,0.5476,within noise
-1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_mean,9.13,0.298,,,baseline
-1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_p95,10.9,0.354,,,baseline
-1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,main_cpu_ms_per_tick,9.206,0.303,,,baseline
-1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,process_cpu_cores,0.232,0.008,,,baseline
-1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_mean,9.09,0.264,-0.4,0.8095,within noise
-1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_p95,10.744,0.326,-1.4,0.4683,within noise
-1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,main_cpu_ms_per_tick,9.168,0.266,-0.4,0.8095,within noise
-1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,process_cpu_cores,0.24,0.01,3.4,0.3333,within noise
-1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_mean,9.066,0.371,-0.7,0.7937,within noise
-1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_p95,10.684,0.327,-2.0,0.3492,within noise
-1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,main_cpu_ms_per_tick,9.142,0.376,-0.7,0.7937,within noise
-1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,process_cpu_cores,0.232,0.011,0.0,1.0,within noise
-26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_mean,10.16,0.548,,,baseline
-26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_p95,12.26,0.733,,,baseline
-26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,main_cpu_ms_per_tick,10.246,0.555,,,baseline
-26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,process_cpu_cores,0.258,0.013,,,baseline
-26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_mean,10.722,0.189,5.5,0.0714,within noise
-26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_p95,12.728,0.514,3.8,0.254,within noise
-26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,main_cpu_ms_per_tick,10.82,0.196,5.6,0.0635,within noise
-26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,process_cpu_cores,0.274,0.009,6.2,0.1111,within noise
-26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_mean,10.128,0.576,-0.3,0.9206,within noise
-26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_p95,12.246,0.657,-0.1,0.9762,within noise
-26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,main_cpu_ms_per_tick,10.222,0.588,-0.2,0.9286,within noise
-26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,process_cpu_cores,0.258,0.016,0.0,1.0,within noise
-1.21.11,explosions,default,optimize-explosions false (default),5,mspt_mean,2.818,0.784,,,baseline
-1.21.11,explosions,default,optimize-explosions false (default),5,mspt_p95,3.878,0.827,,,baseline
-1.21.11,explosions,default,optimize-explosions false (default),5,mspt_max,6.822,1.789,,,baseline
-1.21.11,explosions,default,optimize-explosions false (default),5,main_cpu_ms_per_tick,2.912,0.808,,,baseline
-1.21.11,explosions,optimized,optimize-explosions true,5,mspt_mean,2.556,0.714,-9.3,0.5794,within noise
-1.21.11,explosions,optimized,optimize-explosions true,5,mspt_p95,3.64,0.834,-6.1,0.6032,within noise
-1.21.11,explosions,optimized,optimize-explosions true,5,mspt_max,7.108,1.144,4.2,0.7302,within noise
-1.21.11,explosions,optimized,optimize-explosions true,5,main_cpu_ms_per_tick,2.642,0.728,-9.3,0.5794,within noise
-26.3,explosions,default,optimize-explosions false (default),5,mspt_mean,2.79,0.474,,,baseline
-26.3,explosions,default,optimize-explosions false (default),5,mspt_p95,3.96,0.607,,,baseline
-26.3,explosions,default,optimize-explosions false (default),5,mspt_max,21.07,1.577,,,baseline
-26.3,explosions,default,optimize-explosions false (default),5,main_cpu_ms_per_tick,2.856,0.486,,,baseline
-26.3,explosions,optimized,optimize-explosions true,5,mspt_mean,2.812,0.766,0.8,0.9841,within noise
-26.3,explosions,optimized,optimize-explosions true,5,mspt_p95,3.952,0.902,-0.2,1.0,within noise
-26.3,explosions,optimized,optimize-explosions true,5,mspt_max,19.392,1.727,-8.0,0.1667,within noise
-26.3,explosions,optimized,optimize-explosions true,5,main_cpu_ms_per_tick,2.882,0.781,0.9,0.9762,within noise
-1.21.11,hoppers,default,"defaults, no plugin listening",5,mspt_mean,3.224,0.579,,,baseline
-1.21.11,hoppers,default,"defaults, no plugin listening",5,mspt_p95,4.844,1.119,,,baseline
-1.21.11,hoppers,default,"defaults, no plugin listening",5,main_cpu_ms_per_tick,3.306,0.589,,,baseline
-1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_mean,3.542,0.879,9.9,0.5,within noise
-1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_p95,5.132,0.952,5.9,0.6746,within noise
-1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,main_cpu_ms_per_tick,3.624,0.909,9.6,0.5317,within noise
-1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_mean,2.982,0.792,-7.5,0.6111,within noise
-1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_p95,4.136,1.18,-14.6,0.3571,within noise
-1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,main_cpu_ms_per_tick,3.06,0.799,-7.4,0.6111,within noise
-1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_mean,3.866,0.702,19.9,0.1587,within noise
-1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_p95,5.966,0.575,23.2,0.0635,within noise
-1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,main_cpu_ms_per_tick,3.962,0.725,19.8,0.1587,within noise
-1.21.11,hoppers,check8,ticks-per hopper-check 8,5,mspt_mean,3.482,0.493,8.0,0.4524,within noise
-1.21.11,hoppers,check8,ticks-per hopper-check 8,5,mspt_p95,4.96,0.936,2.4,0.8333,within noise
-1.21.11,hoppers,check8,ticks-per hopper-check 8,5,main_cpu_ms_per_tick,3.56,0.519,7.7,0.4603,within noise
-26.3,hoppers,default,"defaults, no plugin listening",5,mspt_mean,5.974,0.157,,,baseline
-26.3,hoppers,default,"defaults, no plugin listening",5,mspt_p95,7.008,0.138,,,baseline
-26.3,hoppers,default,"defaults, no plugin listening",5,main_cpu_ms_per_tick,6.102,0.161,,,baseline
-26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_mean,5.976,0.041,0.0,1.0,within noise
-26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_p95,7.056,0.117,0.7,0.5714,within noise
-26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,main_cpu_ms_per_tick,6.098,0.041,-0.1,0.9841,within noise
-26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_mean,6.0,0.143,0.4,0.7857,within noise
-26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_p95,7.018,0.194,0.1,0.9365,within noise
-26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,main_cpu_ms_per_tick,6.126,0.15,0.4,0.7778,within noise
-26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_mean,6.016,0.148,0.7,0.6825,within noise
-26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_p95,7.018,0.154,0.1,0.9048,within noise
-26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,main_cpu_ms_per_tick,6.142,0.157,0.7,0.7381,within noise
-26.3,hoppers,check8,ticks-per hopper-check 8,5,mspt_mean,6.016,0.097,0.7,0.619,within noise
-26.3,hoppers,check8,ticks-per hopper-check 8,5,mspt_p95,6.974,0.115,-0.5,0.6905,within noise
-26.3,hoppers,check8,ticks-per hopper-check 8,5,main_cpu_ms_per_tick,6.138,0.104,0.6,0.6746,within noise
-1.21.11,java-version,java21,Java 21,5,mspt_mean,21.922,1.334,,,baseline
-1.21.11,java-version,java21,Java 21,5,mspt_p95,30.546,1.813,,,baseline
-1.21.11,java-version,java21,Java 21,5,mspt_p99,40.146,4.652,,,baseline
-1.21.11,java-version,java21,Java 21,5,gc_pause_total_ms,214.4,9.788,,,baseline
-1.21.11,java-version,java21,Java 21,5,process_cpu_cores,0.722,0.035,,,baseline
-1.21.11,java-version,java25,Java 25,5,mspt_mean,21.288,1.397,-2.9,0.4603,within noise
-1.21.11,java-version,java25,Java 25,5,mspt_p95,29.198,1.076,-4.4,0.1984,within noise
-1.21.11,java-version,java25,Java 25,5,mspt_p99,36.374,1.462,-9.4,0.127,within noise
-1.21.11,java-version,java25,Java 25,5,gc_pause_total_ms,221.0,17.436,3.1,0.5159,within noise
-1.21.11,java-version,java25,Java 25,5,process_cpu_cores,0.696,0.042,-3.6,0.3651,within noise
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_mean,24.432,1.261,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p95,34.682,0.806,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p99,46.448,4.448,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_max,82.11,9.137,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_total_ms,234.8,29.912,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_max_ms,55.0,12.186,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,rss_over_heap_mb,646.8,30.817,,,baseline
-1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,process_cpu_cores,0.886,0.018,,,baseline
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_mean,24.5,1.564,0.3,0.9048,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p95,34.118,1.789,-1.6,0.6667,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p99,43.226,2.631,-6.9,0.2381,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_max,99.488,5.07,21.2,0.0079,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_total_ms,267.6,20.268,14.0,0.1032,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_max_ms,64.2,6.181,16.7,0.1984,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,rss_over_heap_mb,640.0,11.64,-1.1,0.6667,within noise
-1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,process_cpu_cores,0.89,0.053,0.5,0.9841,within noise
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_mean,25.76,1.33,5.4,0.1746,within noise
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p95,36.568,1.563,5.4,0.0476,higher
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p99,45.722,2.222,-1.6,0.8254,within noise
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_max,81.03,12.232,-1.3,0.881,within noise
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_total_ms,0.2,0.447,-99.9,0.0079,lower
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_max_ms,0.2,0.447,-99.6,0.0079,lower
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,rss_over_heap_mb,705.4,21.513,9.1,0.0159,within noise
-1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,process_cpu_cores,0.88,0.039,-0.7,0.8413,within noise
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_mean,23.008,0.376,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p95,32.034,0.892,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p99,42.1,2.493,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_max,79.786,13.238,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_total_ms,198.4,16.832,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_max_ms,53.4,15.852,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,rss_over_heap_mb,651.6,48.475,,,baseline
-26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,process_cpu_cores,0.748,0.019,,,baseline
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_mean,23.19,0.385,0.8,0.4921,within noise
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p95,32.126,0.596,0.3,0.873,within noise
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p99,40.822,0.611,-3.0,0.2937,within noise
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_max,115.046,6.097,44.2,0.0079,higher
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_total_ms,317.0,56.974,59.8,0.0079,higher
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_max_ms,83.0,4.743,55.4,0.0159,within noise
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,rss_over_heap_mb,635.2,13.517,-2.5,0.4841,within noise
-26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,process_cpu_cores,0.758,0.018,1.3,0.5159,within noise
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_mean,25.224,1.108,9.6,0.0079,higher
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p95,35.532,0.98,10.9,0.0079,higher
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p99,45.416,0.903,7.9,0.0317,within noise
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_max,67.756,6.94,-15.1,0.127,within noise
+1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_mean,10.204,0.436,,,baseline
+1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_p95,12.024,0.296,,,baseline
+1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,main_cpu_ms_per_tick,10.31,0.446,,,baseline
+1.21.11,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,entities_avg,1189.4,2.966,,,baseline
+1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_mean,9.628,0.323,-5.6,0.0556,within noise
+1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_p95,11.362,0.28,-5.5,0.0238,lower
+1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,main_cpu_ms_per_tick,9.734,0.332,-5.6,0.0635,within noise
+1.21.11,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,entities_avg,1191.4,4.506,0.2,0.4683,within noise
+1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_mean,7.74,0.356,-24.1,0.0079,lower
+1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_p95,11.328,0.617,-5.8,0.0397,lower
+1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,main_cpu_ms_per_tick,7.842,0.365,-23.9,0.0079,lower
+1.21.11,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,entities_avg,1189.8,3.114,0.0,0.9127,within noise
+1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_mean,10.046,0.543,-1.5,0.6111,within noise
+1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_p95,11.814,0.418,-1.7,0.4048,within noise
+1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,main_cpu_ms_per_tick,10.156,0.555,-1.5,0.6349,within noise
+1.21.11,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,entities_avg,1190.8,5.357,0.1,0.6746,within noise
+26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_mean,10.626,0.37,,,baseline
+26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,mspt_p95,12.548,0.443,,,baseline
+26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,main_cpu_ms_per_tick,10.718,0.369,,,baseline
+26.3,entity-activation,default,"Spigot defaults (animals 32, monsters 32, villagers 32)",5,entities_avg,1212.8,8.585,,,baseline
+26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_mean,10.232,0.298,-3.7,0.1508,within noise
+26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,mspt_p95,12.238,0.358,-2.5,0.254,within noise
+26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,main_cpu_ms_per_tick,10.306,0.307,-3.8,0.1349,within noise
+26.3,entity-activation,moderate,"animals 16, monsters 24, villagers 16, misc 8, water 8",5,entities_avg,1213.8,6.14,0.1,0.8571,within noise
+26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_mean,8.152,0.182,-23.3,0.0079,lower
+26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,mspt_p95,11.884,0.256,-5.3,0.0238,within noise
+26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,main_cpu_ms_per_tick,8.226,0.188,-23.3,0.0079,lower
+26.3,entity-activation,moderate-villagers,"the same, plus tick-inactive-villagers false",5,entities_avg,1212.8,10.872,0.0,1.0,within noise
+26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_mean,10.624,0.264,-0.0,1.0,within noise
+26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,mspt_p95,12.478,0.235,-0.6,0.8016,within noise
+26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,main_cpu_ms_per_tick,10.71,0.267,-0.1,0.9841,within noise
+26.3,entity-activation,collisions2,max-entity-collisions 2 (Paper),5,entities_avg,1207.2,3.033,-0.5,0.2381,within noise
+1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_mean,9.218,0.31,,,baseline
+1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_p95,10.92,0.242,,,baseline
+1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,main_cpu_ms_per_tick,9.32,0.314,,,baseline
+1.21.11,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,process_cpu_cores,0.234,0.011,,,baseline
+1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_mean,9.34,0.516,1.3,0.6825,within noise
+1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_p95,10.968,0.409,0.4,0.8333,within noise
+1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,main_cpu_ms_per_tick,9.434,0.53,1.2,0.7063,within noise
+1.21.11,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,process_cpu_cores,0.238,0.011,1.7,0.7619,within noise
+1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_mean,9.066,0.533,-1.6,0.6032,within noise
+1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_p95,10.688,0.508,-2.1,0.4048,within noise
+1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,main_cpu_ms_per_tick,9.156,0.539,-1.8,0.5714,within noise
+1.21.11,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,process_cpu_cores,0.226,0.013,-3.4,0.4444,within noise
+26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_mean,11.152,0.12,,,baseline
+26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,mspt_p95,12.696,0.205,,,baseline
+26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,main_cpu_ms_per_tick,11.28,0.123,,,baseline
+26.3,entity-tracking,default,"Spigot defaults (players 128, animals 96, monsters 96)",5,process_cpu_cores,0.29,0.007,,,baseline
+26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_mean,11.014,0.19,-1.2,0.2222,within noise
+26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,mspt_p95,12.52,0.208,-1.4,0.2143,within noise
+26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,main_cpu_ms_per_tick,11.134,0.198,-1.3,0.254,within noise
+26.3,entity-tracking,reduced,"players 64, animals 48, monsters 48, misc 32, other 32",5,process_cpu_cores,0.284,0.005,-2.1,0.3651,within noise
+26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_mean,11.048,0.167,-0.9,0.3095,within noise
+26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,mspt_p95,12.598,0.238,-0.8,0.5476,within noise
+26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,main_cpu_ms_per_tick,11.18,0.169,-0.9,0.3095,within noise
+26.3,entity-tracking,broadcast50,entity-broadcast-range-percentage 50,5,process_cpu_cores,0.282,0.008,-2.8,0.2857,within noise
+1.21.11,explosions,default,optimize-explosions false (default),5,mspt_mean,2.428,0.665,,,baseline
+1.21.11,explosions,default,optimize-explosions false (default),5,mspt_p95,3.912,0.389,,,baseline
+1.21.11,explosions,default,optimize-explosions false (default),5,mspt_max,6.742,1.738,,,baseline
+1.21.11,explosions,default,optimize-explosions false (default),5,main_cpu_ms_per_tick,2.498,0.688,,,baseline
+1.21.11,explosions,optimized,optimize-explosions true,5,mspt_mean,2.776,0.799,14.3,0.4921,within noise
+1.21.11,explosions,optimized,optimize-explosions true,5,mspt_p95,4.016,0.55,2.7,0.7381,within noise
+1.21.11,explosions,optimized,optimize-explosions true,5,mspt_max,18.732,15.856,177.8,0.0397,higher
+1.21.11,explosions,optimized,optimize-explosions true,5,main_cpu_ms_per_tick,2.85,0.821,14.1,0.4841,within noise
+26.3,explosions,default,optimize-explosions false (default),5,mspt_mean,3.772,0.3,,,baseline
+26.3,explosions,default,optimize-explosions false (default),5,mspt_p95,5.116,0.25,,,baseline
+26.3,explosions,default,optimize-explosions false (default),5,mspt_max,22.544,0.891,,,baseline
+26.3,explosions,default,optimize-explosions false (default),5,main_cpu_ms_per_tick,3.858,0.311,,,baseline
+26.3,explosions,optimized,optimize-explosions true,5,mspt_mean,3.558,0.261,-5.7,0.2857,within noise
+26.3,explosions,optimized,optimize-explosions true,5,mspt_p95,4.854,0.222,-5.1,0.1111,within noise
+26.3,explosions,optimized,optimize-explosions true,5,mspt_max,22.346,10.028,-0.9,0.9286,within noise
+26.3,explosions,optimized,optimize-explosions true,5,main_cpu_ms_per_tick,3.634,0.269,-5.8,0.2698,within noise
+1.21.11,hoppers,default,"defaults, no plugin listening",5,mspt_mean,5.088,0.921,,,baseline
+1.21.11,hoppers,default,"defaults, no plugin listening",5,mspt_p95,6.426,0.716,,,baseline
+1.21.11,hoppers,default,"defaults, no plugin listening",5,main_cpu_ms_per_tick,5.16,0.936,,,baseline
+1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_mean,5.65,0.525,11.0,0.2937,within noise
+1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_p95,6.904,0.545,7.4,0.2937,within noise
+1.21.11,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,main_cpu_ms_per_tick,5.738,0.529,11.2,0.2857,within noise
+1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_mean,5.458,0.672,7.3,0.5159,within noise
+1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_p95,6.716,0.494,4.5,0.5,within noise
+1.21.11,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,main_cpu_ms_per_tick,5.544,0.682,7.4,0.4841,within noise
+1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_mean,5.494,0.371,8.0,0.4444,within noise
+1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_p95,6.676,0.333,3.9,0.5714,within noise
+1.21.11,hoppers,occluding,hopper.ignore-occluding-blocks true,5,main_cpu_ms_per_tick,5.566,0.372,7.9,0.4444,within noise
+1.21.11,hoppers,check8,ticks-per hopper-check 8,5,mspt_mean,5.338,0.611,4.9,0.6746,within noise
+1.21.11,hoppers,check8,ticks-per hopper-check 8,5,mspt_p95,6.706,0.475,4.4,0.5476,within noise
+1.21.11,hoppers,check8,ticks-per hopper-check 8,5,main_cpu_ms_per_tick,5.412,0.642,4.9,0.6746,within noise
+26.3,hoppers,default,"defaults, no plugin listening",5,mspt_mean,5.31,0.448,,,baseline
+26.3,hoppers,default,"defaults, no plugin listening",5,mspt_p95,6.852,0.598,,,baseline
+26.3,hoppers,default,"defaults, no plugin listening",5,main_cpu_ms_per_tick,5.386,0.456,,,baseline
+26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_mean,5.592,0.69,5.3,0.5952,within noise
+26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,mspt_p95,7.166,0.964,4.6,0.627,within noise
+26.3,hoppers,listener,a plugin listens to InventoryMoveItemEvent,5,main_cpu_ms_per_tick,5.654,0.709,5.0,0.6349,within noise
+26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_mean,5.528,0.324,4.1,0.4048,within noise
+26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,mspt_p95,7.16,0.538,4.5,0.4286,within noise
+26.3,hoppers,listener-disable,"listener present, hopper.disable-move-event true",5,main_cpu_ms_per_tick,5.606,0.324,4.1,0.4048,within noise
+26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_mean,5.346,0.432,0.7,0.881,within noise
+26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,mspt_p95,6.872,0.569,0.3,0.9603,within noise
+26.3,hoppers,occluding,hopper.ignore-occluding-blocks true,5,main_cpu_ms_per_tick,5.416,0.432,0.6,0.9286,within noise
+26.3,hoppers,check8,ticks-per hopper-check 8,5,mspt_mean,5.492,0.37,3.4,0.5079,within noise
+26.3,hoppers,check8,ticks-per hopper-check 8,5,mspt_p95,7.15,0.747,4.3,0.4762,within noise
+26.3,hoppers,check8,ticks-per hopper-check 8,5,main_cpu_ms_per_tick,5.562,0.375,3.3,0.5238,within noise
+1.21.11,java-version,java21,Java 21,5,mspt_mean,20.65,1.57,,,baseline
+1.21.11,java-version,java21,Java 21,5,mspt_p95,28.372,1.643,,,baseline
+1.21.11,java-version,java21,Java 21,5,mspt_p99,38.608,1.63,,,baseline
+1.21.11,java-version,java21,Java 21,5,gc_pause_total_ms,185.6,16.196,,,baseline
+1.21.11,java-version,java21,Java 21,5,process_cpu_cores,0.67,0.049,,,baseline
+1.21.11,java-version,java25,Java 25,5,mspt_mean,20.808,2.059,0.8,0.9048,within noise
+1.21.11,java-version,java25,Java 25,5,mspt_p95,29.098,2.171,2.6,0.5714,within noise
+1.21.11,java-version,java25,Java 25,5,mspt_p99,38.354,3.332,-0.7,0.881,within noise
+1.21.11,java-version,java25,Java 25,5,gc_pause_total_ms,183.4,9.659,-1.2,0.8016,within noise
+1.21.11,java-version,java25,Java 25,5,process_cpu_cores,0.664,0.051,-0.9,0.9127,within noise
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_mean,23.128,0.835,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p95,32.672,0.79,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p99,42.188,1.744,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_max,85.568,10.923,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_total_ms,229.8,17.05,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_max_ms,55.6,14.673,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,rss_over_heap_mb,654.0,22.483,,,baseline
+1.21.11,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,process_cpu_cores,0.85,0.021,,,baseline
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_mean,23.542,0.252,1.8,0.3413,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p95,33.134,1.39,1.4,0.627,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p99,43.112,5.704,2.2,0.8571,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_max,94.684,5.366,10.7,0.119,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_total_ms,248.4,32.746,8.1,0.2937,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_max_ms,60.8,8.136,9.4,0.4921,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,rss_over_heap_mb,637.4,6.542,-2.5,0.1349,within noise
+1.21.11,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,process_cpu_cores,0.866,0.039,1.9,0.5714,within noise
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_mean,24.832,0.578,7.4,0.0159,higher
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p95,34.768,0.881,6.4,0.0159,higher
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p99,44.834,2.177,6.3,0.0635,within noise
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_max,73.898,10.906,-13.6,0.119,within noise
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_total_ms,0.0,0.0,-100.0,0.0079,lower
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_max_ms,0.0,0.0,-100.0,0.0079,lower
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,rss_over_heap_mb,705.4,22.678,7.9,0.0159,higher
+1.21.11,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,process_cpu_cores,0.858,0.022,0.9,0.6667,within noise
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_mean,21.848,1.551,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p95,30.626,1.593,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_p99,38.386,1.738,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,mspt_max,68.172,10.361,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_total_ms,191.4,11.992,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,gc_pause_max_ms,44.6,6.189,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,rss_over_heap_mb,640.8,33.848,,,baseline
+26.3,jvm-flags,recommended,Aikar's flags (what the PaperMC API recommends),5,process_cpu_cores,0.706,0.032,,,baseline
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_mean,23.684,1.502,8.4,0.0952,within noise
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p95,32.18,1.472,5.1,0.1429,within noise
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_p99,40.27,1.959,4.9,0.1587,within noise
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,mspt_max,117.486,13.879,72.3,0.0079,higher
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_total_ms,269.0,39.019,40.5,0.0159,higher
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,gc_pause_max_ms,80.8,8.044,81.2,0.0079,higher
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,rss_over_heap_mb,641.8,17.598,0.2,0.9524,within noise
+26.3,jvm-flags,defaults,"Java defaults (G1, only -Xms and -Xmx)",5,process_cpu_cores,0.754,0.038,6.8,0.0714,within noise
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_mean,23.804,2.036,9.0,0.1508,within noise
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p95,33.724,1.78,10.1,0.0159,within noise
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_p99,43.44,1.673,13.2,0.0079,higher
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,mspt_max,63.034,3.865,-7.5,0.3889,within noise
 26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_total_ms,0.0,0.0,-100.0,0.0079,lower
 26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,gc_pause_max_ms,0.0,0.0,-100.0,0.0079,lower
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,rss_over_heap_mb,719.8,17.123,10.5,0.0238,within noise
-26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,process_cpu_cores,0.792,0.026,5.9,0.0238,higher
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_mean,22.91,0.578,-0.4,0.7937,within noise
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_p95,32.038,0.532,0.0,1.0,within noise
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_p99,40.516,0.764,-3.8,0.2302,within noise
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_max,107.45,7.366,34.7,0.0159,higher
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,gc_pause_total_ms,260.4,37.866,31.2,0.0159,higher
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,gc_pause_max_ms,79.6,11.675,49.1,0.0317,within noise
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,rss_over_heap_mb,639.4,19.957,-1.9,0.619,within noise
-26.3,jvm-flags,compact,Java defaults plus compact object headers,5,process_cpu_cores,0.744,0.009,-0.5,0.8333,within noise
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_mean,24.71,0.473,,,baseline
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_p95,33.762,0.985,,,baseline
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,main_cpu_ms_per_tick,24.702,0.476,,,baseline
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,entities_avg,10612.0,129.769,,,baseline
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,items_end,5085.8,26.902,,,baseline
-1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,orbs_end,8185.2,286.633,,,baseline
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,mspt_mean,2.832,0.033,-88.5,0.0079,lower
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,mspt_p95,5.102,0.092,-84.9,0.0079,lower
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,main_cpu_ms_per_tick,2.86,0.042,-88.4,0.0079,lower
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,entities_avg,1140.6,5.941,-89.3,0.0079,lower
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,items_end,793.8,6.611,-84.4,0.0079,lower
-1.21.11,merge-radius,r25,"item 2.5, exp 3",5,orbs_end,27.0,3.082,-99.7,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,mspt_mean,2.448,0.037,-90.1,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,mspt_p95,4.588,0.072,-86.4,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,main_cpu_ms_per_tick,2.482,0.029,-90.0,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,entities_avg,848.8,2.588,-92.0,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,items_end,559.4,4.722,-89.0,0.0079,lower
-1.21.11,merge-radius,r4,"item 4, exp 6",5,orbs_end,10.2,1.095,-99.9,0.0079,lower
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_mean,30.556,2.109,,,baseline
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_p95,40.884,1.613,,,baseline
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,main_cpu_ms_per_tick,30.564,2.12,,,baseline
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,entities_avg,10583.6,59.794,,,baseline
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,items_end,5134.8,30.161,,,baseline
-26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,orbs_end,8014.8,175.661,,,baseline
-26.3,merge-radius,r25,"item 2.5, exp 3",5,mspt_mean,4.884,0.758,-84.0,0.0079,lower
-26.3,merge-radius,r25,"item 2.5, exp 3",5,mspt_p95,6.75,0.339,-83.5,0.0079,lower
-26.3,merge-radius,r25,"item 2.5, exp 3",5,main_cpu_ms_per_tick,4.926,0.776,-83.9,0.0079,lower
-26.3,merge-radius,r25,"item 2.5, exp 3",5,entities_avg,1143.6,8.444,-89.2,0.0079,lower
-26.3,merge-radius,r25,"item 2.5, exp 3",5,items_end,789.2,12.988,-84.6,0.0079,lower
-26.3,merge-radius,r25,"item 2.5, exp 3",5,orbs_end,28.6,3.578,-99.6,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,mspt_mean,4.37,0.627,-85.7,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,mspt_p95,6.108,0.326,-85.1,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,main_cpu_ms_per_tick,4.422,0.635,-85.5,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,entities_avg,845.2,5.586,-92.0,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,items_end,552.4,7.987,-89.2,0.0079,lower
-26.3,merge-radius,r4,"item 4, exp 6",5,orbs_end,10.4,0.894,-99.9,0.0079,lower
-1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_mean,9.64,1.035,,,baseline
-1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_p95,12.386,0.717,,,baseline
-1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,main_cpu_ms_per_tick,9.69,1.059,,,baseline
-1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,entities_avg,917.6,7.635,,,baseline
-1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mobs_end,708.6,10.714,,,baseline
-1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_mean,8.666,0.997,-10.1,0.1667,within noise
-1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_p95,10.694,0.605,-13.7,0.0159,lower
-1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,main_cpu_ms_per_tick,8.752,1.014,-9.7,0.1746,within noise
-1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,entities_avg,747.8,4.658,-18.5,0.0079,lower
-1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mobs_end,528.8,7.19,-25.4,0.0079,lower
-1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_mean,9.972,1.125,3.4,0.6429,within noise
-1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_p95,12.304,0.708,-0.7,0.873,within noise
-1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,main_cpu_ms_per_tick,10.038,1.127,3.6,0.6349,within noise
-1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,entities_avg,904.6,8.473,-1.4,0.0317,within noise
-1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mobs_end,676.8,4.604,-4.5,0.0079,lower
-1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_mean,10.85,0.78,12.6,0.0873,within noise
-1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_p95,13.376,0.489,8.0,0.0476,within noise
-1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,main_cpu_ms_per_tick,10.922,0.787,12.7,0.0873,within noise
-1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,entities_avg,913.2,7.294,-0.5,0.3889,within noise
-1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mobs_end,693.0,11.597,-2.2,0.0794,within noise
-26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_mean,16.072,1.927,,,baseline
-26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_p95,19.054,2.556,,,baseline
-26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,main_cpu_ms_per_tick,16.158,1.939,,,baseline
-26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,entities_avg,919.0,12.61,,,baseline
-26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mobs_end,716.0,6.964,,,baseline
-26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_mean,12.13,1.425,-24.5,0.0159,lower
-26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_p95,14.6,1.912,-23.4,0.0159,within noise
-26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,main_cpu_ms_per_tick,12.204,1.433,-24.5,0.0159,lower
-26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,entities_avg,752.8,4.324,-18.1,0.0079,lower
-26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mobs_end,533.4,7.197,-25.5,0.0079,lower
-26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_mean,15.194,1.412,-5.5,0.4286,within noise
-26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_p95,18.192,2.027,-4.5,0.5635,within noise
-26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,main_cpu_ms_per_tick,15.28,1.411,-5.4,0.4365,within noise
-26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,entities_avg,910.2,15.172,-1.0,0.3254,within noise
-26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mobs_end,692.4,3.209,-3.3,0.0079,lower
-26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_mean,15.458,2.351,-3.8,0.6587,within noise
-26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_p95,18.298,2.84,-4.0,0.6429,within noise
-26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,main_cpu_ms_per_tick,15.532,2.352,-3.9,0.6508,within noise
-26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,entities_avg,910.2,8.843,-1.0,0.2698,within noise
-26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mobs_end,699.8,6.834,-2.3,0.0159,lower
-1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,process_cpu_cores,1.294,0.026,,,baseline
-1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_mean,2.302,0.353,,,baseline
-1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_p99,7.95,1.036,,,baseline
-1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,chunks_avg,992.6,91.852,,,baseline
-1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,new_chunks_per_s,25.34,2.489,,,baseline
-1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,process_cpu_cores,1.042,0.044,-19.5,0.0079,lower
-1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_mean,24.93,0.51,983.0,0.0079,higher
-1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_p99,50.168,2.444,531.0,0.0079,higher
-1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,chunks_avg,3904.8,24.904,293.4,0.0079,higher
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,rss_over_heap_mb,694.8,17.782,8.4,0.0238,within noise
+26.3,jvm-flags,zgc,Generational ZGC (-XX:+UseZGC),5,process_cpu_cores,0.758,0.048,7.4,0.119,within noise
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_mean,22.214,1.355,1.7,0.7143,within noise
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_p95,30.986,1.953,1.2,0.754,within noise
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_p99,39.632,3.603,3.2,0.6111,within noise
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,mspt_max,124.108,23.989,82.1,0.0079,higher
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,gc_pause_total_ms,265.2,65.732,38.6,0.0317,higher
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,gc_pause_max_ms,81.4,14.415,82.5,0.0079,higher
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,rss_over_heap_mb,646.4,4.722,0.9,0.7698,within noise
+26.3,jvm-flags,compact,Java defaults plus compact object headers,5,process_cpu_cores,0.742,0.05,5.1,0.381,within noise
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_mean,37.86,1.382,,,baseline
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_p95,49.604,1.755,,,baseline
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,main_cpu_ms_per_tick,37.834,1.387,,,baseline
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,entities_avg,10533.6,67.995,,,baseline
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,items_end,5080.8,43.974,,,baseline
+1.21.11,merge-radius,default,"item 0.5, exp -1 (defaults)",5,orbs_end,8045.6,124.903,,,baseline
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,mspt_mean,6.812,0.107,-82.0,0.0079,lower
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,mspt_p95,7.944,0.154,-84.0,0.0079,lower
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,main_cpu_ms_per_tick,6.912,0.134,-81.7,0.0079,lower
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,entities_avg,1142.2,8.044,-89.2,0.0079,lower
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,items_end,809.0,10.025,-84.1,0.0079,lower
+1.21.11,merge-radius,r25,"item 2.5, exp 3",5,orbs_end,26.6,3.13,-99.7,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,mspt_mean,6.088,0.1,-83.9,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,mspt_p95,7.08,0.074,-85.7,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,main_cpu_ms_per_tick,6.196,0.102,-83.6,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,entities_avg,848.4,3.507,-91.9,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,items_end,562.2,6.907,-88.9,0.0079,lower
+1.21.11,merge-radius,r4,"item 4, exp 6",5,orbs_end,10.0,1.871,-99.9,0.0079,lower
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_mean,32.478,0.298,,,baseline
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,mspt_p95,42.26,0.504,,,baseline
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,main_cpu_ms_per_tick,32.464,0.291,,,baseline
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,entities_avg,10537.2,40.096,,,baseline
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,items_end,5127.6,26.397,,,baseline
+26.3,merge-radius,default,"item 0.5, exp -1 (defaults)",5,orbs_end,7878.6,64.4,,,baseline
+26.3,merge-radius,r25,"item 2.5, exp 3",5,mspt_mean,5.286,0.058,-83.7,0.0079,lower
+26.3,merge-radius,r25,"item 2.5, exp 3",5,mspt_p95,6.266,0.099,-85.2,0.0079,lower
+26.3,merge-radius,r25,"item 2.5, exp 3",5,main_cpu_ms_per_tick,5.356,0.059,-83.5,0.0079,lower
+26.3,merge-radius,r25,"item 2.5, exp 3",5,entities_avg,1145.0,7.348,-89.1,0.0079,lower
+26.3,merge-radius,r25,"item 2.5, exp 3",5,items_end,792.2,8.228,-84.6,0.0079,lower
+26.3,merge-radius,r25,"item 2.5, exp 3",5,orbs_end,29.0,1.732,-99.6,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,mspt_mean,4.76,0.017,-85.3,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,mspt_p95,5.656,0.087,-86.6,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,main_cpu_ms_per_tick,4.818,0.019,-85.2,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,entities_avg,845.2,2.775,-92.0,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,items_end,550.8,10.134,-89.3,0.0079,lower
+26.3,merge-radius,r4,"item 4, exp 6",5,orbs_end,8.8,1.304,-99.9,0.0079,lower
+1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_mean,8.972,1.422,,,baseline
+1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_p95,11.022,1.74,,,baseline
+1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,main_cpu_ms_per_tick,9.036,1.428,,,baseline
+1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,entities_avg,892.6,3.847,,,baseline
+1.21.11,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mobs_end,718.6,4.722,,,baseline
+1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_mean,6.488,0.9,-27.7,0.0238,within noise
+1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_p95,8.256,1.15,-25.1,0.0238,within noise
+1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,main_cpu_ms_per_tick,6.562,0.908,-27.4,0.0238,within noise
+1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,entities_avg,723.8,9.257,-18.9,0.0079,lower
+1.21.11,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mobs_end,534.4,4.099,-25.6,0.0079,lower
+1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_mean,8.404,1.828,-6.3,0.5794,within noise
+1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_p95,10.276,2.107,-6.8,0.5317,within noise
+1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,main_cpu_ms_per_tick,8.472,1.841,-6.2,0.5794,within noise
+1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,entities_avg,880.2,12.478,-1.4,0.0952,within noise
+1.21.11,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mobs_end,689.0,6.245,-4.1,0.0079,lower
+1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_mean,8.608,1.31,-4.1,0.6667,within noise
+1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_p95,10.768,1.705,-2.3,0.754,within noise
+1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,main_cpu_ms_per_tick,8.672,1.32,-4.0,0.6667,within noise
+1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,entities_avg,882.6,7.797,-1.1,0.0556,within noise
+1.21.11,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mobs_end,697.8,9.203,-2.9,0.0079,lower
+26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_mean,12.542,1.185,,,baseline
+26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mspt_p95,15.022,0.946,,,baseline
+26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,main_cpu_ms_per_tick,12.602,1.199,,,baseline
+26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,entities_avg,921.0,6.285,,,baseline
+26.3,mob-spawning,default,"defaults (monsters 70, animals 10)",5,mobs_end,718.8,6.76,,,baseline
+26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_mean,10.32,1.295,-17.7,0.0238,within noise
+26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mspt_p95,12.45,1.097,-17.1,0.0079,lower
+26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,main_cpu_ms_per_tick,10.39,1.324,-17.6,0.0238,within noise
+26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,entities_avg,744.4,10.55,-19.2,0.0079,lower
+26.3,mob-spawning,limits,"spawn-limits monsters 50, animals 8, water 3, ambient 1",5,mobs_end,535.6,5.273,-25.5,0.0079,lower
+26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_mean,12.702,0.344,1.3,0.8016,within noise
+26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mspt_p95,15.286,0.238,1.8,0.619,within noise
+26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,main_cpu_ms_per_tick,12.762,0.355,1.3,0.8175,within noise
+26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,entities_avg,899.8,3.347,-2.3,0.0079,lower
+26.3,mob-spawning,ticks10,ticks-per monster-spawns 10,5,mobs_end,688.8,10.134,-4.2,0.0079,lower
+26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_mean,13.672,0.6,9.0,0.0714,within noise
+26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mspt_p95,16.214,0.618,7.9,0.0476,within noise
+26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,main_cpu_ms_per_tick,13.712,0.621,8.8,0.0794,within noise
+26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,entities_avg,904.6,9.154,-1.8,0.0159,lower
+26.3,mob-spawning,despawn,"monster despawn soft 28, hard 96 (Paper)",5,mobs_end,694.6,8.295,-3.4,0.0079,lower
+1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,process_cpu_cores,1.292,0.027,,,baseline
+1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_mean,1.882,0.207,,,baseline
+1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_p99,7.034,1.102,,,baseline
+1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,chunks_avg,724.0,95.815,,,baseline
+1.21.11,pregeneration,fresh,"fresh world, chunks generated while playing",5,new_chunks_per_s,18.22,2.543,,,baseline
+1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,process_cpu_cores,1.074,0.011,-16.9,0.0079,lower
+1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_mean,25.332,0.301,1246.0,0.0079,higher
+1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_p99,51.416,3.08,631.0,0.0079,higher
+1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,chunks_avg,3914.8,15.723,440.7,0.0079,higher
 1.21.11,pregeneration,pregenerated,world pregenerated with Chunky,5,new_chunks_per_s,0.0,0.0,-100.0,0.0079,lower
-26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,process_cpu_cores,1.804,0.029,,,baseline
-26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_mean,14.256,0.193,,,baseline
-26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_p99,29.338,1.447,,,baseline
-26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,chunks_avg,1896.2,22.05,,,baseline
-26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,new_chunks_per_s,45.98,0.449,,,baseline
-26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,process_cpu_cores,1.156,0.044,-35.9,0.0079,lower
-26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_mean,27.274,0.751,91.3,0.0079,higher
-26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_p99,50.712,3.369,72.9,0.0079,higher
-26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,chunks_avg,3921.4,12.896,106.8,0.0079,higher
+26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,process_cpu_cores,1.682,0.008,,,baseline
+26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_mean,10.112,0.214,,,baseline
+26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,mspt_p99,23.042,1.542,,,baseline
+26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,chunks_avg,1628.4,18.243,,,baseline
+26.3,pregeneration,fresh,"fresh world, chunks generated while playing",5,new_chunks_per_s,39.98,0.37,,,baseline
+26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,process_cpu_cores,1.1,0.035,-34.6,0.0079,lower
+26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_mean,25.562,0.442,152.8,0.0079,higher
+26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,mspt_p99,49.546,4.654,115.0,0.0079,higher
+26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,chunks_avg,3913.4,9.607,140.3,0.0079,higher
 26.3,pregeneration,pregenerated,world pregenerated with Chunky,5,new_chunks_per_s,0.0,0.0,-100.0,0.0079,lower
-1.21.11,redstone,vanilla,VANILLA (default),5,mspt_mean,22.016,0.22,,,baseline
-1.21.11,redstone,vanilla,VANILLA (default),5,mspt_p95,27.932,0.383,,,baseline
-1.21.11,redstone,vanilla,VANILLA (default),5,main_cpu_ms_per_tick,22.074,0.222,,,baseline
-1.21.11,redstone,eigencraft,EIGENCRAFT,5,mspt_mean,6.536,0.186,-70.3,0.0079,lower
-1.21.11,redstone,eigencraft,EIGENCRAFT,5,mspt_p95,8.378,0.137,-70.0,0.0079,lower
-1.21.11,redstone,eigencraft,EIGENCRAFT,5,main_cpu_ms_per_tick,6.61,0.188,-70.1,0.0079,lower
-1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,mspt_mean,3.916,0.229,-82.2,0.0079,lower
-1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,mspt_p95,4.802,0.241,-82.8,0.0079,lower
-1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,main_cpu_ms_per_tick,3.976,0.242,-82.0,0.0079,lower
-26.3,redstone,vanilla,VANILLA (default),5,mspt_mean,18.742,0.394,,,baseline
-26.3,redstone,vanilla,VANILLA (default),5,mspt_p95,23.818,0.524,,,baseline
-26.3,redstone,vanilla,VANILLA (default),5,main_cpu_ms_per_tick,18.798,0.411,,,baseline
-26.3,redstone,eigencraft,EIGENCRAFT,5,mspt_mean,5.45,0.249,-70.9,0.0079,lower
-26.3,redstone,eigencraft,EIGENCRAFT,5,mspt_p95,7.1,0.181,-70.2,0.0079,lower
-26.3,redstone,eigencraft,EIGENCRAFT,5,main_cpu_ms_per_tick,5.53,0.257,-70.6,0.0079,lower
-26.3,redstone,alternate,ALTERNATE_CURRENT,5,mspt_mean,3.61,0.155,-80.7,0.0079,lower
-26.3,redstone,alternate,ALTERNATE_CURRENT,5,mspt_p95,4.354,0.125,-81.7,0.0079,lower
-26.3,redstone,alternate,ALTERNATE_CURRENT,5,main_cpu_ms_per_tick,3.692,0.163,-80.4,0.0079,lower
-1.21.11,server-software,paper,Paper,5,main_cpu_ms_per_tick,23.85,0.447,,,baseline
-1.21.11,server-software,paper,Paper,5,mspt_mean,23.75,0.409,,,baseline
-1.21.11,server-software,paper,Paper,5,mspt_p95,33.192,0.287,,,baseline
-1.21.11,server-software,paper,Paper,5,process_cpu_cores,0.876,0.011,,,baseline
-1.21.11,server-software,paper,Paper,5,tps,20.0,0.0,,,baseline
-1.21.11,server-software,purpur,Purpur,5,main_cpu_ms_per_tick,24.44,0.34,2.5,0.0476,within noise
-1.21.11,server-software,purpur,Purpur,5,mspt_mean,24.354,0.35,2.5,0.0317,within noise
-1.21.11,server-software,purpur,Purpur,5,mspt_p95,33.69,0.579,1.5,0.127,within noise
-1.21.11,server-software,purpur,Purpur,5,process_cpu_cores,0.888,0.026,1.4,0.4683,within noise
-1.21.11,server-software,purpur,Purpur,5,tps,19.998,0.004,-0.0,1.0,within noise
-1.21.11,server-software,leaf,Leaf,5,main_cpu_ms_per_tick,20.934,0.694,-12.2,0.0079,lower
-1.21.11,server-software,leaf,Leaf,5,mspt_mean,20.81,0.668,-12.4,0.0079,lower
-1.21.11,server-software,leaf,Leaf,5,mspt_p95,28.856,0.995,-13.1,0.0079,lower
-1.21.11,server-software,leaf,Leaf,5,process_cpu_cores,0.79,0.02,-9.8,0.0079,lower
-1.21.11,server-software,leaf,Leaf,5,tps,20.0,0.0,0.0,1.0,within noise
-1.21.11,server-software,spigot,Spigot,5,main_cpu_ms_per_tick,29.202,1.047,22.4,0.0079,higher
-1.21.11,server-software,spigot,Spigot,5,process_cpu_cores,1.338,0.033,52.7,0.0079,higher
-1.21.11,server-software,spigot,Spigot,5,tps,20.0,0.0,0.0,1.0,within noise
-26.3,server-software,paper,Paper,5,main_cpu_ms_per_tick,29.224,0.53,,,baseline
-26.3,server-software,paper,Paper,5,mspt_mean,29.194,0.513,,,baseline
-26.3,server-software,paper,Paper,5,mspt_p95,41.286,1.037,,,baseline
-26.3,server-software,paper,Paper,5,process_cpu_cores,0.998,0.023,,,baseline
-26.3,server-software,paper,Paper,5,tps,19.998,0.004,,,baseline
-26.3,server-software,purpur,Purpur,5,main_cpu_ms_per_tick,30.914,0.691,5.8,0.0079,higher
-26.3,server-software,purpur,Purpur,5,mspt_mean,30.884,0.681,5.8,0.0079,higher
-26.3,server-software,purpur,Purpur,5,mspt_p95,43.738,1.775,5.9,0.0159,higher
-26.3,server-software,purpur,Purpur,5,process_cpu_cores,1.066,0.038,6.8,0.0238,higher
+1.21.11,redstone,vanilla,VANILLA (default),5,mspt_mean,14.22,0.702,,,baseline
+1.21.11,redstone,vanilla,VANILLA (default),5,mspt_p95,18.26,0.528,,,baseline
+1.21.11,redstone,vanilla,VANILLA (default),5,main_cpu_ms_per_tick,14.296,0.729,,,baseline
+1.21.11,redstone,eigencraft,EIGENCRAFT,5,mspt_mean,4.726,0.868,-66.8,0.0079,lower
+1.21.11,redstone,eigencraft,EIGENCRAFT,5,mspt_p95,6.154,0.644,-66.3,0.0079,lower
+1.21.11,redstone,eigencraft,EIGENCRAFT,5,main_cpu_ms_per_tick,4.832,0.908,-66.2,0.0079,lower
+1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,mspt_mean,2.956,0.614,-79.2,0.0079,lower
+1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,mspt_p95,3.92,0.353,-78.5,0.0079,lower
+1.21.11,redstone,alternate,ALTERNATE_CURRENT,5,main_cpu_ms_per_tick,3.038,0.644,-78.7,0.0079,lower
+26.3,redstone,vanilla,VANILLA (default),5,mspt_mean,14.5,0.189,,,baseline
+26.3,redstone,vanilla,VANILLA (default),5,mspt_p95,18.446,0.198,,,baseline
+26.3,redstone,vanilla,VANILLA (default),5,main_cpu_ms_per_tick,14.57,0.189,,,baseline
+26.3,redstone,eigencraft,EIGENCRAFT,5,mspt_mean,4.498,0.32,-69.0,0.0079,lower
+26.3,redstone,eigencraft,EIGENCRAFT,5,mspt_p95,5.922,0.323,-67.9,0.0079,lower
+26.3,redstone,eigencraft,EIGENCRAFT,5,main_cpu_ms_per_tick,4.58,0.321,-68.6,0.0079,lower
+26.3,redstone,alternate,ALTERNATE_CURRENT,5,mspt_mean,3.23,0.368,-77.7,0.0079,lower
+26.3,redstone,alternate,ALTERNATE_CURRENT,5,mspt_p95,4.03,0.235,-78.2,0.0079,lower
+26.3,redstone,alternate,ALTERNATE_CURRENT,5,main_cpu_ms_per_tick,3.316,0.38,-77.2,0.0079,lower
+1.21.11,server-software,paper,Paper,5,main_cpu_ms_per_tick,23.96,1.378,,,baseline
+1.21.11,server-software,paper,Paper,5,mspt_mean,23.874,1.34,,,baseline
+1.21.11,server-software,paper,Paper,5,mspt_p95,32.99,1.828,,,baseline
+1.21.11,server-software,paper,Paper,5,process_cpu_cores,0.862,0.077,,,baseline
+1.21.11,server-software,paper,Paper,5,tps,19.998,0.004,,,baseline
+1.21.11,server-software,purpur,Purpur,5,main_cpu_ms_per_tick,24.83,1.585,3.6,0.373,within noise
+1.21.11,server-software,purpur,Purpur,5,mspt_mean,24.74,1.548,3.6,0.3571,within noise
+1.21.11,server-software,purpur,Purpur,5,mspt_p95,34.218,1.808,3.7,0.3175,within noise
+1.21.11,server-software,purpur,Purpur,5,process_cpu_cores,0.896,0.053,3.9,0.4603,within noise
+1.21.11,server-software,purpur,Purpur,5,tps,20.0,0.0,0.0,1.0,within noise
+1.21.11,server-software,leaf,Leaf,5,main_cpu_ms_per_tick,20.598,1.003,-14.0,0.0079,lower
+1.21.11,server-software,leaf,Leaf,5,mspt_mean,20.508,0.957,-14.1,0.0079,lower
+1.21.11,server-software,leaf,Leaf,5,mspt_p95,28.778,0.683,-12.8,0.0079,lower
+1.21.11,server-software,leaf,Leaf,5,process_cpu_cores,0.784,0.03,-9.0,0.0476,within noise
+1.21.11,server-software,leaf,Leaf,5,tps,20.0,0.007,0.0,1.0,within noise
+1.21.11,server-software,spigot,Spigot,5,main_cpu_ms_per_tick,29.786,1.231,24.3,0.0079,higher
+1.21.11,server-software,spigot,Spigot,5,process_cpu_cores,1.344,0.038,55.9,0.0079,higher
+1.21.11,server-software,spigot,Spigot,5,tps,20.002,0.004,0.0,0.5556,within noise
+26.3,server-software,paper,Paper,5,main_cpu_ms_per_tick,15.058,0.194,,,baseline
+26.3,server-software,paper,Paper,5,mspt_mean,14.978,0.218,,,baseline
+26.3,server-software,paper,Paper,5,mspt_p95,21.572,0.177,,,baseline
+26.3,server-software,paper,Paper,5,process_cpu_cores,0.568,0.011,,,baseline
+26.3,server-software,paper,Paper,5,tps,20.0,0.0,,,baseline
+26.3,server-software,purpur,Purpur,5,main_cpu_ms_per_tick,16.01,0.273,6.3,0.0079,higher
+26.3,server-software,purpur,Purpur,5,mspt_mean,15.912,0.262,6.2,0.0079,higher
+26.3,server-software,purpur,Purpur,5,mspt_p95,22.784,0.376,5.6,0.0079,higher
+26.3,server-software,purpur,Purpur,5,process_cpu_cores,0.606,0.011,6.7,0.0079,higher
 26.3,server-software,purpur,Purpur,5,tps,20.0,0.0,0.0,1.0,within noise
-26.3,server-software,leaf,Leaf,5,main_cpu_ms_per_tick,25.744,0.445,-11.9,0.0079,lower
-26.3,server-software,leaf,Leaf,5,mspt_mean,25.628,0.458,-12.2,0.0079,lower
-26.3,server-software,leaf,Leaf,5,mspt_p95,36.256,0.883,-12.2,0.0079,lower
-26.3,server-software,leaf,Leaf,5,process_cpu_cores,0.96,0.022,-3.8,0.0476,within noise
-26.3,server-software,leaf,Leaf,5,tps,20.0,0.007,0.0,1.0,within noise
-26.3,server-software,spigot,Spigot,5,main_cpu_ms_per_tick,11.05,0.285,-62.2,0.0079,lower
-26.3,server-software,spigot,Spigot,5,process_cpu_cores,0.776,0.017,-22.2,0.0079,lower
-26.3,server-software,spigot,Spigot,5,tps,19.998,0.004,0.0,1.0,within noise
-1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_mean,18.222,0.363,,,baseline
-1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_p95,22.886,0.444,,,baseline
-1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,main_cpu_ms_per_tick,18.32,0.362,,,baseline
-1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,entities_avg,2515.6,8.62,,,baseline
+26.3,server-software,leaf,Leaf,5,main_cpu_ms_per_tick,13.24,0.121,-12.1,0.0079,lower
+26.3,server-software,leaf,Leaf,5,mspt_mean,13.128,0.132,-12.4,0.0079,lower
+26.3,server-software,leaf,Leaf,5,mspt_p95,18.982,0.201,-12.0,0.0079,lower
+26.3,server-software,leaf,Leaf,5,process_cpu_cores,0.546,0.011,-3.9,0.0317,lower
+26.3,server-software,leaf,Leaf,5,tps,20.0,0.0,0.0,1.0,within noise
+26.3,server-software,spigot,Spigot,5,main_cpu_ms_per_tick,7.524,0.086,-50.0,0.0079,lower
+26.3,server-software,spigot,Spigot,5,process_cpu_cores,0.594,0.005,4.6,0.0079,higher
+26.3,server-software,spigot,Spigot,5,tps,20.0,0.0,0.0,1.0,within noise
+1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_mean,11.442,1.275,,,baseline
+1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_p95,15.232,1.639,,,baseline
+1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,main_cpu_ms_per_tick,11.498,1.28,,,baseline
+1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,entities_avg,2491.4,4.278,,,baseline
 1.21.11,simulation-distance,sd10,simulation-distance 10 (default),5,chunks_avg,2164.0,0.0,,,baseline
-1.21.11,simulation-distance,sd8,simulation-distance 8,5,mspt_mean,18.732,0.455,2.8,0.1032,within noise
-1.21.11,simulation-distance,sd8,simulation-distance 8,5,mspt_p95,22.71,0.56,-0.8,0.6032,within noise
-1.21.11,simulation-distance,sd8,simulation-distance 8,5,main_cpu_ms_per_tick,18.824,0.455,2.8,0.1111,within noise
-1.21.11,simulation-distance,sd8,simulation-distance 8,5,entities_avg,2786.6,11.283,10.8,0.0079,higher
+1.21.11,simulation-distance,sd8,simulation-distance 8,5,mspt_mean,11.222,0.855,-1.9,0.7302,within noise
+1.21.11,simulation-distance,sd8,simulation-distance 8,5,mspt_p95,14.698,1.313,-3.5,0.5635,within noise
+1.21.11,simulation-distance,sd8,simulation-distance 8,5,main_cpu_ms_per_tick,11.282,0.855,-1.9,0.7381,within noise
+1.21.11,simulation-distance,sd8,simulation-distance 8,5,entities_avg,2785.0,5.612,11.8,0.0079,higher
 1.21.11,simulation-distance,sd8,simulation-distance 8,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-1.21.11,simulation-distance,sd6,simulation-distance 6,5,mspt_mean,19.236,0.414,5.6,0.0159,higher
-1.21.11,simulation-distance,sd6,simulation-distance 6,5,mspt_p95,22.846,0.374,-0.2,0.9127,within noise
-1.21.11,simulation-distance,sd6,simulation-distance 6,5,main_cpu_ms_per_tick,19.334,0.43,5.5,0.0159,higher
-1.21.11,simulation-distance,sd6,simulation-distance 6,5,entities_avg,2745.2,27.563,9.1,0.0079,higher
+1.21.11,simulation-distance,sd6,simulation-distance 6,5,mspt_mean,12.132,0.929,6.0,0.3333,within noise
+1.21.11,simulation-distance,sd6,simulation-distance 6,5,mspt_p95,15.714,1.241,3.2,0.6667,within noise
+1.21.11,simulation-distance,sd6,simulation-distance 6,5,main_cpu_ms_per_tick,12.188,0.931,6.0,0.3413,within noise
+1.21.11,simulation-distance,sd6,simulation-distance 6,5,entities_avg,2775.2,5.933,11.4,0.0079,higher
 1.21.11,simulation-distance,sd6,simulation-distance 6,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-1.21.11,simulation-distance,sd4,simulation-distance 4,5,mspt_mean,19.1,0.386,4.8,0.0238,higher
-1.21.11,simulation-distance,sd4,simulation-distance 4,5,mspt_p95,22.61,0.554,-1.2,0.4048,within noise
-1.21.11,simulation-distance,sd4,simulation-distance 4,5,main_cpu_ms_per_tick,19.188,0.378,4.7,0.0238,higher
-1.21.11,simulation-distance,sd4,simulation-distance 4,5,entities_avg,2937.4,17.855,16.8,0.0079,higher
+1.21.11,simulation-distance,sd4,simulation-distance 4,5,mspt_mean,11.712,1.149,2.4,0.6429,within noise
+1.21.11,simulation-distance,sd4,simulation-distance 4,5,mspt_p95,14.82,1.66,-2.7,0.6508,within noise
+1.21.11,simulation-distance,sd4,simulation-distance 4,5,main_cpu_ms_per_tick,11.768,1.151,2.3,0.6429,within noise
+1.21.11,simulation-distance,sd4,simulation-distance 4,5,entities_avg,2934.2,8.228,17.8,0.0079,higher
 1.21.11,simulation-distance,sd4,simulation-distance 4,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-26.3,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_mean,17.428,0.735,,,baseline
-26.3,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_p95,22.09,0.986,,,baseline
-26.3,simulation-distance,sd10,simulation-distance 10 (default),5,main_cpu_ms_per_tick,17.508,0.739,,,baseline
-26.3,simulation-distance,sd10,simulation-distance 10 (default),5,entities_avg,2518.2,7.014,,,baseline
+26.3,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_mean,15.84,2.085,,,baseline
+26.3,simulation-distance,sd10,simulation-distance 10 (default),5,mspt_p95,19.868,2.022,,,baseline
+26.3,simulation-distance,sd10,simulation-distance 10 (default),5,main_cpu_ms_per_tick,15.924,2.095,,,baseline
+26.3,simulation-distance,sd10,simulation-distance 10 (default),5,entities_avg,2525.6,5.771,,,baseline
 26.3,simulation-distance,sd10,simulation-distance 10 (default),5,chunks_avg,2164.0,0.0,,,baseline
-26.3,simulation-distance,sd8,simulation-distance 8,5,mspt_mean,17.336,0.725,-0.5,0.8413,within noise
-26.3,simulation-distance,sd8,simulation-distance 8,5,mspt_p95,21.504,0.714,-2.7,0.3254,within noise
-26.3,simulation-distance,sd8,simulation-distance 8,5,main_cpu_ms_per_tick,17.402,0.731,-0.6,0.8175,within noise
-26.3,simulation-distance,sd8,simulation-distance 8,5,entities_avg,2752.4,11.567,9.3,0.0079,higher
+26.3,simulation-distance,sd8,simulation-distance 8,5,mspt_mean,16.564,1.695,4.6,0.5556,within noise
+26.3,simulation-distance,sd8,simulation-distance 8,5,mspt_p95,20.54,1.66,3.4,0.5635,within noise
+26.3,simulation-distance,sd8,simulation-distance 8,5,main_cpu_ms_per_tick,16.644,1.701,4.5,0.5635,within noise
+26.3,simulation-distance,sd8,simulation-distance 8,5,entities_avg,2750.6,9.915,8.9,0.0079,higher
 26.3,simulation-distance,sd8,simulation-distance 8,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-26.3,simulation-distance,sd6,simulation-distance 6,5,mspt_mean,17.596,0.282,1.0,0.6667,within noise
-26.3,simulation-distance,sd6,simulation-distance 6,5,mspt_p95,21.574,0.384,-2.3,0.2857,within noise
-26.3,simulation-distance,sd6,simulation-distance 6,5,main_cpu_ms_per_tick,17.658,0.271,0.9,0.6905,within noise
-26.3,simulation-distance,sd6,simulation-distance 6,5,entities_avg,2844.8,15.057,13.0,0.0079,higher
+26.3,simulation-distance,sd6,simulation-distance 6,5,mspt_mean,16.918,1.042,6.8,0.3651,within noise
+26.3,simulation-distance,sd6,simulation-distance 6,5,mspt_p95,20.48,1.127,3.1,0.6349,within noise
+26.3,simulation-distance,sd6,simulation-distance 6,5,main_cpu_ms_per_tick,16.996,1.058,6.7,0.381,within noise
+26.3,simulation-distance,sd6,simulation-distance 6,5,entities_avg,2840.8,17.196,12.5,0.0079,higher
 26.3,simulation-distance,sd6,simulation-distance 6,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-26.3,simulation-distance,sd4,simulation-distance 4,5,mspt_mean,17.624,0.286,1.1,0.5952,within noise
-26.3,simulation-distance,sd4,simulation-distance 4,5,mspt_p95,21.33,0.515,-3.4,0.1587,within noise
-26.3,simulation-distance,sd4,simulation-distance 4,5,main_cpu_ms_per_tick,17.69,0.277,1.0,0.5952,within noise
-26.3,simulation-distance,sd4,simulation-distance 4,5,entities_avg,2954.4,6.542,17.3,0.0079,higher
+26.3,simulation-distance,sd4,simulation-distance 4,5,mspt_mean,16.674,2.997,5.3,0.5952,within noise
+26.3,simulation-distance,sd4,simulation-distance 4,5,mspt_p95,19.71,2.903,-0.8,0.8968,within noise
+26.3,simulation-distance,sd4,simulation-distance 4,5,main_cpu_ms_per_tick,16.752,3.015,5.2,0.5952,within noise
+26.3,simulation-distance,sd4,simulation-distance 4,5,entities_avg,2957.8,27.041,17.1,0.0079,higher
 26.3,simulation-distance,sd4,simulation-distance 4,5,chunks_avg,2164.0,0.0,0.0,1.0,within noise
-1.21.11,view-distance,vd10,view-distance 10 (default),5,mspt_mean,17.83,0.429,,,baseline
-1.21.11,view-distance,vd10,view-distance 10 (default),5,mspt_p95,26.178,0.846,,,baseline
-1.21.11,view-distance,vd10,view-distance 10 (default),5,process_cpu_cores,0.832,0.019,,,baseline
-1.21.11,view-distance,vd10,view-distance 10 (default),5,chunks_avg,3301.6,9.813,,,baseline
+1.21.11,view-distance,vd10,view-distance 10 (default),5,mspt_mean,17.33,0.557,,,baseline
+1.21.11,view-distance,vd10,view-distance 10 (default),5,mspt_p95,25.032,1.138,,,baseline
+1.21.11,view-distance,vd10,view-distance 10 (default),5,process_cpu_cores,0.818,0.023,,,baseline
+1.21.11,view-distance,vd10,view-distance 10 (default),5,chunks_avg,3292.8,6.301,,,baseline
 1.21.11,view-distance,vd10,view-distance 10 (default),5,new_chunks_per_s,0.0,0.0,,,baseline
-1.21.11,view-distance,vd10,view-distance 10 (default),5,heap_used_avg_mb,1334.8,34.434,,,baseline
-1.21.11,view-distance,vd6,view-distance 6,5,mspt_mean,17.26,1.001,-3.2,0.2619,within noise
-1.21.11,view-distance,vd6,view-distance 6,5,mspt_p95,25.526,1.611,-2.5,0.4444,within noise
-1.21.11,view-distance,vd6,view-distance 6,5,process_cpu_cores,0.846,0.049,1.7,0.6667,within noise
-1.21.11,view-distance,vd6,view-distance 6,5,chunks_avg,1896.6,11.908,-42.6,0.0079,lower
+1.21.11,view-distance,vd10,view-distance 10 (default),5,heap_used_avg_mb,1333.2,27.372,,,baseline
+1.21.11,view-distance,vd6,view-distance 6,5,mspt_mean,16.584,0.287,-4.3,0.0159,within noise
+1.21.11,view-distance,vd6,view-distance 6,5,mspt_p95,24.438,0.773,-2.4,0.3968,within noise
+1.21.11,view-distance,vd6,view-distance 6,5,process_cpu_cores,0.82,0.025,0.2,1.0,within noise
+1.21.11,view-distance,vd6,view-distance 6,5,chunks_avg,1898.4,9.017,-42.3,0.0079,lower
 1.21.11,view-distance,vd6,view-distance 6,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-1.21.11,view-distance,vd6,view-distance 6,5,heap_used_avg_mb,1227.2,35.188,-8.1,0.0079,lower
-1.21.11,view-distance,vd8,view-distance 8,5,mspt_mean,17.478,0.542,-2.0,0.2778,within noise
-1.21.11,view-distance,vd8,view-distance 8,5,mspt_p95,25.726,0.809,-1.7,0.4524,within noise
-1.21.11,view-distance,vd8,view-distance 8,5,process_cpu_cores,0.848,0.019,1.9,0.3016,within noise
-1.21.11,view-distance,vd8,view-distance 8,5,chunks_avg,2589.8,4.919,-21.6,0.0079,lower
+1.21.11,view-distance,vd6,view-distance 6,5,heap_used_avg_mb,1225.0,23.696,-8.1,0.0079,lower
+1.21.11,view-distance,vd8,view-distance 8,5,mspt_mean,17.244,0.469,-0.5,0.6984,within noise
+1.21.11,view-distance,vd8,view-distance 8,5,mspt_p95,25.496,0.907,1.9,0.4841,within noise
+1.21.11,view-distance,vd8,view-distance 8,5,process_cpu_cores,0.834,0.023,2.0,0.3651,within noise
+1.21.11,view-distance,vd8,view-distance 8,5,chunks_avg,2589.2,8.438,-21.4,0.0079,lower
 1.21.11,view-distance,vd8,view-distance 8,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-1.21.11,view-distance,vd8,view-distance 8,5,heap_used_avg_mb,1291.4,16.227,-3.3,0.0556,within noise
-1.21.11,view-distance,vd12,view-distance 12,5,mspt_mean,18.382,0.508,3.1,0.0952,within noise
-1.21.11,view-distance,vd12,view-distance 12,5,mspt_p95,26.786,0.525,2.3,0.2143,within noise
-1.21.11,view-distance,vd12,view-distance 12,5,process_cpu_cores,0.87,0.016,4.6,0.0238,within noise
-1.21.11,view-distance,vd12,view-distance 12,5,chunks_avg,3992.6,1.14,20.9,0.0079,higher
+1.21.11,view-distance,vd8,view-distance 8,5,heap_used_avg_mb,1269.4,14.363,-4.8,0.0079,lower
+1.21.11,view-distance,vd12,view-distance 12,5,mspt_mean,17.648,0.367,1.8,0.3333,within noise
+1.21.11,view-distance,vd12,view-distance 12,5,mspt_p95,25.796,0.204,3.1,0.1825,within noise
+1.21.11,view-distance,vd12,view-distance 12,5,process_cpu_cores,0.852,0.027,4.2,0.0873,within noise
+1.21.11,view-distance,vd12,view-distance 12,5,chunks_avg,3985.4,17.213,21.0,0.0079,higher
 1.21.11,view-distance,vd12,view-distance 12,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-1.21.11,view-distance,vd12,view-distance 12,5,heap_used_avg_mb,1400.0,15.906,4.9,0.0079,within noise
-1.21.11,view-distance,vd16,view-distance 16,5,mspt_mean,18.7,0.63,4.9,0.0317,higher
-1.21.11,view-distance,vd16,view-distance 16,5,mspt_p95,26.964,0.563,3.0,0.1111,within noise
-1.21.11,view-distance,vd16,view-distance 16,5,process_cpu_cores,0.88,0.039,5.8,0.0476,higher
-1.21.11,view-distance,vd16,view-distance 16,5,chunks_avg,5343.0,19.222,61.8,0.0079,higher
+1.21.11,view-distance,vd12,view-distance 12,5,heap_used_avg_mb,1402.0,21.645,5.2,0.0159,higher
+1.21.11,view-distance,vd16,view-distance 16,5,mspt_mean,18.716,0.458,8.0,0.0159,higher
+1.21.11,view-distance,vd16,view-distance 16,5,mspt_p95,27.176,0.691,8.6,0.0159,within noise
+1.21.11,view-distance,vd16,view-distance 16,5,process_cpu_cores,0.898,0.026,9.8,0.0079,higher
+1.21.11,view-distance,vd16,view-distance 16,5,chunks_avg,5338.4,32.408,62.1,0.0079,higher
 1.21.11,view-distance,vd16,view-distance 16,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-1.21.11,view-distance,vd16,view-distance 16,5,heap_used_avg_mb,1492.0,33.682,11.8,0.0079,higher
-26.3,view-distance,vd10,view-distance 10 (default),5,mspt_mean,17.788,0.989,,,baseline
-26.3,view-distance,vd10,view-distance 10 (default),5,mspt_p95,26.548,1.085,,,baseline
-26.3,view-distance,vd10,view-distance 10 (default),5,process_cpu_cores,0.808,0.043,,,baseline
-26.3,view-distance,vd10,view-distance 10 (default),5,chunks_avg,3288.2,14.184,,,baseline
+1.21.11,view-distance,vd16,view-distance 16,5,heap_used_avg_mb,1498.0,25.573,12.4,0.0079,higher
+26.3,view-distance,vd10,view-distance 10 (default),5,mspt_mean,16.856,0.138,,,baseline
+26.3,view-distance,vd10,view-distance 10 (default),5,mspt_p95,25.994,0.333,,,baseline
+26.3,view-distance,vd10,view-distance 10 (default),5,process_cpu_cores,0.778,0.013,,,baseline
+26.3,view-distance,vd10,view-distance 10 (default),5,chunks_avg,3294.2,15.691,,,baseline
 26.3,view-distance,vd10,view-distance 10 (default),5,new_chunks_per_s,0.0,0.0,,,baseline
-26.3,view-distance,vd10,view-distance 10 (default),5,heap_used_avg_mb,1417.0,19.95,,,baseline
-26.3,view-distance,vd6,view-distance 6,5,mspt_mean,16.882,0.738,-5.1,0.1429,within noise
-26.3,view-distance,vd6,view-distance 6,5,mspt_p95,25.816,0.936,-2.8,0.3175,within noise
-26.3,view-distance,vd6,view-distance 6,5,process_cpu_cores,0.798,0.036,-1.2,0.7381,within noise
-26.3,view-distance,vd6,view-distance 6,5,chunks_avg,1896.4,10.922,-42.3,0.0079,lower
+26.3,view-distance,vd10,view-distance 10 (default),5,heap_used_avg_mb,1408.8,13.387,,,baseline
+26.3,view-distance,vd6,view-distance 6,5,mspt_mean,15.71,0.256,-6.8,0.0079,lower
+26.3,view-distance,vd6,view-distance 6,5,mspt_p95,24.982,0.629,-3.9,0.0238,lower
+26.3,view-distance,vd6,view-distance 6,5,process_cpu_cores,0.752,0.019,-3.3,0.0635,within noise
+26.3,view-distance,vd6,view-distance 6,5,chunks_avg,1900.8,1.643,-42.3,0.0079,lower
 26.3,view-distance,vd6,view-distance 6,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-26.3,view-distance,vd6,view-distance 6,5,heap_used_avg_mb,1342.0,12.268,-5.3,0.0079,lower
-26.3,view-distance,vd8,view-distance 8,5,mspt_mean,17.91,1.26,0.7,0.881,within noise
-26.3,view-distance,vd8,view-distance 8,5,mspt_p95,27.414,1.894,3.3,0.4365,within noise
-26.3,view-distance,vd8,view-distance 8,5,process_cpu_cores,0.83,0.042,2.7,0.4603,within noise
-26.3,view-distance,vd8,view-distance 8,5,chunks_avg,2586.4,6.066,-21.3,0.0079,lower
+26.3,view-distance,vd6,view-distance 6,5,heap_used_avg_mb,1331.8,10.474,-5.5,0.0079,lower
+26.3,view-distance,vd8,view-distance 8,5,mspt_mean,16.63,0.14,-1.3,0.0476,within noise
+26.3,view-distance,vd8,view-distance 8,5,mspt_p95,26.696,0.33,2.7,0.0079,higher
+26.3,view-distance,vd8,view-distance 8,5,process_cpu_cores,0.792,0.008,1.8,0.1429,within noise
+26.3,view-distance,vd8,view-distance 8,5,chunks_avg,2590.4,2.191,-21.4,0.0079,lower
 26.3,view-distance,vd8,view-distance 8,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-26.3,view-distance,vd8,view-distance 8,5,heap_used_avg_mb,1400.8,22.061,-1.1,0.3095,within noise
-26.3,view-distance,vd12,view-distance 12,5,mspt_mean,18.466,0.64,3.8,0.254,within noise
-26.3,view-distance,vd12,view-distance 12,5,mspt_p95,27.474,1.195,3.5,0.2063,within noise
-26.3,view-distance,vd12,view-distance 12,5,process_cpu_cores,0.82,0.023,1.5,0.6587,within noise
-26.3,view-distance,vd12,view-distance 12,5,chunks_avg,3991.4,3.209,21.4,0.0079,higher
+26.3,view-distance,vd8,view-distance 8,5,heap_used_avg_mb,1416.4,9.476,0.5,0.3492,within noise
+26.3,view-distance,vd12,view-distance 12,5,mspt_mean,17.096,0.32,1.4,0.1746,within noise
+26.3,view-distance,vd12,view-distance 12,5,mspt_p95,26.438,0.838,1.7,0.3333,within noise
+26.3,view-distance,vd12,view-distance 12,5,process_cpu_cores,0.778,0.026,0.0,1.0,within noise
+26.3,view-distance,vd12,view-distance 12,5,chunks_avg,3985.0,14.56,21.0,0.0079,higher
 26.3,view-distance,vd12,view-distance 12,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-26.3,view-distance,vd12,view-distance 12,5,heap_used_avg_mb,1472.6,9.182,3.9,0.0079,higher
-26.3,view-distance,vd16,view-distance 16,5,mspt_mean,19.128,0.725,7.5,0.0476,within noise
-26.3,view-distance,vd16,view-distance 16,5,mspt_p95,28.182,0.857,6.2,0.0476,within noise
-26.3,view-distance,vd16,view-distance 16,5,process_cpu_cores,0.844,0.027,4.5,0.1984,within noise
-26.3,view-distance,vd16,view-distance 16,5,chunks_avg,5321.8,16.1,61.8,0.0079,higher
+26.3,view-distance,vd12,view-distance 12,5,heap_used_avg_mb,1463.8,8.643,3.9,0.0079,higher
+26.3,view-distance,vd16,view-distance 16,5,mspt_mean,18.014,0.203,6.9,0.0079,higher
+26.3,view-distance,vd16,view-distance 16,5,mspt_p95,27.876,0.58,7.2,0.0079,higher
+26.3,view-distance,vd16,view-distance 16,5,process_cpu_cores,0.838,0.016,7.7,0.0079,higher
+26.3,view-distance,vd16,view-distance 16,5,chunks_avg,5329.0,0.0,61.8,0.0079,higher
 26.3,view-distance,vd16,view-distance 16,5,new_chunks_per_s,0.0,0.0,,1.0,within noise
-26.3,view-distance,vd16,view-distance 16,5,heap_used_avg_mb,1543.4,28.858,8.9,0.0079,higher
+26.3,view-distance,vd16,view-distance 16,5,heap_used_avg_mb,1543.6,15.093,9.6,0.0079,higher

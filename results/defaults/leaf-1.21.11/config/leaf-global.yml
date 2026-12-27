@@ -104,7 +104,7 @@ performance:
     # Replace vanilla SHA-256 seed obfuscation in BiomeManager with XXHash.
     enabled: false
     # Seed obfuscation key for XXHash.
-    seed-obfuscation-key: -4950153043731319819
+    seed-obfuscation-key: 64116281247871519
   # Use faster random generator?
   # Requires a JVM that supports Xoroshiro128PlusPlus.
   # Some JREs don't support this.
@@ -313,7 +313,7 @@ network:
     asteorbar-protocol: false
     chatimage-protocol: false
     xaero-map-protocol: false
-    xaero-map-server-id: -1932828457
+    xaero-map-server-id: -1797766259
     syncmatica-protocol: false
     syncmatica-quota: false
     syncmatica-quota-limit: 40000000

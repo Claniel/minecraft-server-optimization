@@ -57,9 +57,6 @@ world-settings:
     below-zero-generation-in-existing-chunks: true
     verbose: true
     unload-frozen-chunks: false
-    merge-radius:
-      exp: 3.0
-      item: 2.5
     mob-spawn-range: 6
     growth:
       cactus-modifier: 100
@@ -121,6 +118,9 @@ world-settings:
     max-tick-time:
       tile: 50
       entity: 50
+    merge-radius:
+      exp: 3.0
+      item: 2.5
     view-distance: default
     simulation-distance: default
     thunder-chance: 100000
@@ -136,10 +136,10 @@ world-settings:
     trident-despawn-rate: 1200
     enable-zombie-pigmen-portal-spawns: true
     wither-spawn-sound-radius: 0
-    end-portal-sound-radius: 0
-    nerf-spawner-mobs: false
     hanging-tick-frequency: 100
     zombie-aggressive-towards-villager: true
+    nerf-spawner-mobs: false
+    end-portal-sound-radius: 0
 messages:
   whitelist: You are not whitelisted on this server!
   unknown-command: Unknown command. Type "/help" for help.

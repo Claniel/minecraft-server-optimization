@@ -162,43 +162,46 @@ settings:
   block-fall-multipliers:
     minecraft:shelf_mushroom:
       distance: 0.5
-    minecraft:brown_bed:
-      distance: 0.5
-    minecraft:black_bed:
-      distance: 0.5
-    minecraft:light_gray_bed:
-      distance: 0.5
-    minecraft:gray_bed:
-      distance: 0.5
-    minecraft:magenta_bed:
-      distance: 0.5
-    minecraft:light_blue_bed:
-      distance: 0.5
-    minecraft:white_bed:
-      distance: 0.5
-    minecraft:blue_bed:
-      distance: 0.5
-    minecraft:orange_bed:
-      distance: 0.5
-    minecraft:pink_bed:
-      distance: 0.5
-    minecraft:lime_bed:
-      distance: 0.5
-    minecraft:purple_bed:
-      distance: 0.5
-    minecraft:red_bed:
-      distance: 0.5
-    minecraft:hay_block:
-      damage: 0.2
-    minecraft:green_bed:
+    minecraft:cyan_bed:
       distance: 0.5
     minecraft:yellow_bed:
       distance: 0.5
-    minecraft:cyan_bed:
+    minecraft:green_bed:
+      distance: 0.5
+    minecraft:hay_block:
+      damage: 0.2
+    minecraft:red_bed:
+      distance: 0.5
+    minecraft:purple_bed:
+      distance: 0.5
+    minecraft:lime_bed:
+      distance: 0.5
+    minecraft:pink_bed:
+      distance: 0.5
+    minecraft:orange_bed:
+      distance: 0.5
+    minecraft:blue_bed:
+      distance: 0.5
+    minecraft:white_bed:
+      distance: 0.5
+    minecraft:light_blue_bed:
+      distance: 0.5
+    minecraft:magenta_bed:
+      distance: 0.5
+    minecraft:gray_bed:
+      distance: 0.5
+    minecraft:light_gray_bed:
+      distance: 0.5
+    minecraft:black_bed:
+      distance: 0.5
+    minecraft:brown_bed:
       distance: 0.5
 config-version: 50
 world-settings:
   default:
+    settings:
+      entity:
+        shared-random: true
     blocks:
       observer:
         disable-clock: false
@@ -224,8 +227,8 @@ world-settings:
         explosion-effect: BLOCK
       big_dripleaf:
         tilt-delay:
-          PARTIAL: 10
           UNSTABLE: 10
+          PARTIAL: 10
           FULL: 100
       cactus:
         breaks-from-solid-neighbors: true
@@ -1596,10 +1599,9 @@ world-settings:
         movement-speed: 0.23000000417232513
     hunger:
       starvation-damage: 1.0
-    settings:
-      entity:
-        shared-random: true
     gameplay-mechanics:
+      entity-lifespan: 0
+      entity-left-handed-chance: 0.05000000074505806
       armorstand:
         step-height: 0.0
         set-name-visible-when-placing-with-custom-name: false
@@ -1754,8 +1756,6 @@ world-settings:
       halloween:
         force: false
         head-chance: 0.25
-      entity-lifespan: 0
-      entity-left-handed-chance: 0.05000000074505806
       minecart:
         max-speed: 0.4
         place-anywhere: false

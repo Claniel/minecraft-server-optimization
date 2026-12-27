@@ -30,25 +30,25 @@ The PaperMC docs say the alternatives "can greatly reduce the lag caused by reds
 ### Measured: redstone
 
 <!-- results:redstone -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Redstone implementation on large dust grids, 26.3](../../results/latest/charts/redstone-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| VANILLA (default) | 18.7 ± 0.39 | 23.8 ± 0.52 | 18.8 ± 0.41 | baseline |
-| EIGENCRAFT | 5.45 ± 0.25 (-71%) | 7.10 ± 0.18 (-70%) | 5.53 ± 0.26 (-71%) | lower, p = 0.008 |
-| ALTERNATE_CURRENT | 3.61 ± 0.15 (-81%) | 4.35 ± 0.12 (-82%) | 3.69 ± 0.16 (-80%) | lower, p = 0.008 |
+| VANILLA (default) | 14.5 ± 0.19 | 18.4 ± 0.20 | 14.6 ± 0.19 | baseline |
+| EIGENCRAFT | 4.50 ± 0.32 (-69%) | 5.92 ± 0.32 (-68%) | 4.58 ± 0.32 (-69%) | lower, p = 0.008 |
+| ALTERNATE_CURRENT | 3.23 ± 0.37 (-78%) | 4.03 ± 0.23 (-78%) | 3.32 ± 0.38 (-77%) | lower, p = 0.008 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Redstone implementation on large dust grids, 1.21.11](../../results/latest/charts/redstone-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| VANILLA (default) | 22.0 ± 0.22 | 27.9 ± 0.38 | 22.1 ± 0.22 | baseline |
-| EIGENCRAFT | 6.54 ± 0.19 (-70%) | 8.38 ± 0.14 (-70%) | 6.61 ± 0.19 (-70%) | lower, p = 0.008 |
-| ALTERNATE_CURRENT | 3.92 ± 0.23 (-82%) | 4.80 ± 0.24 (-83%) | 3.98 ± 0.24 (-82%) | lower, p = 0.008 |
+| VANILLA (default) | 14.2 ± 0.70 | 18.3 ± 0.53 | 14.3 ± 0.73 | baseline |
+| EIGENCRAFT | 4.73 ± 0.87 (-67%) | 6.15 ± 0.64 (-66%) | 4.83 ± 0.91 (-66%) | lower, p = 0.008 |
+| ALTERNATE_CURRENT | 2.96 ± 0.61 (-79%) | 3.92 ± 0.35 (-78%) | 3.04 ± 0.64 (-79%) | lower, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](../benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -64,29 +64,29 @@ Hoppers are cheap one by one, but busy farms and storage systems have thousands 
 ### Measured: hoppers
 
 <!-- results:hoppers -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Hopper loops, with and without a plugin listening to hopper moves, 26.3](../../results/latest/charts/hoppers-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| defaults, no plugin listening | 5.97 ± 0.16 | 7.01 ± 0.14 | 6.10 ± 0.16 | baseline |
-| a plugin listens to InventoryMoveItemEvent | 5.98 ± 0.04 | 7.06 ± 0.12 | 6.10 ± 0.04 | no measurable change, p = 1.000 |
-| listener present, hopper.disable-move-event true | 6.00 ± 0.14 | 7.02 ± 0.19 | 6.13 ± 0.15 | no measurable change, p = 0.786 |
-| hopper.ignore-occluding-blocks true | 6.02 ± 0.15 | 7.02 ± 0.15 | 6.14 ± 0.16 | no measurable change, p = 0.682 |
-| ticks-per hopper-check 8 | 6.02 ± 0.10 | 6.97 ± 0.12 | 6.14 ± 0.10 | no measurable change, p = 0.619 |
+| defaults, no plugin listening | 5.31 ± 0.45 | 6.85 ± 0.60 | 5.39 ± 0.46 | baseline |
+| a plugin listens to InventoryMoveItemEvent | 5.59 ± 0.69 | 7.17 ± 0.96 | 5.65 ± 0.71 | no measurable change, p = 0.595 |
+| listener present, hopper.disable-move-event true | 5.53 ± 0.32 | 7.16 ± 0.54 | 5.61 ± 0.32 | no measurable change, p = 0.405 |
+| hopper.ignore-occluding-blocks true | 5.35 ± 0.43 | 6.87 ± 0.57 | 5.42 ± 0.43 | no measurable change, p = 0.881 |
+| ticks-per hopper-check 8 | 5.49 ± 0.37 | 7.15 ± 0.75 | 5.56 ± 0.38 | no measurable change, p = 0.508 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Hopper loops, with and without a plugin listening to hopper moves, 1.21.11](../../results/latest/charts/hoppers-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| defaults, no plugin listening | 3.22 ± 0.58 | 4.84 ± 1.12 | 3.31 ± 0.59 | baseline |
-| a plugin listens to InventoryMoveItemEvent | 3.54 ± 0.88 | 5.13 ± 0.95 | 3.62 ± 0.91 | no measurable change, p = 0.500 |
-| listener present, hopper.disable-move-event true | 2.98 ± 0.79 | 4.14 ± 1.18 | 3.06 ± 0.80 | no measurable change, p = 0.611 |
-| hopper.ignore-occluding-blocks true | 3.87 ± 0.70 | 5.97 ± 0.57 | 3.96 ± 0.72 | no measurable change, p = 0.159 |
-| ticks-per hopper-check 8 | 3.48 ± 0.49 | 4.96 ± 0.94 | 3.56 ± 0.52 | no measurable change, p = 0.452 |
+| defaults, no plugin listening | 5.09 ± 0.92 | 6.43 ± 0.72 | 5.16 ± 0.94 | baseline |
+| a plugin listens to InventoryMoveItemEvent | 5.65 ± 0.53 | 6.90 ± 0.55 | 5.74 ± 0.53 | no measurable change, p = 0.294 |
+| listener present, hopper.disable-move-event true | 5.46 ± 0.67 | 6.72 ± 0.49 | 5.54 ± 0.68 | no measurable change, p = 0.516 |
+| hopper.ignore-occluding-blocks true | 5.49 ± 0.37 | 6.68 ± 0.33 | 5.57 ± 0.37 | no measurable change, p = 0.444 |
+| ticks-per hopper-check 8 | 5.34 ± 0.61 | 6.71 ± 0.47 | 5.41 ± 0.64 | no measurable change, p = 0.675 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](../benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -98,23 +98,23 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 ### Measured: explosions
 
 <!-- results:explosions -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![TNT clusters on real terrain, 26.3](../../results/latest/charts/explosions-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Slowest tick (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| optimize-explosions false (default) | 2.79 ± 0.47 | 3.96 ± 0.61 | 21.1 ± 1.58 | 2.86 ± 0.49 | baseline |
-| optimize-explosions true | 2.81 ± 0.77 | 3.95 ± 0.90 | 19.4 ± 1.73 | 2.88 ± 0.78 | no measurable change, p = 0.984 |
+| optimize-explosions false (default) | 3.77 ± 0.30 | 5.12 ± 0.25 | 22.5 ± 0.89 | 3.86 ± 0.31 | baseline |
+| optimize-explosions true | 3.56 ± 0.26 | 4.85 ± 0.22 | 22.3 ± 10.0 | 3.63 ± 0.27 | no measurable change, p = 0.286 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![TNT clusters on real terrain, 1.21.11](../../results/latest/charts/explosions-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Slowest tick (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| optimize-explosions false (default) | 2.82 ± 0.78 | 3.88 ± 0.83 | 6.82 ± 1.79 | 2.91 ± 0.81 | baseline |
-| optimize-explosions true | 2.56 ± 0.71 | 3.64 ± 0.83 | 7.11 ± 1.14 | 2.64 ± 0.73 | no measurable change, p = 0.579 |
+| optimize-explosions false (default) | 2.43 ± 0.67 | 3.91 ± 0.39 | 6.74 ± 1.74 | 2.50 ± 0.69 | baseline |
+| optimize-explosions true | 2.78 ± 0.80 | 4.02 ± 0.55 | 18.7 ± 15.9 (+178%) | 2.85 ± 0.82 | no measurable change, p = 0.492 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](../benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -138,7 +138,7 @@ See the [entity activation](../benchmarks.md#entity-activation) and [mob spawnin
 |---|---|---|---|---|
 | [`collisions.max-entity-collisions`](#max-entity-collisions) | `8` | 2 to 4 on farm heavy servers | [no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#entity-activation) | low |
 | [`entities.spawning.despawn-ranges.monster`](#despawn-ranges-monster) | `hard: default, soft: default` | soft 28, hard 96 | [no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#mob-spawning) | low |
-| [`misc.redstone-implementation`](#redstone-implementation) | `VANILLA` | ALTERNATE_CURRENT, after testing your contraptions | [-71% MSPT on 26.3; -70% MSPT on 1.21.11; -81% MSPT on 26.3; -82% MSPT on 1.21.11](../benchmarks.md#redstone) | medium |
+| [`misc.redstone-implementation`](#redstone-implementation) | `VANILLA` | ALTERNATE_CURRENT, after testing your contraptions | [-69% MSPT on 26.3; -67% MSPT on 1.21.11; -78% MSPT on 26.3; -79% MSPT on 1.21.11](../benchmarks.md#redstone) | medium |
 | [`environment.optimize-explosions`](#optimize-explosions) | `false` | true | [no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#explosions) | none |
 | [`hopper.disable-move-event`](#hopper-disable-move-event) | `false` | true only if no plugin needs InventoryMoveItemEvent | [no measurable change on 26.3; no measurable change on 1.21.11; no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#hoppers) | none |
 | [`hopper.ignore-occluding-blocks`](#hopper-ignore-occluding-blocks) | `false` | see the measured effect | [no measurable change on 26.3; no measurable change on 1.21.11](../benchmarks.md#hoppers) | low |
@@ -157,8 +157,8 @@ How many other entities one entity may collide with per tick. Matters in crowded
 - **Default:** `8` (26.3, 1.21.11), read from fresh servers
 - **Try:** 2 to 4 on farm heavy servers
 - **Changes gameplay:** low
-- **Measured:** Paper 26.3: max-entity-collisions 2 (Paper) made no measurable difference to MSPT mean (9.67 vs 9.16 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#entity-activation)
-- **Measured:** Paper 1.21.11: max-entity-collisions 2 (Paper) made no measurable difference to MSPT mean (11.4 vs 11.8 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#entity-activation)
+- **Measured:** Paper 26.3: max-entity-collisions 2 (Paper) made no measurable difference to MSPT mean (10.6 vs 10.6 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#entity-activation)
+- **Measured:** Paper 1.21.11: max-entity-collisions 2 (Paper) made no measurable difference to MSPT mean (10.0 vs 10.2 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#entity-activation)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/)
 
 ### `entities.spawning.despawn-ranges.monster` {#despawn-ranges-monster}
@@ -168,8 +168,8 @@ Monsters farther than the hard range from every player despawn at once; between 
 - **Default:** `hard: default, soft: default` (26.3, 1.21.11), read from fresh servers
 - **Try:** soft 28, hard 96
 - **Changes gameplay:** low
-- **Measured:** Paper 26.3: monster despawn soft 28, hard 96 (Paper) made no measurable difference to MSPT mean (15.5 vs 16.1 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
-- **Measured:** Paper 1.21.11: monster despawn soft 28, hard 96 (Paper) made no measurable difference to MSPT mean (10.8 vs 9.64 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 26.3: monster despawn soft 28, hard 96 (Paper) made no measurable difference to MSPT mean (13.7 vs 12.5 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#mob-spawning)
+- **Measured:** Paper 1.21.11: monster despawn soft 28, hard 96 (Paper) made no measurable difference to MSPT mean (8.61 vs 8.97 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#mob-spawning)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/), [Minecraft Wiki](https://minecraft.wiki/w/Mob_spawning)
 
 ### `misc.redstone-implementation` {#redstone-implementation}
@@ -179,10 +179,10 @@ Algorithm for redstone dust power updates. The alternatives are much cheaper on 
 - **Default:** `VANILLA` (26.3, 1.21.11), read from fresh servers
 - **Try:** ALTERNATE_CURRENT, after testing your contraptions
 - **Changes gameplay:** medium
-- **Measured:** Paper 26.3: EIGENCRAFT gave 71% lower MSPT mean (5.45 vs 18.7 ms, 5 runs each, p = 0.008, measured 2026-12-21). [See the runs](../benchmarks.md#redstone)
-- **Measured:** Paper 1.21.11: EIGENCRAFT gave 70% lower MSPT mean (6.54 vs 22.0 ms, 5 runs each, p = 0.008, measured 2026-12-21). [See the runs](../benchmarks.md#redstone)
-- **Measured:** Paper 26.3: ALTERNATE_CURRENT gave 81% lower MSPT mean (3.61 vs 18.7 ms, 5 runs each, p = 0.008, measured 2026-12-21). [See the runs](../benchmarks.md#redstone)
-- **Measured:** Paper 1.21.11: ALTERNATE_CURRENT gave 82% lower MSPT mean (3.92 vs 22.0 ms, 5 runs each, p = 0.008, measured 2026-12-21). [See the runs](../benchmarks.md#redstone)
+- **Measured:** Paper 26.3: EIGENCRAFT gave 69% lower MSPT mean (4.50 vs 14.5 ms, 5 runs each, p = 0.008, measured 2026-12-27). [See the runs](../benchmarks.md#redstone)
+- **Measured:** Paper 1.21.11: EIGENCRAFT gave 67% lower MSPT mean (4.73 vs 14.2 ms, 5 runs each, p = 0.008, measured 2026-12-27). [See the runs](../benchmarks.md#redstone)
+- **Measured:** Paper 26.3: ALTERNATE_CURRENT gave 78% lower MSPT mean (3.23 vs 14.5 ms, 5 runs each, p = 0.008, measured 2026-12-27). [See the runs](../benchmarks.md#redstone)
+- **Measured:** Paper 1.21.11: ALTERNATE_CURRENT gave 79% lower MSPT mean (2.96 vs 14.2 ms, 5 runs each, p = 0.008, measured 2026-12-27). [See the runs](../benchmarks.md#redstone)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/)
 
 ### `environment.optimize-explosions` {#optimize-explosions}
@@ -192,8 +192,8 @@ Caches entity lookups during an explosion instead of recalculating them througho
 - **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true
 - **Changes gameplay:** none
-- **Measured:** Paper 26.3: optimize-explosions true made no measurable difference to MSPT mean (2.81 vs 2.79 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#explosions)
-- **Measured:** Paper 1.21.11: optimize-explosions true made no measurable difference to MSPT mean (2.56 vs 2.82 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#explosions)
+- **Measured:** Paper 26.3: optimize-explosions true made no measurable difference to MSPT mean (3.56 vs 3.77 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#explosions)
+- **Measured:** Paper 1.21.11: optimize-explosions true made no measurable difference to MSPT mean (2.78 vs 2.43 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#explosions)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/)
 
 ### `hopper.disable-move-event` {#hopper-disable-move-event}
@@ -203,10 +203,10 @@ Stops firing InventoryMoveItemEvent for hoppers. The PaperMC docs say it dramati
 - **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** true only if no plugin needs InventoryMoveItemEvent
 - **Changes gameplay:** none
-- **Measured:** Paper 26.3: a plugin listens to InventoryMoveItemEvent made no measurable difference to MSPT mean (5.98 vs 5.97 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
-- **Measured:** Paper 1.21.11: a plugin listens to InventoryMoveItemEvent made no measurable difference to MSPT mean (3.54 vs 3.22 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
-- **Measured:** Paper 26.3: listener present, hopper.disable-move-event true made no measurable difference to MSPT mean (6.00 vs 5.97 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
-- **Measured:** Paper 1.21.11: listener present, hopper.disable-move-event true made no measurable difference to MSPT mean (2.98 vs 3.22 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 26.3: a plugin listens to InventoryMoveItemEvent made no measurable difference to MSPT mean (5.59 vs 5.31 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 1.21.11: a plugin listens to InventoryMoveItemEvent made no measurable difference to MSPT mean (5.65 vs 5.09 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 26.3: listener present, hopper.disable-move-event true made no measurable difference to MSPT mean (5.53 vs 5.31 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 1.21.11: listener present, hopper.disable-move-event true made no measurable difference to MSPT mean (5.46 vs 5.09 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/)
 
 ### `hopper.ignore-occluding-blocks` {#hopper-ignore-occluding-blocks}
@@ -216,8 +216,8 @@ Hoppers ignore containers inside solid blocks, such as a hopper minecart inside 
 - **Default:** `false` (26.3, 1.21.11), read from fresh servers
 - **Try:** see the measured effect
 - **Changes gameplay:** low
-- **Measured:** Paper 26.3: hopper.ignore-occluding-blocks true made no measurable difference to MSPT mean (6.02 vs 5.97 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
-- **Measured:** Paper 1.21.11: hopper.ignore-occluding-blocks true made no measurable difference to MSPT mean (3.87 vs 3.22 ms, 5 runs each, measured 2026-12-21). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 26.3: hopper.ignore-occluding-blocks true made no measurable difference to MSPT mean (5.35 vs 5.31 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
+- **Measured:** Paper 1.21.11: hopper.ignore-occluding-blocks true made no measurable difference to MSPT mean (5.49 vs 5.09 ms, 5 runs each, measured 2026-12-27). [See the runs](../benchmarks.md#hoppers)
 - **Sources:** [PaperMC docs](https://docs.papermc.io/paper/reference/world-configuration/)
 
 ### `chunks.entity-per-chunk-save-limit` {#entity-per-chunk-save-limit}

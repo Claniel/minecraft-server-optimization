@@ -4,48 +4,48 @@
 <rect class="s" x="0" y="0" width="760" height="230" rx="8"/>
 <line class="g" x1="270.0" y1="10" x2="270.0" y2="166" stroke-width="1"/>
 <text class="i2" x="270.0" y="184" font-size="12" text-anchor="middle">0.00</text>
-<line class="g" x1="349.5" y1="10" x2="349.5" y2="166" stroke-width="1"/>
-<text class="i2" x="349.5" y="184" font-size="12" text-anchor="middle">5.00</text>
-<line class="g" x1="428.9" y1="10" x2="428.9" y2="166" stroke-width="1"/>
-<text class="i2" x="428.9" y="184" font-size="12" text-anchor="middle">10.0</text>
-<line class="g" x1="508.4" y1="10" x2="508.4" y2="166" stroke-width="1"/>
-<text class="i2" x="508.4" y="184" font-size="12" text-anchor="middle">15.0</text>
-<line class="g" x1="587.9" y1="10" x2="587.9" y2="166" stroke-width="1"/>
-<text class="i2" x="587.9" y="184" font-size="12" text-anchor="middle">20.0</text>
+<line class="g" x1="354.4" y1="10" x2="354.4" y2="166" stroke-width="1"/>
+<text class="i2" x="354.4" y="184" font-size="12" text-anchor="middle">4.00</text>
+<line class="g" x1="438.8" y1="10" x2="438.8" y2="166" stroke-width="1"/>
+<text class="i2" x="438.8" y="184" font-size="12" text-anchor="middle">8.00</text>
+<line class="g" x1="523.2" y1="10" x2="523.2" y2="166" stroke-width="1"/>
+<text class="i2" x="523.2" y="184" font-size="12" text-anchor="middle">12.0</text>
+<line class="g" x1="607.5" y1="10" x2="607.5" y2="166" stroke-width="1"/>
+<text class="i2" x="607.5" y="184" font-size="12" text-anchor="middle">16.0</text>
 <line class="ax" x1="270" y1="166" x2="610" y2="166" stroke-width="1"/>
 <text class="i2" x="440" y="204" font-size="12" text-anchor="middle">MSPT mean, ms (each dot is one run, the line is the mean)</text>
 <text class="i" x="258" y="37.0" font-size="13" text-anchor="end">defaults (monsters 70, animals 10)</text>
-<circle class="base ring" cx="485.7" cy="28.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 1: 13.6 ms</title></circle>
-<circle class="base ring" cx="518.1" cy="33.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 2: 15.6 ms</title></circle>
-<circle class="base ring" cx="569.3" cy="38.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 3: 18.8 ms</title></circle>
-<circle class="base ring" cx="517.3" cy="28.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 4: 15.6 ms</title></circle>
-<circle class="base ring" cx="536.9" cy="33.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 5: 16.8 ms</title></circle>
-<line class="m" x1="525.4" y1="22.0" x2="525.4" y2="44.0"/>
-<text class="i2" x="622" y="37.0" font-size="12.5">16.1 ms</text>
+<circle class="base ring" cx="496.8" cy="28.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 1: 10.8 ms</title></circle>
+<circle class="base ring" cx="561.8" cy="33.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 2: 13.8 ms</title></circle>
+<circle class="base ring" cx="532.6" cy="38.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 3: 12.4 ms</title></circle>
+<circle class="base ring" cx="552.1" cy="28.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 4: 13.4 ms</title></circle>
+<circle class="base ring" cx="529.7" cy="33.0" r="4.5" paint-order="stroke"><title>defaults (monsters 70, animals 10), run 5: 12.3 ms</title></circle>
+<line class="m" x1="534.6" y1="22.0" x2="534.6" y2="44.0"/>
+<text class="i2" x="622" y="37.0" font-size="12.5">12.5 ms</text>
 <text class="i" x="258" y="75.0" font-size="13" text-anchor="end">spawn-limits monsters 50, animals 8, w...</text>
-<circle class="low ring" cx="451.3" cy="66.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 1: 11.4 ms</title></circle>
-<circle class="low ring" cx="444.0" cy="71.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 2: 10.9 ms</title></circle>
-<circle class="low ring" cx="495.2" cy="76.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 3: 14.2 ms</title></circle>
-<circle class="low ring" cx="477.7" cy="66.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 4: 13.1 ms</title></circle>
-<circle class="low ring" cx="445.6" cy="71.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 5: 11.1 ms</title></circle>
-<line class="m" x1="462.8" y1="60.0" x2="462.8" y2="82.0"/>
-<text class="i2" x="622" y="75.0" font-size="12.5">12.1 ms  -24% lower</text>
+<circle class="noise ring" cx="440.7" cy="66.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 1: 8.09 ms</title></circle>
+<circle class="noise ring" cx="492.1" cy="71.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 2: 10.5 ms</title></circle>
+<circle class="noise ring" cx="509.7" cy="76.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 3: 11.4 ms</title></circle>
+<circle class="noise ring" cx="492.8" cy="66.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 4: 10.6 ms</title></circle>
+<circle class="noise ring" cx="503.3" cy="71.0" r="4.5" paint-order="stroke"><title>spawn-limits monsters 50, animals 8, water 3, ambient 1, run 5: 11.1 ms</title></circle>
+<line class="m" x1="487.7" y1="60.0" x2="487.7" y2="82.0"/>
+<text class="i2" x="622" y="75.0" font-size="12.5">10.3 ms  no change</text>
 <text class="i" x="258" y="113.0" font-size="13" text-anchor="end">ticks-per monster-spawns 10</text>
-<circle class="noise ring" cx="500.1" cy="104.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 1: 14.5 ms</title></circle>
-<circle class="noise ring" cx="487.0" cy="109.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 2: 13.7 ms</title></circle>
-<circle class="noise ring" cx="503.0" cy="114.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 3: 14.7 ms</title></circle>
-<circle class="noise ring" cx="523.0" cy="104.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 4: 15.9 ms</title></circle>
-<circle class="noise ring" cx="544.3" cy="109.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 5: 17.3 ms</title></circle>
-<line class="m" x1="511.5" y1="98.0" x2="511.5" y2="120.0"/>
-<text class="i2" x="622" y="113.0" font-size="12.5">15.2 ms  no change</text>
+<circle class="noise ring" cx="541.3" cy="104.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 1: 12.9 ms</title></circle>
+<circle class="noise ring" cx="541.7" cy="109.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 2: 12.9 ms</title></circle>
+<circle class="noise ring" cx="532.4" cy="114.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 3: 12.4 ms</title></circle>
+<circle class="noise ring" cx="545.9" cy="104.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 4: 13.1 ms</title></circle>
+<circle class="noise ring" cx="528.4" cy="109.0" r="4.5" paint-order="stroke"><title>ticks-per monster-spawns 10, run 5: 12.2 ms</title></circle>
+<line class="m" x1="538.0" y1="98.0" x2="538.0" y2="120.0"/>
+<text class="i2" x="622" y="113.0" font-size="12.5">12.7 ms  no change</text>
 <text class="i" x="258" y="151.0" font-size="13" text-anchor="end">monster despawn soft 28, hard 96 (Paper)</text>
-<circle class="noise ring" cx="495.4" cy="142.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 1: 14.2 ms</title></circle>
-<circle class="noise ring" cx="492.0" cy="147.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 2: 14.0 ms</title></circle>
-<circle class="noise ring" cx="484.6" cy="152.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 3: 13.5 ms</title></circle>
-<circle class="noise ring" cx="573.6" cy="142.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 4: 19.1 ms</title></circle>
-<circle class="noise ring" cx="532.9" cy="147.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 5: 16.5 ms</title></circle>
-<line class="m" x1="515.7" y1="136.0" x2="515.7" y2="158.0"/>
-<text class="i2" x="622" y="151.0" font-size="12.5">15.5 ms  no change</text>
+<circle class="noise ring" cx="563.7" cy="142.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 1: 13.9 ms</title></circle>
+<circle class="noise ring" cx="573.6" cy="147.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 2: 14.4 ms</title></circle>
+<circle class="noise ring" cx="539.0" cy="152.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 3: 12.8 ms</title></circle>
+<circle class="noise ring" cx="556.3" cy="142.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 4: 13.6 ms</title></circle>
+<circle class="noise ring" cx="559.6" cy="147.0" r="4.5" paint-order="stroke"><title>monster despawn soft 28, hard 96 (Paper), run 5: 13.7 ms</title></circle>
+<line class="m" x1="558.4" y1="136.0" x2="558.4" y2="158.0"/>
+<text class="i2" x="622" y="151.0" font-size="12.5">13.7 ms  no change</text>
 <circle class="base" cx="275" cy="212" r="4.5"/>
 <text class="i2" x="285" y="216" font-size="12">baseline</text>
 <circle class="low" cx="349.8" cy="212" r="4.5"/>

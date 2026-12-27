@@ -28,14 +28,14 @@ Minecraft itself sets the minimum Java version ([Mojang version manifest](https:
 Use the newest long term support release your version allows, from any OpenJDK build such as Eclipse Temurin. Newer Java versions keep improving the garbage collectors and the JIT compiler. Our [Java version benchmark](benchmarks.md#java-version) runs Paper 1.21.11 on Java 21 and Java 25 to see whether the upgrade shows up in tick times.
 
 <!-- results:java-version -->
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Java 21 vs Java 25 on Paper 1.21.11, 1.21.11](../results/latest/charts/java-version-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | MSPT p99 (ms) | GC pauses, total (ms) | Result |
 |---|---|---|---|---|---|
-| Java 21 | 21.9 ± 1.33 | 30.5 ± 1.81 | 40.1 ± 4.65 | 214 ± 9.79 | baseline |
-| Java 25 | 21.3 ± 1.40 | 29.2 ± 1.08 | 36.4 ± 1.46 | 221 ± 17.4 | no measurable change, p = 0.460 |
+| Java 21 | 20.6 ± 1.57 | 28.4 ± 1.64 | 38.6 ± 1.63 | 186 ± 16.2 | baseline |
+| Java 25 | 20.8 ± 2.06 | 29.1 ± 2.17 | 38.4 ± 3.33 | 183 ± 9.66 | no measurable change, p = 0.905 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -84,26 +84,26 @@ On Java 21 add `-XX:+ZGenerational`, otherwise you get the old mode. ZGC makes t
 The same mixed load with a 4 GB heap on Paper. The table shows tick times, garbage collection pauses and the memory the process used on top of the heap.
 
 <!-- results:jvm-flags -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![JVM flags with a 4 GB heap under mixed load, 26.3](../results/latest/charts/jvm-flags-26-3.svg)
 
 | Setting | MSPT mean (ms) | Slowest tick (ms) | Longest GC pause (ms) | Memory above the heap (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|---|
-| Aikar's flags (what the PaperMC API recommends) | 23.0 ± 0.38 | 79.8 ± 13.2 | 53.4 ± 15.9 | 652 ± 48.5 | 0.75 ± 0.02 | baseline |
-| Java defaults (G1, only -Xms and -Xmx) | 23.2 ± 0.39 | 115 ± 6.10 (+44%) | 83.0 ± 4.74 | 635 ± 13.5 | 0.76 ± 0.02 | no measurable change, p = 0.492 |
-| Generational ZGC (-XX:+UseZGC) | 25.2 ± 1.11 (+10%) | 67.8 ± 6.94 | 0.00 ± 0.00 (-100%) | 720 ± 17.1 | 0.79 ± 0.03 (+6%) | higher, p = 0.008 |
-| Java defaults plus compact object headers | 22.9 ± 0.58 | 107 ± 7.37 (+35%) | 79.6 ± 11.7 | 639 ± 20.0 | 0.74 ± 0.01 | no measurable change, p = 0.794 |
+| Aikar's flags (what the PaperMC API recommends) | 21.8 ± 1.55 | 68.2 ± 10.4 | 44.6 ± 6.19 | 641 ± 33.8 | 0.71 ± 0.03 | baseline |
+| Java defaults (G1, only -Xms and -Xmx) | 23.7 ± 1.50 | 117 ± 13.9 (+72%) | 80.8 ± 8.04 (+81%) | 642 ± 17.6 | 0.75 ± 0.04 | no measurable change, p = 0.095 |
+| Generational ZGC (-XX:+UseZGC) | 23.8 ± 2.04 | 63.0 ± 3.87 | 0.00 ± 0.00 (-100%) | 695 ± 17.8 | 0.76 ± 0.05 | no measurable change, p = 0.151 |
+| Java defaults plus compact object headers | 22.2 ± 1.35 | 124 ± 24.0 (+82%) | 81.4 ± 14.4 (+82%) | 646 ± 4.72 | 0.74 ± 0.05 | no measurable change, p = 0.714 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![JVM flags with a 4 GB heap under mixed load, 1.21.11](../results/latest/charts/jvm-flags-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | Slowest tick (ms) | Longest GC pause (ms) | Memory above the heap (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|---|
-| Aikar's flags (what the PaperMC API recommends) | 24.4 ± 1.26 | 82.1 ± 9.14 | 55.0 ± 12.2 | 647 ± 30.8 | 0.89 ± 0.02 | baseline |
-| Java defaults (G1, only -Xms and -Xmx) | 24.5 ± 1.56 | 99.5 ± 5.07 | 64.2 ± 6.18 | 640 ± 11.6 | 0.89 ± 0.05 | no measurable change, p = 0.905 |
-| Generational ZGC (-XX:+UseZGC) | 25.8 ± 1.33 | 81.0 ± 12.2 | 0.20 ± 0.45 (-100%) | 705 ± 21.5 | 0.88 ± 0.04 | no measurable change, p = 0.175 |
+| Aikar's flags (what the PaperMC API recommends) | 23.1 ± 0.83 | 85.6 ± 10.9 | 55.6 ± 14.7 | 654 ± 22.5 | 0.85 ± 0.02 | baseline |
+| Java defaults (G1, only -Xms and -Xmx) | 23.5 ± 0.25 | 94.7 ± 5.37 | 60.8 ± 8.14 | 637 ± 6.54 | 0.87 ± 0.04 | no measurable change, p = 0.341 |
+| Generational ZGC (-XX:+UseZGC) | 24.8 ± 0.58 (+7%) | 73.9 ± 10.9 | 0.00 ± 0.00 (-100%) | 705 ± 22.7 (+8%) | 0.86 ± 0.02 | higher, p = 0.016 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->

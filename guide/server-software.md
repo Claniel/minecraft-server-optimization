@@ -91,27 +91,27 @@ The same mixed load (four players exploring, four on the ground at night) on eac
 Spigot on 26.x could not be compared yet. Our bots speak the 26.1 protocol and join 26.x servers through ViaVersion and ViaBackwards. On Spigot 26.3 the players stayed connected, but the server loaded only about a fifth of the chunks it loaded for them on Paper, so that row measures a different, much smaller load and the table marks it as not comparable.
 
 <!-- results:server-software -->
-**Each server 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Each server 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Paper, Purpur, Leaf and Spigot under the same load, 26.3](../results/latest/charts/server-software-26-3.svg)
 
 | Setting | Main thread CPU per tick (ms) | MSPT mean (ms) | CPU cores busy | TPS | Result |
 |---|---|---|---|---|---|
-| Paper | 29.2 ± 0.53 | 29.2 ± 0.51 | 1.00 ± 0.02 | 20.0 ± 0.00 | baseline |
-| Purpur | 30.9 ± 0.69 (+6%) | 30.9 ± 0.68 (+6%) | 1.07 ± 0.04 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
-| Leaf | 25.7 ± 0.45 (-12%) | 25.6 ± 0.46 (-12%) | 0.96 ± 0.02 | 20.0 ± 0.01 | lower, p = 0.008 |
-| Spigot | 11.1 ± 0.28 | n/a | 0.78 ± 0.02 | 20.0 ± 0.00 | not comparable: loaded chunks 681 against 3,615 for the baseline, so the players did not get the same test |
+| Paper | 15.1 ± 0.19 | 15.0 ± 0.22 | 0.57 ± 0.01 | 20.0 ± 0.00 | baseline |
+| Purpur | 16.0 ± 0.27 (+6%) | 15.9 ± 0.26 (+6%) | 0.61 ± 0.01 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
+| Leaf | 13.2 ± 0.12 (-12%) | 13.1 ± 0.13 (-12%) | 0.55 ± 0.01 (-4%) | 20.0 ± 0.00 | lower, p = 0.008 |
+| Spigot | 7.52 ± 0.09 | n/a | 0.59 ± 0.01 | 20.0 ± 0.00 | not comparable: loaded chunks 682 against 3,776 for the baseline, so the players did not get the same test |
 
-**Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Paper, Purpur, Leaf and Spigot under the same load, 1.21.11](../results/latest/charts/server-software-1-21-11.svg)
 
 | Setting | Main thread CPU per tick (ms) | MSPT mean (ms) | CPU cores busy | TPS | Result |
 |---|---|---|---|---|---|
-| Paper | 23.9 ± 0.45 | 23.8 ± 0.41 | 0.88 ± 0.01 | 20.0 ± 0.00 | baseline |
-| Purpur | 24.4 ± 0.34 | 24.4 ± 0.35 | 0.89 ± 0.03 | 20.0 ± 0.00 | no measurable change, p = 0.048 |
-| Leaf | 20.9 ± 0.69 (-12%) | 20.8 ± 0.67 (-12%) | 0.79 ± 0.02 (-10%) | 20.0 ± 0.00 | lower, p = 0.008 |
-| Spigot | 29.2 ± 1.05 (+22%) | n/a | 1.34 ± 0.03 (+53%) | 20.0 ± 0.00 | higher, p = 0.008 |
+| Paper | 24.0 ± 1.38 | 23.9 ± 1.34 | 0.86 ± 0.08 | 20.0 ± 0.00 | baseline |
+| Purpur | 24.8 ± 1.58 | 24.7 ± 1.55 | 0.90 ± 0.05 | 20.0 ± 0.00 | no measurable change, p = 0.373 |
+| Leaf | 20.6 ± 1.00 (-14%) | 20.5 ± 0.96 (-14%) | 0.78 ± 0.03 | 20.0 ± 0.01 | lower, p = 0.008 |
+| Spigot | 29.8 ± 1.23 (+24%) | n/a | 1.34 ± 0.04 (+56%) | 20.0 ± 0.00 | higher, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->

@@ -46,15 +46,16 @@ The table below lists the strongest measured effects on the newest Paper version
 <!-- results:headline -->
 | Change (Paper 26.3) | Test | Measured | Change |
 |---|---|---|---|
-| item 4, exp 6 | [Item and experience orb merge radius under a stream of drops](benchmarks.md#merge-radius) | MSPT mean: 30.6 to 4.37 ms | -86% |
-| item 2.5, exp 3 | [Item and experience orb merge radius under a stream of drops](benchmarks.md#merge-radius) | MSPT mean: 30.6 to 4.88 ms | -84% |
-| ALTERNATE_CURRENT | [Redstone implementation on large dust grids](benchmarks.md#redstone) | MSPT mean: 18.7 to 3.61 ms | -81% |
-| EIGENCRAFT | [Redstone implementation on large dust grids](benchmarks.md#redstone) | MSPT mean: 18.7 to 5.45 ms | -71% |
-| world pregenerated with Chunky | [Exploring a fresh world vs a world pregenerated with Chunky](benchmarks.md#pregeneration) | CPU cores busy: 1.80 to 1.16 | -36% |
-| spawn-limits monsters 50, animals 8, water 3, ambient 1 | [Mob caps, spawn rate and despawn ranges with natural spawning](benchmarks.md#mob-spawning) | MSPT mean: 16.1 to 12.1 ms | -24% |
-| Generational ZGC (-XX:+UseZGC) | [JVM flags with a 4 GB heap under mixed load](benchmarks.md#jvm-flags) | MSPT mean: 23.0 to 25.2 ms | +10% |
+| item 4, exp 6 | [Item and experience orb merge radius under a stream of drops](benchmarks.md#merge-radius) | MSPT mean: 32.5 to 4.76 ms | -85% |
+| item 2.5, exp 3 | [Item and experience orb merge radius under a stream of drops](benchmarks.md#merge-radius) | MSPT mean: 32.5 to 5.29 ms | -84% |
+| ALTERNATE_CURRENT | [Redstone implementation on large dust grids](benchmarks.md#redstone) | MSPT mean: 14.5 to 3.23 ms | -78% |
+| EIGENCRAFT | [Redstone implementation on large dust grids](benchmarks.md#redstone) | MSPT mean: 14.5 to 4.50 ms | -69% |
+| world pregenerated with Chunky | [Exploring a fresh world vs a world pregenerated with Chunky](benchmarks.md#pregeneration) | CPU cores busy: 1.68 to 1.10 | -35% |
+| the same, plus tick-inactive-villagers false | [Entity activation range around crowded mob pens](benchmarks.md#entity-activation) | MSPT mean: 10.6 to 8.15 ms | -23% |
+| view-distance 6 | [view-distance while players fly through a pregenerated world](benchmarks.md#view-distance) | MSPT mean: 16.9 to 15.7 ms | -7% |
+| view-distance 16 | [view-distance while players fly through a pregenerated world](benchmarks.md#view-distance) | MSPT mean: 16.9 to 18.0 ms | +7% |
 
-Measured 2026-12-22. Only changes that beat the run to run noise are listed.
+Measured 2026-12-27. Only changes that beat the run to run noise are listed.
 <!-- /results -->
 
 ## Related projects

@@ -10,17 +10,6 @@
 
 verbose: false
 settings:
-  server-mod-name: Purpur
-  use-alternate-keepalive: false
-  disable-give-dropping: false
-  bee-count-payload: false
-  tps-catchup: true
-  fix-projectile-looting-transfer: false
-  clamp-attributes: true
-  limit-armor: true
-  player-deaths-always-show-item: false
-  startup-commands: []
-  generate-end-void-rings: false
   messages:
     cannot-ride-mob: <red>You cannot mount that mob
     afk-broadcast-away: <yellow><italic>%s is now AFK
@@ -43,8 +32,19 @@ settings:
     death-message:
       run-with-scissors: <player> slipped and fell on their shears
       stonecutter: <player> has sawed themself in half
-  register-minecraft-debug-commands: false
   register-minecraft-disabled-commands: false
+  register-minecraft-debug-commands: false
+  server-mod-name: Purpur
+  use-alternate-keepalive: false
+  disable-give-dropping: false
+  bee-count-payload: false
+  tps-catchup: true
+  fix-projectile-looting-transfer: false
+  clamp-attributes: true
+  limit-armor: true
+  player-deaths-always-show-item: false
+  startup-commands: []
+  generate-end-void-rings: false
   broadcasts:
     advancement:
       only-broadcast-to-affected-player: false
@@ -155,6 +155,14 @@ settings:
   username-valid-characters: ^[a-zA-Z0-9_.]*$
   blast-resistance-overrides: {}
   block-fall-multipliers:
+    minecraft:cyan_bed:
+      distance: 0.5
+    minecraft:shelf_mushroom:
+      distance: 0.5
+    minecraft:brown_bed:
+      distance: 0.5
+    minecraft:black_bed:
+      distance: 0.5
     minecraft:light_gray_bed:
       distance: 0.5
     minecraft:gray_bed:
@@ -182,14 +190,6 @@ settings:
     minecraft:green_bed:
       distance: 0.5
     minecraft:yellow_bed:
-      distance: 0.5
-    minecraft:cyan_bed:
-      distance: 0.5
-    minecraft:shelf_mushroom:
-      distance: 0.5
-    minecraft:brown_bed:
-      distance: 0.5
-    minecraft:black_bed:
       distance: 0.5
 config-version: 50
 world-settings:
@@ -219,9 +219,9 @@ world-settings:
         explosion-effect: BLOCK
       big_dripleaf:
         tilt-delay:
-          UNSTABLE: 10
           FULL: 100
           PARTIAL: 10
+          UNSTABLE: 10
       cactus:
         breaks-from-solid-neighbors: true
         affected-by-bonemeal: false

@@ -1,56 +1,5 @@
 [
  {
-  "build": 277,
-  "channel": "STABLE",
-  "client_version": "26.1",
-  "java": "25.0.5.1",
-  "java_minimum": 25,
-  "plugins": [
-   {
-    "file": "ViaVersion-5.13.2.jar",
-    "plugin": "viaversion",
-    "version": "5.13.2"
-   },
-   {
-    "file": "ViaBackwards-5.13.2.jar",
-    "plugin": "viabackwards",
-    "version": "5.13.2"
-   }
-  ],
-  "pregen": {
-   "chunks": 18769,
-   "chunks_per_s": 48.8,
-   "chunky": "1.5.123",
-   "chunky_reported_time": "0:06:24",
-   "mspt_mean_during": 0.62,
-   "process_cpu_cores": 1.22,
-   "radius_blocks": 1088,
-   "seconds": 384.3
-  },
-  "recommended_flags": [
-   "-XX:+UseCompactObjectHeaders",
-   "-XX:+AlwaysPreTouch",
-   "-XX:+DisableExplicitGC",
-   "-XX:+PerfDisableSharedMem",
-   "-XX:+UnlockExperimentalVMOptions",
-   "-XX:+UseG1GC",
-   "-XX:G1HeapRegionSize=8M",
-   "-XX:G1MaxNewSizePercent=40",
-   "-XX:G1MixedGCCountTarget=4",
-   "-XX:G1MixedGCLiveThresholdPercent=90",
-   "-XX:G1NewSizePercent=30",
-   "-XX:G1RSetUpdatingPauseTimePercent=5",
-   "-XX:G1ReservePercent=20",
-   "-XX:InitiatingHeapOccupancyPercent=15",
-   "-XX:MaxTenuringThreshold=1",
-   "-XX:SurvivorRatio=32"
-  ],
-  "software": "paper",
-  "startup_s": 20.652,
-  "support": "SUPPORTED",
-  "version": "26.3"
- },
- {
   "build": 133,
   "channel": "STABLE",
   "client_version": "1.21.11",
@@ -59,13 +8,13 @@
   "plugins": [],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 21.1,
+   "chunks_per_s": 23.6,
    "chunky": "1.4.40",
-   "chunky_reported_time": "0:14:50",
-   "mspt_mean_during": 0.43,
-   "process_cpu_cores": 1.11,
+   "chunky_reported_time": "0:13:15",
+   "mspt_mean_during": 0.5,
+   "process_cpu_cores": 1.14,
    "radius_blocks": 1088,
-   "seconds": 890.6
+   "seconds": 795.8
   },
   "recommended_flags": [
    "-XX:+AlwaysPreTouch",
@@ -88,9 +37,60 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "paper",
-  "startup_s": 32.719,
+  "startup_s": 32.976,
   "support": "UNSUPPORTED",
   "version": "1.21.11"
+ },
+ {
+  "build": 278,
+  "channel": "STABLE",
+  "client_version": "26.1",
+  "java": "25.0.5.1",
+  "java_minimum": 25,
+  "plugins": [
+   {
+    "file": "ViaVersion-5.13.2.jar",
+    "plugin": "viaversion",
+    "version": "5.13.2"
+   },
+   {
+    "file": "ViaBackwards-5.13.2.jar",
+    "plugin": "viabackwards",
+    "version": "5.13.2"
+   }
+  ],
+  "pregen": {
+   "chunks": 18769,
+   "chunks_per_s": 53.4,
+   "chunky": "1.5.123",
+   "chunky_reported_time": "0:05:51",
+   "mspt_mean_during": 0.44,
+   "process_cpu_cores": 1.2,
+   "radius_blocks": 1088,
+   "seconds": 351.8
+  },
+  "recommended_flags": [
+   "-XX:+UseCompactObjectHeaders",
+   "-XX:+AlwaysPreTouch",
+   "-XX:+DisableExplicitGC",
+   "-XX:+PerfDisableSharedMem",
+   "-XX:+UnlockExperimentalVMOptions",
+   "-XX:+UseG1GC",
+   "-XX:G1HeapRegionSize=8M",
+   "-XX:G1MaxNewSizePercent=40",
+   "-XX:G1MixedGCCountTarget=4",
+   "-XX:G1MixedGCLiveThresholdPercent=90",
+   "-XX:G1NewSizePercent=30",
+   "-XX:G1RSetUpdatingPauseTimePercent=5",
+   "-XX:G1ReservePercent=20",
+   "-XX:InitiatingHeapOccupancyPercent=15",
+   "-XX:MaxTenuringThreshold=1",
+   "-XX:SurvivorRatio=32"
+  ],
+  "software": "paper",
+  "startup_s": 18.818,
+  "support": "SUPPORTED",
+  "version": "26.3"
  },
  {
   "build": "BuildTools",
@@ -100,13 +100,13 @@
   "plugins": [],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 31.5,
+   "chunks_per_s": 28.9,
    "chunky": "1.4.40",
-   "chunky_reported_time": "0:09:54",
+   "chunky_reported_time": "0:10:48",
    "mspt_mean_during": null,
-   "process_cpu_cores": 2.06,
+   "process_cpu_cores": 2.08,
    "radius_blocks": 1088,
-   "seconds": 595.1
+   "seconds": 648.4
   },
   "recommended_flags": [
    "-XX:+AlwaysPreTouch",
@@ -129,11 +129,11 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "spigot",
-  "startup_s": 8.056,
+  "startup_s": 7.992,
   "version": "1.21.11"
  },
  {
-  "build": "187",
+  "build": "188",
   "channel": "release",
   "client_version": "1.21.11",
   "java": "21.0.13.1",
@@ -143,11 +143,11 @@
    "chunks": 18769,
    "chunks_per_s": 24.0,
    "chunky": "1.4.40",
-   "chunky_reported_time": "0:13:03",
-   "mspt_mean_during": 0.6,
-   "process_cpu_cores": 1.13,
+   "chunky_reported_time": "0:13:01",
+   "mspt_mean_during": 0.5,
+   "process_cpu_cores": 1.14,
    "radius_blocks": 1088,
-   "seconds": 783.5
+   "seconds": 781.7
   },
   "recommended_flags": [
    "-XX:+AlwaysPreTouch",
@@ -170,7 +170,7 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "leaf",
-  "startup_s": 27.165,
+  "startup_s": 28.316,
   "version": "1.21.11"
  },
  {
@@ -182,13 +182,13 @@
   "plugins": [],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 25.4,
+   "chunks_per_s": 21.0,
    "chunky": "1.4.40",
-   "chunky_reported_time": "0:12:18",
-   "mspt_mean_during": 0.61,
-   "process_cpu_cores": 1.13,
+   "chunky_reported_time": "0:14:52",
+   "mspt_mean_during": 0.43,
+   "process_cpu_cores": 1.11,
    "radius_blocks": 1088,
-   "seconds": 738.2
+   "seconds": 892.6
   },
   "recommended_flags": [
    "-XX:+AlwaysPreTouch",
@@ -211,7 +211,7 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "purpur",
-  "startup_s": 26.988,
+  "startup_s": 30.476,
   "version": "1.21.11"
  },
  {
@@ -233,13 +233,13 @@
   ],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 34.7,
+   "chunks_per_s": 44.8,
    "chunky": "1.5.123",
-   "chunky_reported_time": "0:09:00",
+   "chunky_reported_time": "0:06:58",
    "mspt_mean_during": null,
-   "process_cpu_cores": 1.54,
+   "process_cpu_cores": 1.52,
    "radius_blocks": 1088,
-   "seconds": 541.1
+   "seconds": 419.3
   },
   "recommended_flags": [
    "-XX:+UseCompactObjectHeaders",
@@ -260,11 +260,11 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "spigot",
-  "startup_s": 5.78,
+  "startup_s": 4.218,
   "version": "26.3"
  },
  {
-  "build": "40",
+  "build": "49",
   "channel": "release",
   "client_version": "26.1",
   "java": "25.0.5.1",
@@ -283,13 +283,13 @@
   ],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 47.8,
+   "chunks_per_s": 67.7,
    "chunky": "1.5.123",
-   "chunky_reported_time": "0:06:32",
-   "mspt_mean_during": 0.66,
-   "process_cpu_cores": 1.22,
+   "chunky_reported_time": "0:04:36",
+   "mspt_mean_during": 0.47,
+   "process_cpu_cores": 1.2,
    "radius_blocks": 1088,
-   "seconds": 392.8
+   "seconds": 277.2
   },
   "recommended_flags": [
    "-XX:+UseCompactObjectHeaders",
@@ -310,7 +310,7 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "leaf",
-  "startup_s": 19.71,
+  "startup_s": 13.448,
   "version": "26.3"
  },
  {
@@ -333,13 +333,13 @@
   ],
   "pregen": {
    "chunks": 18769,
-   "chunks_per_s": 48.6,
+   "chunks_per_s": 68.6,
    "chunky": "1.5.123",
-   "chunky_reported_time": "0:06:25",
-   "mspt_mean_during": 0.71,
-   "process_cpu_cores": 1.22,
+   "chunky_reported_time": "0:04:33",
+   "mspt_mean_during": 0.42,
+   "process_cpu_cores": 1.2,
    "radius_blocks": 1088,
-   "seconds": 386.1
+   "seconds": 273.4
   },
   "recommended_flags": [
    "-XX:+UseCompactObjectHeaders",
@@ -360,7 +360,7 @@
    "-XX:SurvivorRatio=32"
   ],
   "software": "purpur",
-  "startup_s": 19.547,
+  "startup_s": 12.629,
   "version": "26.3"
  }
 ]

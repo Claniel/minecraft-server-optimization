@@ -67,29 +67,29 @@ The sections below update themselves after every benchmark run.
 Six players fly outwards in straight lines at about 6 blocks per second through a world that was pregenerated beforehand, so the server keeps loading and sending chunks from disk. The bots ask for a render distance of 32, so the server's view distance is what decides how much they get. Simulation distance is fixed at 5 for every variant so only the view distance changes. Generating new terrain is a separate question, answered by the [pregeneration test](#pregeneration).
 
 <!-- results:view-distance -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 6 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 6 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![view-distance while players fly through a pregenerated world, 26.3](../results/latest/charts/view-distance-26-3.svg)
 
 | Setting | MSPT mean (ms) | Loaded chunks | Heap used (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|
-| view-distance 10 (default) | 17.8 ± 0.99 | 3,288 ± 14.2 | 1,417 ± 19.9 | 0.81 ± 0.04 | baseline |
-| view-distance 6 | 16.9 ± 0.74 | 1,896 ± 10.9 (-42%) | 1,342 ± 12.3 (-5%) | 0.80 ± 0.04 | no measurable change, p = 0.143 |
-| view-distance 8 | 17.9 ± 1.26 | 2,586 ± 6.07 (-21%) | 1,401 ± 22.1 | 0.83 ± 0.04 | no measurable change, p = 0.881 |
-| view-distance 12 | 18.5 ± 0.64 | 3,991 ± 3.21 (+21%) | 1,473 ± 9.18 (+4%) | 0.82 ± 0.02 | no measurable change, p = 0.254 |
-| view-distance 16 | 19.1 ± 0.72 | 5,322 ± 16.1 (+62%) | 1,543 ± 28.9 (+9%) | 0.84 ± 0.03 | no measurable change, p = 0.048 |
+| view-distance 10 (default) | 16.9 ± 0.14 | 3,294 ± 15.7 | 1,409 ± 13.4 | 0.78 ± 0.01 | baseline |
+| view-distance 6 | 15.7 ± 0.26 (-7%) | 1,901 ± 1.64 (-42%) | 1,332 ± 10.5 (-6%) | 0.75 ± 0.02 | lower, p = 0.008 |
+| view-distance 8 | 16.6 ± 0.14 | 2,590 ± 2.19 (-21%) | 1,416 ± 9.48 | 0.79 ± 0.01 | no measurable change, p = 0.048 |
+| view-distance 12 | 17.1 ± 0.32 | 3,985 ± 14.6 (+21%) | 1,464 ± 8.64 (+4%) | 0.78 ± 0.03 | no measurable change, p = 0.175 |
+| view-distance 16 | 18.0 ± 0.20 (+7%) | 5,329 ± 0.00 (+62%) | 1,544 ± 15.1 (+10%) | 0.84 ± 0.02 (+8%) | higher, p = 0.008 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 6 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 6 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![view-distance while players fly through a pregenerated world, 1.21.11](../results/latest/charts/view-distance-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | Loaded chunks | Heap used (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|
-| view-distance 10 (default) | 17.8 ± 0.43 | 3,302 ± 9.81 | 1,335 ± 34.4 | 0.83 ± 0.02 | baseline |
-| view-distance 6 | 17.3 ± 1.00 | 1,897 ± 11.9 (-43%) | 1,227 ± 35.2 (-8%) | 0.85 ± 0.05 | no measurable change, p = 0.262 |
-| view-distance 8 | 17.5 ± 0.54 | 2,590 ± 4.92 (-22%) | 1,291 ± 16.2 | 0.85 ± 0.02 | no measurable change, p = 0.278 |
-| view-distance 12 | 18.4 ± 0.51 | 3,993 ± 1.14 (+21%) | 1,400 ± 15.9 | 0.87 ± 0.02 | no measurable change, p = 0.095 |
-| view-distance 16 | 18.7 ± 0.63 (+5%) | 5,343 ± 19.2 (+62%) | 1,492 ± 33.7 (+12%) | 0.88 ± 0.04 (+6%) | higher, p = 0.032 |
+| view-distance 10 (default) | 17.3 ± 0.56 | 3,293 ± 6.30 | 1,333 ± 27.4 | 0.82 ± 0.02 | baseline |
+| view-distance 6 | 16.6 ± 0.29 | 1,898 ± 9.02 (-42%) | 1,225 ± 23.7 (-8%) | 0.82 ± 0.03 | no measurable change, p = 0.016 |
+| view-distance 8 | 17.2 ± 0.47 | 2,589 ± 8.44 (-21%) | 1,269 ± 14.4 (-5%) | 0.83 ± 0.02 | no measurable change, p = 0.698 |
+| view-distance 12 | 17.6 ± 0.37 | 3,985 ± 17.2 (+21%) | 1,402 ± 21.6 (+5%) | 0.85 ± 0.03 | no measurable change, p = 0.333 |
+| view-distance 16 | 18.7 ± 0.46 (+8%) | 5,338 ± 32.4 (+62%) | 1,498 ± 25.6 (+12%) | 0.90 ± 0.03 (+10%) | higher, p = 0.016 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -101,27 +101,27 @@ Eight players stand on the ground at night with natural mob spawning on. Around 
 The result surprised us: lower simulation distances did not lower tick time here, and the server held more entities around the players at lower settings. We report it as measured. A server whose cost sits in redstone, hoppers or crops spread far around the players may behave differently, so check with [spark](spark.md) before you change it.
 
 <!-- results:simulation-distance -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![simulation-distance with animal pens spread around each player, at night, 26.3](../results/latest/charts/simulation-distance-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| simulation-distance 10 (default) | 17.4 ± 0.73 | 22.1 ± 0.99 | 2,518 ± 7.01 | 17.5 ± 0.74 | baseline |
-| simulation-distance 8 | 17.3 ± 0.72 | 21.5 ± 0.71 | 2,752 ± 11.6 (+9%) | 17.4 ± 0.73 | no measurable change, p = 0.841 |
-| simulation-distance 6 | 17.6 ± 0.28 | 21.6 ± 0.38 | 2,845 ± 15.1 (+13%) | 17.7 ± 0.27 | no measurable change, p = 0.667 |
-| simulation-distance 4 | 17.6 ± 0.29 | 21.3 ± 0.52 | 2,954 ± 6.54 (+17%) | 17.7 ± 0.28 | no measurable change, p = 0.595 |
+| simulation-distance 10 (default) | 15.8 ± 2.08 | 19.9 ± 2.02 | 2,526 ± 5.77 | 15.9 ± 2.10 | baseline |
+| simulation-distance 8 | 16.6 ± 1.70 | 20.5 ± 1.66 | 2,751 ± 9.91 (+9%) | 16.6 ± 1.70 | no measurable change, p = 0.556 |
+| simulation-distance 6 | 16.9 ± 1.04 | 20.5 ± 1.13 | 2,841 ± 17.2 (+12%) | 17.0 ± 1.06 | no measurable change, p = 0.365 |
+| simulation-distance 4 | 16.7 ± 3.00 | 19.7 ± 2.90 | 2,958 ± 27.0 (+17%) | 16.8 ± 3.02 | no measurable change, p = 0.595 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![simulation-distance with animal pens spread around each player, at night, 1.21.11](../results/latest/charts/simulation-distance-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Entities | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| simulation-distance 10 (default) | 18.2 ± 0.36 | 22.9 ± 0.44 | 2,516 ± 8.62 | 18.3 ± 0.36 | baseline |
-| simulation-distance 8 | 18.7 ± 0.46 | 22.7 ± 0.56 | 2,787 ± 11.3 (+11%) | 18.8 ± 0.46 | no measurable change, p = 0.103 |
-| simulation-distance 6 | 19.2 ± 0.41 (+6%) | 22.8 ± 0.37 | 2,745 ± 27.6 (+9%) | 19.3 ± 0.43 (+6%) | higher, p = 0.016 |
-| simulation-distance 4 | 19.1 ± 0.39 (+5%) | 22.6 ± 0.55 | 2,937 ± 17.9 (+17%) | 19.2 ± 0.38 (+5%) | higher, p = 0.024 |
+| simulation-distance 10 (default) | 11.4 ± 1.27 | 15.2 ± 1.64 | 2,491 ± 4.28 | 11.5 ± 1.28 | baseline |
+| simulation-distance 8 | 11.2 ± 0.85 | 14.7 ± 1.31 | 2,785 ± 5.61 (+12%) | 11.3 ± 0.85 | no measurable change, p = 0.730 |
+| simulation-distance 6 | 12.1 ± 0.93 | 15.7 ± 1.24 | 2,775 ± 5.93 (+11%) | 12.2 ± 0.93 | no measurable change, p = 0.333 |
+| simulation-distance 4 | 11.7 ± 1.15 | 14.8 ± 1.66 | 2,934 ± 8.23 (+18%) | 11.8 ± 1.15 | no measurable change, p = 0.643 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -131,27 +131,27 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Four players, each next to four glass pens at 12, 28, 48 and 72 blocks: cows and sheep, villagers, zombies and husks, pigs and chickens. About 185 mobs per player, which is a busy survival base.
 
 <!-- results:entity-activation -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Entity activation range around crowded mob pens, 26.3](../results/latest/charts/entity-activation-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
 |---|---|---|---|---|---|
-| Spigot defaults (animals 32, monsters 32, villagers 32) | 9.16 ± 1.03 | 11.2 ± 0.68 | 9.23 ± 1.05 | 1,216 ± 5.21 | baseline |
-| animals 16, monsters 24, villagers 16, misc 8, water 8 | 8.66 ± 1.34 | 10.8 ± 0.78 | 8.73 ± 1.36 | 1,212 ± 6.54 | no measurable change, p = 0.556 |
-| the same, plus tick-inactive-villagers false | 7.39 ± 0.89 | 10.7 ± 0.86 | 7.47 ± 0.91 | 1,217 ± 7.70 | no measurable change, p = 0.032 |
-| max-entity-collisions 2 (Paper) | 9.67 ± 0.56 | 11.6 ± 0.34 | 9.74 ± 0.56 | 1,214 ± 3.70 | no measurable change, p = 0.421 |
+| Spigot defaults (animals 32, monsters 32, villagers 32) | 10.6 ± 0.37 | 12.5 ± 0.44 | 10.7 ± 0.37 | 1,213 ± 8.59 | baseline |
+| animals 16, monsters 24, villagers 16, misc 8, water 8 | 10.2 ± 0.30 | 12.2 ± 0.36 | 10.3 ± 0.31 | 1,214 ± 6.14 | no measurable change, p = 0.151 |
+| the same, plus tick-inactive-villagers false | 8.15 ± 0.18 (-23%) | 11.9 ± 0.26 | 8.23 ± 0.19 (-23%) | 1,213 ± 10.9 | lower, p = 0.008 |
+| max-entity-collisions 2 (Paper) | 10.6 ± 0.26 | 12.5 ± 0.23 | 10.7 ± 0.27 | 1,207 ± 3.03 | no measurable change, p = 1.000 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Entity activation range around crowded mob pens, 1.21.11](../results/latest/charts/entity-activation-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
 |---|---|---|---|---|---|
-| Spigot defaults (animals 32, monsters 32, villagers 32) | 11.8 ± 0.69 | 16.7 ± 1.68 | 11.9 ± 0.70 | 1,194 ± 5.85 | baseline |
-| animals 16, monsters 24, villagers 16, misc 8, water 8 | 10.9 ± 0.27 | 15.4 ± 0.69 | 11.0 ± 0.27 | 1,193 ± 5.03 | no measurable change, p = 0.048 |
-| the same, plus tick-inactive-villagers false | 8.68 ± 0.23 (-26%) | 13.4 ± 0.66 | 8.81 ± 0.23 (-26%) | 1,194 ± 3.54 | lower, p = 0.008 |
-| max-entity-collisions 2 (Paper) | 11.4 ± 0.61 | 15.7 ± 1.78 | 11.5 ± 0.63 | 1,194 ± 3.98 | no measurable change, p = 0.373 |
+| Spigot defaults (animals 32, monsters 32, villagers 32) | 10.2 ± 0.44 | 12.0 ± 0.30 | 10.3 ± 0.45 | 1,189 ± 2.97 | baseline |
+| animals 16, monsters 24, villagers 16, misc 8, water 8 | 9.63 ± 0.32 | 11.4 ± 0.28 (-6%) | 9.73 ± 0.33 | 1,191 ± 4.51 | no measurable change, p = 0.056 |
+| the same, plus tick-inactive-villagers false | 7.74 ± 0.36 (-24%) | 11.3 ± 0.62 (-6%) | 7.84 ± 0.36 (-24%) | 1,190 ± 3.11 | lower, p = 0.008 |
+| max-entity-collisions 2 (Paper) | 10.0 ± 0.54 | 11.8 ± 0.42 | 10.2 ± 0.56 | 1,191 ± 5.36 | no measurable change, p = 0.611 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -161,25 +161,25 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 The same mob pens. Tracking decides which entities are sent to which players.
 
 <!-- results:entity-tracking -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Entity tracking range around mob pens, 26.3](../results/latest/charts/entity-tracking-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | CPU cores busy | Result |
 |---|---|---|---|---|---|
-| Spigot defaults (players 128, animals 96, monsters 96) | 10.2 ± 0.55 | 12.3 ± 0.73 | 10.2 ± 0.56 | 0.26 ± 0.01 | baseline |
-| players 64, animals 48, monsters 48, misc 32, other 32 | 10.7 ± 0.19 | 12.7 ± 0.51 | 10.8 ± 0.20 | 0.27 ± 0.01 | no measurable change, p = 0.071 |
-| entity-broadcast-range-percentage 50 | 10.1 ± 0.58 | 12.2 ± 0.66 | 10.2 ± 0.59 | 0.26 ± 0.02 | no measurable change, p = 0.921 |
+| Spigot defaults (players 128, animals 96, monsters 96) | 11.2 ± 0.12 | 12.7 ± 0.20 | 11.3 ± 0.12 | 0.29 ± 0.01 | baseline |
+| players 64, animals 48, monsters 48, misc 32, other 32 | 11.0 ± 0.19 | 12.5 ± 0.21 | 11.1 ± 0.20 | 0.28 ± 0.01 | no measurable change, p = 0.222 |
+| entity-broadcast-range-percentage 50 | 11.0 ± 0.17 | 12.6 ± 0.24 | 11.2 ± 0.17 | 0.28 ± 0.01 | no measurable change, p = 0.309 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Entity tracking range around mob pens, 1.21.11](../results/latest/charts/entity-tracking-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | CPU cores busy | Result |
 |---|---|---|---|---|---|
-| Spigot defaults (players 128, animals 96, monsters 96) | 9.13 ± 0.30 | 10.9 ± 0.35 | 9.21 ± 0.30 | 0.23 ± 0.01 | baseline |
-| players 64, animals 48, monsters 48, misc 32, other 32 | 9.09 ± 0.26 | 10.7 ± 0.33 | 9.17 ± 0.27 | 0.24 ± 0.01 | no measurable change, p = 0.809 |
-| entity-broadcast-range-percentage 50 | 9.07 ± 0.37 | 10.7 ± 0.33 | 9.14 ± 0.38 | 0.23 ± 0.01 | no measurable change, p = 0.794 |
+| Spigot defaults (players 128, animals 96, monsters 96) | 9.22 ± 0.31 | 10.9 ± 0.24 | 9.32 ± 0.31 | 0.23 ± 0.01 | baseline |
+| players 64, animals 48, monsters 48, misc 32, other 32 | 9.34 ± 0.52 | 11.0 ± 0.41 | 9.43 ± 0.53 | 0.24 ± 0.01 | no measurable change, p = 0.682 |
+| entity-broadcast-range-percentage 50 | 9.07 ± 0.53 | 10.7 ± 0.51 | 9.16 ± 0.54 | 0.23 ± 0.01 | no measurable change, p = 0.603 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -189,27 +189,27 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Eight players on the ground at night with natural spawning, like the simulation distance test.
 
 <!-- results:mob-spawning -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Mob caps, spawn rate and despawn ranges with natural spawning, 26.3](../results/latest/charts/mob-spawning-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
 |---|---|---|---|---|---|
-| defaults (monsters 70, animals 10) | 16.1 ± 1.93 | 19.1 ± 2.56 | 16.2 ± 1.94 | 919 ± 12.6 | baseline |
-| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 12.1 ± 1.43 (-24%) | 14.6 ± 1.91 | 12.2 ± 1.43 (-24%) | 753 ± 4.32 (-18%) | lower, p = 0.016 |
-| ticks-per monster-spawns 10 | 15.2 ± 1.41 | 18.2 ± 2.03 | 15.3 ± 1.41 | 910 ± 15.2 | no measurable change, p = 0.429 |
-| monster despawn soft 28, hard 96 (Paper) | 15.5 ± 2.35 | 18.3 ± 2.84 | 15.5 ± 2.35 | 910 ± 8.84 | no measurable change, p = 0.659 |
+| defaults (monsters 70, animals 10) | 12.5 ± 1.19 | 15.0 ± 0.95 | 12.6 ± 1.20 | 921 ± 6.29 | baseline |
+| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 10.3 ± 1.29 | 12.4 ± 1.10 (-17%) | 10.4 ± 1.32 | 744 ± 10.6 (-19%) | no measurable change, p = 0.024 |
+| ticks-per monster-spawns 10 | 12.7 ± 0.34 | 15.3 ± 0.24 | 12.8 ± 0.35 | 900 ± 3.35 (-2%) | no measurable change, p = 0.802 |
+| monster despawn soft 28, hard 96 (Paper) | 13.7 ± 0.60 | 16.2 ± 0.62 | 13.7 ± 0.62 | 905 ± 9.15 (-2%) | no measurable change, p = 0.071 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Mob caps, spawn rate and despawn ranges with natural spawning, 1.21.11](../results/latest/charts/mob-spawning-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Entities | Result |
 |---|---|---|---|---|---|
-| defaults (monsters 70, animals 10) | 9.64 ± 1.03 | 12.4 ± 0.72 | 9.69 ± 1.06 | 918 ± 7.63 | baseline |
-| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 8.67 ± 1.00 | 10.7 ± 0.60 (-14%) | 8.75 ± 1.01 | 748 ± 4.66 (-18%) | no measurable change, p = 0.167 |
-| ticks-per monster-spawns 10 | 9.97 ± 1.12 | 12.3 ± 0.71 | 10.0 ± 1.13 | 905 ± 8.47 | no measurable change, p = 0.643 |
-| monster despawn soft 28, hard 96 (Paper) | 10.8 ± 0.78 | 13.4 ± 0.49 | 10.9 ± 0.79 | 913 ± 7.29 | no measurable change, p = 0.087 |
+| defaults (monsters 70, animals 10) | 8.97 ± 1.42 | 11.0 ± 1.74 | 9.04 ± 1.43 | 893 ± 3.85 | baseline |
+| spawn-limits monsters 50, animals 8, water 3, ambient 1 | 6.49 ± 0.90 | 8.26 ± 1.15 | 6.56 ± 0.91 | 724 ± 9.26 (-19%) | no measurable change, p = 0.024 |
+| ticks-per monster-spawns 10 | 8.40 ± 1.83 | 10.3 ± 2.11 | 8.47 ± 1.84 | 880 ± 12.5 | no measurable change, p = 0.579 |
+| monster despawn soft 28, hard 96 (Paper) | 8.61 ± 1.31 | 10.8 ± 1.71 | 8.67 ± 1.32 | 883 ± 7.80 | no measurable change, p = 0.667 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -219,25 +219,25 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Each of four players stands next to a closed glass box where 2 random items and 1 experience orb drop every tick, like the output of a big mob farm.
 
 <!-- results:merge-radius -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Item and experience orb merge radius under a stream of drops, 26.3](../results/latest/charts/merge-radius-26-3.svg)
 
 | Setting | MSPT mean (ms) | Main thread CPU per tick (ms) | Items at end | XP orbs at end | Result |
 |---|---|---|---|---|---|
-| item 0.5, exp -1 (defaults) | 30.6 ± 2.11 | 30.6 ± 2.12 | 5,135 ± 30.2 | 8,015 ± 176 | baseline |
-| item 2.5, exp 3 | 4.88 ± 0.76 (-84%) | 4.93 ± 0.78 (-84%) | 789 ± 13.0 (-85%) | 28.6 ± 3.58 (-100%) | lower, p = 0.008 |
-| item 4, exp 6 | 4.37 ± 0.63 (-86%) | 4.42 ± 0.64 (-86%) | 552 ± 7.99 (-89%) | 10.4 ± 0.89 (-100%) | lower, p = 0.008 |
+| item 0.5, exp -1 (defaults) | 32.5 ± 0.30 | 32.5 ± 0.29 | 5,128 ± 26.4 | 7,879 ± 64.4 | baseline |
+| item 2.5, exp 3 | 5.29 ± 0.06 (-84%) | 5.36 ± 0.06 (-84%) | 792 ± 8.23 (-85%) | 29.0 ± 1.73 (-100%) | lower, p = 0.008 |
+| item 4, exp 6 | 4.76 ± 0.02 (-85%) | 4.82 ± 0.02 (-85%) | 551 ± 10.1 (-89%) | 8.80 ± 1.30 (-100%) | lower, p = 0.008 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Item and experience orb merge radius under a stream of drops, 1.21.11](../results/latest/charts/merge-radius-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | Main thread CPU per tick (ms) | Items at end | XP orbs at end | Result |
 |---|---|---|---|---|---|
-| item 0.5, exp -1 (defaults) | 24.7 ± 0.47 | 24.7 ± 0.48 | 5,086 ± 26.9 | 8,185 ± 287 | baseline |
-| item 2.5, exp 3 | 2.83 ± 0.03 (-88%) | 2.86 ± 0.04 (-88%) | 794 ± 6.61 (-84%) | 27.0 ± 3.08 (-100%) | lower, p = 0.008 |
-| item 4, exp 6 | 2.45 ± 0.04 (-90%) | 2.48 ± 0.03 (-90%) | 559 ± 4.72 (-89%) | 10.2 ± 1.09 (-100%) | lower, p = 0.008 |
+| item 0.5, exp -1 (defaults) | 37.9 ± 1.38 | 37.8 ± 1.39 | 5,081 ± 44.0 | 8,046 ± 125 | baseline |
+| item 2.5, exp 3 | 6.81 ± 0.11 (-82%) | 6.91 ± 0.13 (-82%) | 809 ± 10.0 (-84%) | 26.6 ± 3.13 (-100%) | lower, p = 0.008 |
+| item 4, exp 6 | 6.09 ± 0.10 (-84%) | 6.20 ± 0.10 (-84%) | 562 ± 6.91 (-89%) | 10.0 ± 1.87 (-100%) | lower, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -247,29 +247,29 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Each of four players stands next to 100 loops of four hoppers that pass items around forever, covered with stone. One variant adds a plugin that listens to the hopper move event, as protection and shop plugins do.
 
 <!-- results:hoppers -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Hopper loops, with and without a plugin listening to hopper moves, 26.3](../results/latest/charts/hoppers-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| defaults, no plugin listening | 5.97 ± 0.16 | 7.01 ± 0.14 | 6.10 ± 0.16 | baseline |
-| a plugin listens to InventoryMoveItemEvent | 5.98 ± 0.04 | 7.06 ± 0.12 | 6.10 ± 0.04 | no measurable change, p = 1.000 |
-| listener present, hopper.disable-move-event true | 6.00 ± 0.14 | 7.02 ± 0.19 | 6.13 ± 0.15 | no measurable change, p = 0.786 |
-| hopper.ignore-occluding-blocks true | 6.02 ± 0.15 | 7.02 ± 0.15 | 6.14 ± 0.16 | no measurable change, p = 0.682 |
-| ticks-per hopper-check 8 | 6.02 ± 0.10 | 6.97 ± 0.12 | 6.14 ± 0.10 | no measurable change, p = 0.619 |
+| defaults, no plugin listening | 5.31 ± 0.45 | 6.85 ± 0.60 | 5.39 ± 0.46 | baseline |
+| a plugin listens to InventoryMoveItemEvent | 5.59 ± 0.69 | 7.17 ± 0.96 | 5.65 ± 0.71 | no measurable change, p = 0.595 |
+| listener present, hopper.disable-move-event true | 5.53 ± 0.32 | 7.16 ± 0.54 | 5.61 ± 0.32 | no measurable change, p = 0.405 |
+| hopper.ignore-occluding-blocks true | 5.35 ± 0.43 | 6.87 ± 0.57 | 5.42 ± 0.43 | no measurable change, p = 0.881 |
+| ticks-per hopper-check 8 | 5.49 ± 0.37 | 7.15 ± 0.75 | 5.56 ± 0.38 | no measurable change, p = 0.508 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 4 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Hopper loops, with and without a plugin listening to hopper moves, 1.21.11](../results/latest/charts/hoppers-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| defaults, no plugin listening | 3.22 ± 0.58 | 4.84 ± 1.12 | 3.31 ± 0.59 | baseline |
-| a plugin listens to InventoryMoveItemEvent | 3.54 ± 0.88 | 5.13 ± 0.95 | 3.62 ± 0.91 | no measurable change, p = 0.500 |
-| listener present, hopper.disable-move-event true | 2.98 ± 0.79 | 4.14 ± 1.18 | 3.06 ± 0.80 | no measurable change, p = 0.611 |
-| hopper.ignore-occluding-blocks true | 3.87 ± 0.70 | 5.97 ± 0.57 | 3.96 ± 0.72 | no measurable change, p = 0.159 |
-| ticks-per hopper-check 8 | 3.48 ± 0.49 | 4.96 ± 0.94 | 3.56 ± 0.52 | no measurable change, p = 0.452 |
+| defaults, no plugin listening | 5.09 ± 0.92 | 6.43 ± 0.72 | 5.16 ± 0.94 | baseline |
+| a plugin listens to InventoryMoveItemEvent | 5.65 ± 0.53 | 6.90 ± 0.55 | 5.74 ± 0.53 | no measurable change, p = 0.294 |
+| listener present, hopper.disable-move-event true | 5.46 ± 0.67 | 6.72 ± 0.49 | 5.54 ± 0.68 | no measurable change, p = 0.516 |
+| hopper.ignore-occluding-blocks true | 5.49 ± 0.37 | 6.68 ± 0.33 | 5.57 ± 0.37 | no measurable change, p = 0.444 |
+| ticks-per hopper-check 8 | 5.34 ± 0.61 | 6.71 ± 0.47 | 5.41 ± 0.64 | no measurable change, p = 0.675 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -279,25 +279,25 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Each of two players stands next to eight 16 by 16 grids of redstone dust that a power block switches on and off every 4 ticks.
 
 <!-- results:redstone -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Redstone implementation on large dust grids, 26.3](../results/latest/charts/redstone-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| VANILLA (default) | 18.7 ± 0.39 | 23.8 ± 0.52 | 18.8 ± 0.41 | baseline |
-| EIGENCRAFT | 5.45 ± 0.25 (-71%) | 7.10 ± 0.18 (-70%) | 5.53 ± 0.26 (-71%) | lower, p = 0.008 |
-| ALTERNATE_CURRENT | 3.61 ± 0.15 (-81%) | 4.35 ± 0.12 (-82%) | 3.69 ± 0.16 (-80%) | lower, p = 0.008 |
+| VANILLA (default) | 14.5 ± 0.19 | 18.4 ± 0.20 | 14.6 ± 0.19 | baseline |
+| EIGENCRAFT | 4.50 ± 0.32 (-69%) | 5.92 ± 0.32 (-68%) | 4.58 ± 0.32 (-69%) | lower, p = 0.008 |
+| ALTERNATE_CURRENT | 3.23 ± 0.37 (-78%) | 4.03 ± 0.23 (-78%) | 3.32 ± 0.38 (-77%) | lower, p = 0.008 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Redstone implementation on large dust grids, 1.21.11](../results/latest/charts/redstone-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|
-| VANILLA (default) | 22.0 ± 0.22 | 27.9 ± 0.38 | 22.1 ± 0.22 | baseline |
-| EIGENCRAFT | 6.54 ± 0.19 (-70%) | 8.38 ± 0.14 (-70%) | 6.61 ± 0.19 (-70%) | lower, p = 0.008 |
-| ALTERNATE_CURRENT | 3.92 ± 0.23 (-82%) | 4.80 ± 0.24 (-83%) | 3.98 ± 0.24 (-82%) | lower, p = 0.008 |
+| VANILLA (default) | 14.2 ± 0.70 | 18.3 ± 0.53 | 14.3 ± 0.73 | baseline |
+| EIGENCRAFT | 4.73 ± 0.87 (-67%) | 6.15 ± 0.64 (-66%) | 4.83 ± 0.91 (-66%) | lower, p = 0.008 |
+| ALTERNATE_CURRENT | 2.96 ± 0.61 (-79%) | 3.92 ± 0.35 (-78%) | 3.04 ± 0.64 (-79%) | lower, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -307,23 +307,23 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 Clusters of 16 primed TNT go off on real terrain near each of two players every 3 seconds.
 
 <!-- results:explosions -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![TNT clusters on real terrain, 26.3](../results/latest/charts/explosions-26-3.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Slowest tick (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| optimize-explosions false (default) | 2.79 ± 0.47 | 3.96 ± 0.61 | 21.1 ± 1.58 | 2.86 ± 0.49 | baseline |
-| optimize-explosions true | 2.81 ± 0.77 | 3.95 ± 0.90 | 19.4 ± 1.73 | 2.88 ± 0.78 | no measurable change, p = 0.984 |
+| optimize-explosions false (default) | 3.77 ± 0.30 | 5.12 ± 0.25 | 22.5 ± 0.89 | 3.86 ± 0.31 | baseline |
+| optimize-explosions true | 3.56 ± 0.26 | 4.85 ± 0.22 | 22.3 ± 10.0 | 3.63 ± 0.27 | no measurable change, p = 0.286 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 2 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![TNT clusters on real terrain, 1.21.11](../results/latest/charts/explosions-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | Slowest tick (ms) | Main thread CPU per tick (ms) | Result |
 |---|---|---|---|---|---|
-| optimize-explosions false (default) | 2.82 ± 0.78 | 3.88 ± 0.83 | 6.82 ± 1.79 | 2.91 ± 0.81 | baseline |
-| optimize-explosions true | 2.56 ± 0.71 | 3.64 ± 0.83 | 7.11 ± 1.14 | 2.64 ± 0.73 | no measurable change, p = 0.579 |
+| optimize-explosions false (default) | 2.43 ± 0.67 | 3.91 ± 0.39 | 6.74 ± 1.74 | 2.50 ± 0.69 | baseline |
+| optimize-explosions true | 2.78 ± 0.80 | 4.02 ± 0.55 | 18.7 ± 15.9 (+178%) | 2.85 ± 0.82 | no measurable change, p = 0.492 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -335,23 +335,23 @@ Six players fly outwards at about 8 blocks per second, once through a fresh worl
 Read the tick time in this test with care. In the fresh world the players outrun generation, so they fly through terrain that is only partly there: fewer chunks are loaded around them and fewer mobs spawn, which makes the main thread look less busy. In the pregenerated world every player gets the full view distance, so the server loads and ticks much more, and still uses less CPU in total. The loaded chunks column shows the difference.
 
 <!-- results:pregeneration -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 6 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 6 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Exploring a fresh world vs a world pregenerated with Chunky, 26.3](../results/latest/charts/pregeneration-26-3.svg)
 
 | Setting | CPU cores busy | MSPT mean (ms) | Loaded chunks | New chunks per second | Result |
 |---|---|---|---|---|---|
-| fresh world, chunks generated while playing | 1.80 ± 0.03 | 14.3 ± 0.19 | 1,896 ± 22.1 | 46.0 ± 0.45 | baseline |
-| world pregenerated with Chunky | 1.16 ± 0.04 (-36%) | 27.3 ± 0.75 (+91%) | 3,921 ± 12.9 (+107%) | 0.00 ± 0.00 (-100%) | lower, p = 0.008 |
+| fresh world, chunks generated while playing | 1.68 ± 0.01 | 10.1 ± 0.21 | 1,628 ± 18.2 | 40.0 ± 0.37 | baseline |
+| world pregenerated with Chunky | 1.10 ± 0.04 (-35%) | 25.6 ± 0.44 (+153%) | 3,913 ± 9.61 (+140%) | 0.00 ± 0.00 (-100%) | lower, p = 0.008 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 6 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 6 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Exploring a fresh world vs a world pregenerated with Chunky, 1.21.11](../results/latest/charts/pregeneration-1-21-11.svg)
 
 | Setting | CPU cores busy | MSPT mean (ms) | Loaded chunks | New chunks per second | Result |
 |---|---|---|---|---|---|
-| fresh world, chunks generated while playing | 1.29 ± 0.03 | 2.30 ± 0.35 | 993 ± 91.9 | 25.3 ± 2.49 | baseline |
-| world pregenerated with Chunky | 1.04 ± 0.04 (-20%) | 24.9 ± 0.51 (+983%) | 3,905 ± 24.9 (+293%) | 0.00 ± 0.00 (-100%) | lower, p = 0.008 |
+| fresh world, chunks generated while playing | 1.29 ± 0.03 | 1.88 ± 0.21 | 724 ± 95.8 | 18.2 ± 2.54 | baseline |
+| world pregenerated with Chunky | 1.07 ± 0.01 (-17%) | 25.3 ± 0.30 (+1246%) | 3,915 ± 15.7 (+441%) | 0.00 ± 0.00 (-100%) | lower, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -363,26 +363,26 @@ A mixed load in a pregenerated world: four players flying outwards and four stan
 Look past the average. Garbage collectors differ most in the longest pause and the slowest tick, which is the stutter players notice, so the table shows those next to the average tick time.
 
 <!-- results:jvm-flags -->
-**Paper 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![JVM flags with a 4 GB heap under mixed load, 26.3](../results/latest/charts/jvm-flags-26-3.svg)
 
 | Setting | MSPT mean (ms) | Slowest tick (ms) | Longest GC pause (ms) | Memory above the heap (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|---|
-| Aikar's flags (what the PaperMC API recommends) | 23.0 ± 0.38 | 79.8 ± 13.2 | 53.4 ± 15.9 | 652 ± 48.5 | 0.75 ± 0.02 | baseline |
-| Java defaults (G1, only -Xms and -Xmx) | 23.2 ± 0.39 | 115 ± 6.10 (+44%) | 83.0 ± 4.74 | 635 ± 13.5 | 0.76 ± 0.02 | no measurable change, p = 0.492 |
-| Generational ZGC (-XX:+UseZGC) | 25.2 ± 1.11 (+10%) | 67.8 ± 6.94 | 0.00 ± 0.00 (-100%) | 720 ± 17.1 | 0.79 ± 0.03 (+6%) | higher, p = 0.008 |
-| Java defaults plus compact object headers | 22.9 ± 0.58 | 107 ± 7.37 (+35%) | 79.6 ± 11.7 | 639 ± 20.0 | 0.74 ± 0.01 | no measurable change, p = 0.794 |
+| Aikar's flags (what the PaperMC API recommends) | 21.8 ± 1.55 | 68.2 ± 10.4 | 44.6 ± 6.19 | 641 ± 33.8 | 0.71 ± 0.03 | baseline |
+| Java defaults (G1, only -Xms and -Xmx) | 23.7 ± 1.50 | 117 ± 13.9 (+72%) | 80.8 ± 8.04 (+81%) | 642 ± 17.6 | 0.75 ± 0.04 | no measurable change, p = 0.095 |
+| Generational ZGC (-XX:+UseZGC) | 23.8 ± 2.04 | 63.0 ± 3.87 | 0.00 ± 0.00 (-100%) | 695 ± 17.8 | 0.76 ± 0.05 | no measurable change, p = 0.151 |
+| Java defaults plus compact object headers | 22.2 ± 1.35 | 124 ± 24.0 (+82%) | 81.4 ± 14.4 (+82%) | 646 ± 4.72 | 0.74 ± 0.05 | no measurable change, p = 0.714 |
 
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![JVM flags with a 4 GB heap under mixed load, 1.21.11](../results/latest/charts/jvm-flags-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | Slowest tick (ms) | Longest GC pause (ms) | Memory above the heap (MB) | CPU cores busy | Result |
 |---|---|---|---|---|---|---|
-| Aikar's flags (what the PaperMC API recommends) | 24.4 ± 1.26 | 82.1 ± 9.14 | 55.0 ± 12.2 | 647 ± 30.8 | 0.89 ± 0.02 | baseline |
-| Java defaults (G1, only -Xms and -Xmx) | 24.5 ± 1.56 | 99.5 ± 5.07 | 64.2 ± 6.18 | 640 ± 11.6 | 0.89 ± 0.05 | no measurable change, p = 0.905 |
-| Generational ZGC (-XX:+UseZGC) | 25.8 ± 1.33 | 81.0 ± 12.2 | 0.20 ± 0.45 (-100%) | 705 ± 21.5 | 0.88 ± 0.04 | no measurable change, p = 0.175 |
+| Aikar's flags (what the PaperMC API recommends) | 23.1 ± 0.83 | 85.6 ± 10.9 | 55.6 ± 14.7 | 654 ± 22.5 | 0.85 ± 0.02 | baseline |
+| Java defaults (G1, only -Xms and -Xmx) | 23.5 ± 0.25 | 94.7 ± 5.37 | 60.8 ± 8.14 | 637 ± 6.54 | 0.87 ± 0.04 | no measurable change, p = 0.341 |
+| Generational ZGC (-XX:+UseZGC) | 24.8 ± 0.58 (+7%) | 73.9 ± 10.9 | 0.00 ± 0.00 (-100%) | 705 ± 22.7 (+8%) | 0.86 ± 0.02 | higher, p = 0.016 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -392,14 +392,14 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 The same mixed load in a pregenerated world on Paper 1.21.11, once on Java 21 and once on Java 25.
 
 <!-- results:java-version -->
-**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-21)
+**Paper 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Java 21 vs Java 25 on Paper 1.21.11, 1.21.11](../results/latest/charts/java-version-1-21-11.svg)
 
 | Setting | MSPT mean (ms) | MSPT p95 (ms) | MSPT p99 (ms) | GC pauses, total (ms) | Result |
 |---|---|---|---|---|---|
-| Java 21 | 21.9 ± 1.33 | 30.5 ± 1.81 | 40.1 ± 4.65 | 214 ± 9.79 | baseline |
-| Java 25 | 21.3 ± 1.40 | 29.2 ± 1.08 | 36.4 ± 1.46 | 221 ± 17.4 | no measurable change, p = 0.460 |
+| Java 21 | 20.6 ± 1.57 | 28.4 ± 1.64 | 38.6 ± 1.63 | 186 ± 16.2 | baseline |
+| Java 25 | 20.8 ± 2.06 | 29.1 ± 2.17 | 38.4 ± 3.33 | 183 ± 9.66 | no measurable change, p = 0.905 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
@@ -409,27 +409,27 @@ Numbers are mean ± standard deviation across runs. "No measurable change" means
 The same mixed load on Paper, Purpur, Leaf and Spigot, each with its own default settings and its own copy of the world, pregenerated with Chunky on that server. The main metric here is main thread CPU time per tick, because Spigot does not expose tick durations.
 
 <!-- results:server-software -->
-**Each server 26.3** (Paper build 277, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Each server 26.3** (Paper build 278, Java 25.0.5.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Paper, Purpur, Leaf and Spigot under the same load, 26.3](../results/latest/charts/server-software-26-3.svg)
 
 | Setting | Main thread CPU per tick (ms) | MSPT mean (ms) | CPU cores busy | TPS | Result |
 |---|---|---|---|---|---|
-| Paper | 29.2 ± 0.53 | 29.2 ± 0.51 | 1.00 ± 0.02 | 20.0 ± 0.00 | baseline |
-| Purpur | 30.9 ± 0.69 (+6%) | 30.9 ± 0.68 (+6%) | 1.07 ± 0.04 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
-| Leaf | 25.7 ± 0.45 (-12%) | 25.6 ± 0.46 (-12%) | 0.96 ± 0.02 | 20.0 ± 0.01 | lower, p = 0.008 |
-| Spigot | 11.1 ± 0.28 | n/a | 0.78 ± 0.02 | 20.0 ± 0.00 | not comparable: loaded chunks 681 against 3,615 for the baseline, so the players did not get the same test |
+| Paper | 15.1 ± 0.19 | 15.0 ± 0.22 | 0.57 ± 0.01 | 20.0 ± 0.00 | baseline |
+| Purpur | 16.0 ± 0.27 (+6%) | 15.9 ± 0.26 (+6%) | 0.61 ± 0.01 (+7%) | 20.0 ± 0.00 | higher, p = 0.008 |
+| Leaf | 13.2 ± 0.12 (-12%) | 13.1 ± 0.13 (-12%) | 0.55 ± 0.01 (-4%) | 20.0 ± 0.00 | lower, p = 0.008 |
+| Spigot | 7.52 ± 0.09 | n/a | 0.59 ± 0.01 | 20.0 ± 0.00 | not comparable: loaded chunks 682 against 3,776 for the baseline, so the players did not get the same test |
 
-**Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-22)
+**Each server 1.21.11** (Paper build 133, Java 21.0.13.1, 8 simulated players, 5 runs per row, measured 2026-12-27)
 
 ![Paper, Purpur, Leaf and Spigot under the same load, 1.21.11](../results/latest/charts/server-software-1-21-11.svg)
 
 | Setting | Main thread CPU per tick (ms) | MSPT mean (ms) | CPU cores busy | TPS | Result |
 |---|---|---|---|---|---|
-| Paper | 23.9 ± 0.45 | 23.8 ± 0.41 | 0.88 ± 0.01 | 20.0 ± 0.00 | baseline |
-| Purpur | 24.4 ± 0.34 | 24.4 ± 0.35 | 0.89 ± 0.03 | 20.0 ± 0.00 | no measurable change, p = 0.048 |
-| Leaf | 20.9 ± 0.69 (-12%) | 20.8 ± 0.67 (-12%) | 0.79 ± 0.02 (-10%) | 20.0 ± 0.00 | lower, p = 0.008 |
-| Spigot | 29.2 ± 1.05 (+22%) | n/a | 1.34 ± 0.03 (+53%) | 20.0 ± 0.00 | higher, p = 0.008 |
+| Paper | 24.0 ± 1.38 | 23.9 ± 1.34 | 0.86 ± 0.08 | 20.0 ± 0.00 | baseline |
+| Purpur | 24.8 ± 1.58 | 24.7 ± 1.55 | 0.90 ± 0.05 | 20.0 ± 0.00 | no measurable change, p = 0.373 |
+| Leaf | 20.6 ± 1.00 (-14%) | 20.5 ± 0.96 (-14%) | 0.78 ± 0.03 | 20.0 ± 0.01 | lower, p = 0.008 |
+| Spigot | 29.8 ± 1.23 (+24%) | n/a | 1.34 ± 0.04 (+56%) | 20.0 ± 0.00 | higher, p = 0.008 |
 
 Numbers are mean ± standard deviation across runs. "No measurable change" means the difference was smaller than the run to run noise or not statistically clear (see [method](benchmarks.md#how-a-result-counts)).
 <!-- /results -->
